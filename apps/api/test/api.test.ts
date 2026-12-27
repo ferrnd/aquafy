@@ -167,6 +167,12 @@ describe('tools', () => {
   const idsOf = async (...slugs: string[]) =>
     Promise.all(slugs.map(async (slug) => (await get(`/fish/slug/${slug}`)).body.data.id as number));
 
+  it('tells native species from introduced ones', async () => {
+    const carp = '/fish?country=BR&family=cyprinidae&q=cyprinus carpio';
+    expect((await get(carp).expect(200)).body.meta.total).toBeGreaterThan(0);
+    expect((await get(`${carp}&native=true`).expect(200)).body.meta.total).toBe(0);
+  });
+
   it('lists every address once for the sitemap', async () => {
     const [first, last] = await Promise.all([get('/fish/slugs?page=1').expect(200), get('/fish/slugs?page=4').expect(200)]);
     expect(first.body.data).toHaveLength(10_000);

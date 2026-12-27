@@ -148,6 +148,20 @@
             }
           },
           {
+            "name": "native",
+            "required": false,
+            "in": "query",
+            "description": "With a country or continent, leaves out species introduced there",
+            "schema": {
+              "description": "With a country or continent, leaves out species introduced there",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
             "name": "endemic",
             "required": false,
             "in": "query",
@@ -1045,6 +1059,20 @@
             }
           },
           {
+            "name": "native",
+            "required": false,
+            "in": "query",
+            "description": "With a country or continent, leaves out species introduced there",
+            "schema": {
+              "description": "With a country or continent, leaves out species introduced there",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
             "name": "endemic",
             "required": false,
             "in": "query",
@@ -1570,6 +1598,20 @@
             }
           },
           {
+            "name": "native",
+            "required": false,
+            "in": "query",
+            "description": "With a country or continent, leaves out species introduced there",
+            "schema": {
+              "description": "With a country or continent, leaves out species introduced there",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
             "name": "endemic",
             "required": false,
             "in": "query",
@@ -2075,6 +2117,20 @@
                   "SOUTH_AMERICA"
                 ]
               }
+            }
+          },
+          {
+            "name": "native",
+            "required": false,
+            "in": "query",
+            "description": "With a country or continent, leaves out species introduced there",
+            "schema": {
+              "description": "With a country or continent, leaves out species introduced there",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
             }
           },
           {
@@ -2586,6 +2642,20 @@
             }
           },
           {
+            "name": "native",
+            "required": false,
+            "in": "query",
+            "description": "With a country or continent, leaves out species introduced there",
+            "schema": {
+              "description": "With a country or continent, leaves out species introduced there",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
             "name": "endemic",
             "required": false,
             "in": "query",
@@ -3094,6 +3164,20 @@
             }
           },
           {
+            "name": "native",
+            "required": false,
+            "in": "query",
+            "description": "With a country or continent, leaves out species introduced there",
+            "schema": {
+              "description": "With a country or continent, leaves out species introduced there",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
             "name": "endemic",
             "required": false,
             "in": "query",
@@ -3599,6 +3683,20 @@
                   "SOUTH_AMERICA"
                 ]
               }
+            }
+          },
+          {
+            "name": "native",
+            "required": false,
+            "in": "query",
+            "description": "With a country or continent, leaves out species introduced there",
+            "schema": {
+              "description": "With a country or continent, leaves out species introduced there",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
             }
           },
           {

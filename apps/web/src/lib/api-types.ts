@@ -1015,6 +1015,8 @@ export interface operations {
                 /** @description ISO 3166-1 alpha-2 codes where the species occurs */
                 country?: string[];
                 continent?: ("AFRICA" | "ANTARCTICA" | "ASIA" | "EUROPE" | "NORTH_AMERICA" | "OCEANIA" | "SOUTH_AMERICA")[];
+                /** @description With a country or continent, leaves out species introduced there */
+                native?: "true" | "false";
                 /** @description Only species restricted to a single country */
                 endemic?: "true" | "false";
                 iucn?: ("EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE")[];
@@ -1238,6 +1240,8 @@ export interface operations {
                 /** @description ISO 3166-1 alpha-2 codes where the species occurs */
                 country?: string[];
                 continent?: ("AFRICA" | "ANTARCTICA" | "ASIA" | "EUROPE" | "NORTH_AMERICA" | "OCEANIA" | "SOUTH_AMERICA")[];
+                /** @description With a country or continent, leaves out species introduced there */
+                native?: "true" | "false";
                 /** @description Only species restricted to a single country */
                 endemic?: "true" | "false";
                 iucn?: ("EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE")[];
@@ -1354,6 +1358,8 @@ export interface operations {
                 /** @description ISO 3166-1 alpha-2 codes where the species occurs */
                 country?: string[];
                 continent?: ("AFRICA" | "ANTARCTICA" | "ASIA" | "EUROPE" | "NORTH_AMERICA" | "OCEANIA" | "SOUTH_AMERICA")[];
+                /** @description With a country or continent, leaves out species introduced there */
+                native?: "true" | "false";
                 /** @description Only species restricted to a single country */
                 endemic?: "true" | "false";
                 iucn?: ("EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE")[];
@@ -1431,6 +1437,8 @@ export interface operations {
                 /** @description ISO 3166-1 alpha-2 codes where the species occurs */
                 country?: string[];
                 continent?: ("AFRICA" | "ANTARCTICA" | "ASIA" | "EUROPE" | "NORTH_AMERICA" | "OCEANIA" | "SOUTH_AMERICA")[];
+                /** @description With a country or continent, leaves out species introduced there */
+                native?: "true" | "false";
                 /** @description Only species restricted to a single country */
                 endemic?: "true" | "false";
                 iucn?: ("EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE")[];
@@ -1508,6 +1516,8 @@ export interface operations {
                 /** @description ISO 3166-1 alpha-2 codes where the species occurs */
                 country?: string[];
                 continent?: ("AFRICA" | "ANTARCTICA" | "ASIA" | "EUROPE" | "NORTH_AMERICA" | "OCEANIA" | "SOUTH_AMERICA")[];
+                /** @description With a country or continent, leaves out species introduced there */
+                native?: "true" | "false";
                 /** @description Only species restricted to a single country */
                 endemic?: "true" | "false";
                 iucn?: ("EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE")[];
@@ -1585,6 +1595,8 @@ export interface operations {
                 /** @description ISO 3166-1 alpha-2 codes where the species occurs */
                 country?: string[];
                 continent?: ("AFRICA" | "ANTARCTICA" | "ASIA" | "EUROPE" | "NORTH_AMERICA" | "OCEANIA" | "SOUTH_AMERICA")[];
+                /** @description With a country or continent, leaves out species introduced there */
+                native?: "true" | "false";
                 /** @description Only species restricted to a single country */
                 endemic?: "true" | "false";
                 iucn?: ("EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE")[];
@@ -1662,6 +1674,8 @@ export interface operations {
                 /** @description ISO 3166-1 alpha-2 codes where the species occurs */
                 country?: string[];
                 continent?: ("AFRICA" | "ANTARCTICA" | "ASIA" | "EUROPE" | "NORTH_AMERICA" | "OCEANIA" | "SOUTH_AMERICA")[];
+                /** @description With a country or continent, leaves out species introduced there */
+                native?: "true" | "false";
                 /** @description Only species restricted to a single country */
                 endemic?: "true" | "false";
                 iucn?: ("EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE")[];

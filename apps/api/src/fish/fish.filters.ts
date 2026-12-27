@@ -4,6 +4,7 @@ import { THREATENED, type FishFilters, type FishQuery } from './fish.schemas.js'
 type Where = Prisma.FishSpeciesWhereInput;
 
 const PRESENT = { in: ['NATIVE', 'ENDEMIC', 'INTRODUCED'] } satisfies Prisma.EnumOccurrenceStatusFilter;
+const NATIVE = { in: ['NATIVE', 'ENDEMIC'] } satisfies Prisma.EnumOccurrenceStatusFilter;
 const WATER = {
   FRESH: { freshwater: true },
   BRACKISH: { brackish: true },
@@ -33,9 +34,10 @@ export function toWhere(filters: FishFilters): Where {
   add(filters.family && { family: { name: { in: filters.family, mode: 'insensitive' } } });
   add(filters.order && { family: { order: { name: { in: filters.order, mode: 'insensitive' } } } });
   add(filters.habitat && { habitats: { some: { habitat: { slug: { in: filters.habitat } } } } });
-  add(filters.country && { countries: { some: { country: { iso2: { in: filters.country } }, status: PRESENT } } });
+  const inPlace = filters.native ? NATIVE : PRESENT;
+  add(filters.country && { countries: { some: { country: { iso2: { in: filters.country } }, status: inPlace } } });
   add(
-    filters.continent && { countries: { some: { country: { continent: { in: filters.continent } }, status: PRESENT } } },
+    filters.continent && { countries: { some: { country: { continent: { in: filters.continent } }, status: inPlace } } },
   );
   add(filters.endemic && { countries: { some: { status: 'ENDEMIC' } } });
   add(filters.iucn && { conservation: { category: { in: filters.iucn } } });
