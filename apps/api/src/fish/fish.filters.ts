@@ -18,6 +18,7 @@ export function toWhere(filters: FishFilters): Where {
   const add = (condition: Where | undefined | false) => condition && and.push(condition);
 
   for (const word of normalise(filters.q ?? '').split(' ').filter(Boolean)) add({ searchText: { contains: word } });
+  add(filters.ids && { id: { in: filters.ids } });
   add(filters.water && { OR: filters.water.map((water) => WATER[water]) });
   add(filters.family && { family: { name: { in: filters.family, mode: 'insensitive' } } });
   add(filters.order && { family: { order: { name: { in: filters.order, mode: 'insensitive' } } } });

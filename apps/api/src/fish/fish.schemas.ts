@@ -48,6 +48,7 @@ const measure = z.coerce.number().min(0).max(1_000_000).optional();
 
 export const fishFilters = localeQuery.extend({
   q: z.string().trim().max(100).optional().describe('Words that must appear in any common name, scientific name, synonym or family'),
+  ids: list(z.coerce.number().int().positive()).describe('Only these species, up to 50'),
   water: list(Water),
   family: list(slug).describe('Family names, such as cichlidae'),
   order: list(slug).describe('Order names, such as characiformes'),
