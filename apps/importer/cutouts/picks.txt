@@ -1029,3 +1029,17 @@ Epinephelus adscensionis|https://inaturalist-open-data.s3.amazonaws.com/photos/9
 Tylosurus crocodilus|https://inaturalist-open-data.s3.amazonaws.com/photos/89103414/large.jpeg|L
 Eretmodus cyanostictus|https://inaturalist-open-data.s3.amazonaws.com/photos/572630089/large.jpg|R
 Synodontis njassae|https://inaturalist-open-data.s3.amazonaws.com/photos/113721829/large.jpg|L
+Pterophyllum scalare|https://inaturalist-open-data.s3.amazonaws.com/photos/237352807/large.jpg|L
+Rasbora borapetensis|https://inaturalist-open-data.s3.amazonaws.com/photos/574131511/large.jpg|R
+Yasuhikotakia morleti|https://inaturalist-open-data.s3.amazonaws.com/photos/198571472/large.jpeg|L
+Sarotherodon galilaeus|https://inaturalist-open-data.s3.amazonaws.com/photos/314660220/large.jpg|L
+Acanthostracion polygonium|https://inaturalist-open-data.s3.amazonaws.com/photos/565857404/large.jpg|L
+Bodianus axillaris|https://inaturalist-open-data.s3.amazonaws.com/photos/422025771/large.jpg|L
+Acanthurus nigricans|https://inaturalist-open-data.s3.amazonaws.com/photos/32272476/large.jpeg|L
+Lepidiolamprologus boulengeri|https://inaturalist-open-data.s3.amazonaws.com/photos/390855724/large.jpeg|L
+Epiplatys annulatus|https://inaturalist-open-data.s3.amazonaws.com/photos/87514767/large.jpeg|R
+Corydoras elegans|https://upload.wikimedia.org/wikipedia/commons/f/f3/Corydoras_elegans.jpg|L
+Trigonostigma espei|https://inaturalist-open-data.s3.amazonaws.com/photos/76423911/large.jpg|L
+Lutjanus jocu|https://inaturalist-open-data.s3.amazonaws.com/photos/12116061/large.jpg|L
+Bodianus rufus|https://inaturalist-open-data.s3.amazonaws.com/photos/132031/large.jpg|L
+Salarias fasciatus|https://inaturalist-open-data.s3.amazonaws.com/photos/622450520/large.jpg|R
