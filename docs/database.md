@@ -1,0 +1,82 @@
+# Database
+
+PostgreSQL, managed with Prisma. The schema is in [`packages/database/prisma/schema.prisma`](../packages/database/prisma/schema.prisma) and carries comments on the fields that need explaining.
+
+## Model
+
+```mermaid
+erDiagram
+  TaxonClass ||--o{ TaxonOrder : has
+  TaxonOrder ||--o{ Family : has
+  Family ||--o{ FishSpecies : has
+  FishSpecies ||--o{ CommonName : "is called"
+  FishSpecies ||--o{ Synonym : "was called"
+  FishSpecies ||--o{ SpeciesText : "is described by"
+  FishSpecies ||--o{ SpeciesHabitat : "lives in"
+  Habitat ||--o{ SpeciesHabitat : ""
+  FishSpecies ||--o{ SpeciesCountry : "occurs in"
+  Country ||--o{ SpeciesCountry : ""
+  FishSpecies ||--o{ SpeciesRegion : "occurs in"
+  Region ||--o{ SpeciesRegion : ""
+  FishSpecies ||--o{ SpeciesWaterBody : "occurs in"
+  WaterBody ||--o{ SpeciesWaterBody : ""
+  FishSpecies ||--o| Diet : has
+  FishSpecies ||--o{ FoodItem : eats
+  FishSpecies ||--o{ FeedingInteraction : "predator or prey"
+  FishSpecies ||--o| Reproduction : has
+  FishSpecies ||--o| Conservation : has
+  FishSpecies ||--o{ Threat : faces
+  FishSpecies ||--o| AquariumProfile : has
+  FishSpecies ||--o{ PriceEstimate : costs
+  FishSpecies ||--o{ SpeciesImage : "is shown in"
+  FishSpecies ||--o{ SpeciesReference : cites
+  Reference ||--o{ SpeciesReference : ""
+```
+
+`HabitatTranslation`, `GlossaryTerm`, `GlossaryTranslation` and `DataSource` complete the 30 tables.
+
+## Rules worth knowing
+
+- **Ids**: imported species keep their FishBase code. Species created through the API start at 10,000,000.
+- **No duplicates**: `scientificName` and `slug` are unique, and synonyms point to the accepted species.
+- **Unknown values are null.** `missingFields` lists what is missing, `completeness` goes from 0 to 100, and `confidence` is `LOW`, `MEDIUM` or `HIGH`, from the completeness and the number of cited works.
+- **Prices** always carry currency, region, date, shop and address. A check constraint keeps `min` at or below `max`.
+- **Images** always carry author, license and address of the original. A cutout has the kind `CUTOUT`, and a photo has the kind `PHOTO`.
+- **Search** uses `searchText`, a lowercase column without accents that joins names, synonyms and family, with a trigram index.
+
+## Migrations
+
+```bash
+npm run migrate:deploy -w @aquafy/database                 # apply
+npm run migrate:dev -w @aquafy/database -- --name add_x    # create after editing the schema
+```
+
+`migrate:dev` creates a temporary database, so its role needs the `CREATEDB` permission.
+
+## Seed
+
+`npm run seed -w @aquafy/database` loads the snapshot in one transaction. It is safe to repeat: species are updated in place, their details are replaced as a whole, and species created through the API stay untouched. If anything fails, the database stays as it was.
+
+## Current content
+
+| Records | Number |
+| --- | ---: |
+| Species | 36,128 |
+| Common names, synonyms and family searchable for | every species |
+| Occurrences by country | 183,148 |
+| Descriptive texts | 77,593 |
+| Photos | 53,759, of 15,238 species |
+| Cutouts | 1,180 |
+| Aquarium profiles | 3,855 |
+| Prices observed | 91, of 51 species |
+| Feeding records | 8,017 |
+| Cited works | 17,018 |
+
+## Backup
+
+```bash
+pg_dump --format=custom --file=aquafy.dump "$DATABASE_URL"
+pg_restore --clean --if-exists --dbname="$DATABASE_URL" aquafy.dump
+```
+
+Imported data can always be rebuilt from the repository. Only species managed through the API depend on backups.

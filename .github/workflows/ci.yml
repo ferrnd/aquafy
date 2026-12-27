@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DATABASE_URL: postgresql://aquafy:aquafy@localhost:5432/aquafy
+  INTERNAL_API_KEY: continuous-integration
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  quality:
+    name: Lint, types and contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run build -w @aquafy/database
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: The web client matches the API
+        run: |
+          npm run build -w @aquafy/api
+          npm run openapi -w @aquafy/api
+          npm run api:types -w @aquafy/web
+          git diff --exit-code -- apps/web/src/lib/api-types.ts apps/api/openapi.json
+
+  tests:
+    name: Unit, data and API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services: &services
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_USER: aquafy, POSTGRES_PASSWORD: aquafy, POSTGRES_DB: aquafy }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U aquafy" --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build -w @aquafy/database
+      - run: npm run migrate:deploy -w @aquafy/database
+      - run: npm run seed -w @aquafy/database
+      - run: npm test
+
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services: *services
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build -w @aquafy/database
+      - run: npm run migrate:deploy -w @aquafy/database
+      - run: npm run seed -w @aquafy/database
+      - run: npm run build -w @aquafy/api
+      - run: npm run build -w @aquafy/web
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Start the API and the site
+        run: |
+          npm start -w @aquafy/api > api.log 2>&1 &
+          npm start -w @aquafy/web > web.log 2>&1 &
+          curl --silent --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://localhost:4000/api/v1/health
+          curl --silent --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://localhost:3000/en
+      - run: npm run e2e -w @aquafy/web
+      - name: Server logs
+        if: failure()
+        run: tail -n 60 api.log web.log
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          retention-days: 7
+
+  docker:
+    name: Docker images
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up --build --detach --wait --wait-timeout 900
+      - name: The stack answers
+        run: |
+          curl --fail --silent http://localhost:4000/api/v1/fish/slug/arapaima-gigas | grep --quiet 'Arapaima gigas'
+          curl --fail --silent http://localhost:3000/pt-BR/fish/arapaima-gigas | grep --quiet 'Pirarucu'
+      - name: Container logs
+        if: failure()
+        run: docker compose logs --tail 80

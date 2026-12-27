@@ -9,6 +9,8 @@ import { fishFilters, type FishFilters, type FishInput, type FishQuery } from '.
 
 const FOOD_WEB_LIMIT = 24;
 
+const SLUGS_PER_PAGE = 10_000;
+
 @Injectable()
 export class FishService {
   constructor(@InjectPrisma() private readonly prisma: PrismaClient) {}
@@ -64,6 +66,16 @@ export class FishService {
         id
       LIMIT ${limit}`;
     return this.cards(rows.map((row) => row.id));
+  }
+
+  async slugs(page: number) {
+    const rows = await this.prisma.fishSpecies.findMany({
+      select: { slug: true, updatedAt: true },
+      orderBy: { id: 'asc' },
+      skip: (page - 1) * SLUGS_PER_PAGE,
+      take: SLUGS_PER_PAGE,
+    });
+    return rows.map((row) => ({ slug: row.slug, updatedAt: row.updatedAt.toISOString() }));
   }
 
   async random(filters: FishFilters) {

@@ -55,6 +55,7 @@ export const fishFilters = localeQuery.extend({
   habitat: list(slug).describe('Habitat slugs, listed at /habitats'),
   country: list(z.string().trim().toUpperCase().length(2)).describe('ISO 3166-1 alpha-2 codes where the species occurs'),
   continent: list(z.enum(Continent)),
+  native: flag.describe('With a country or continent, leaves out species introduced there'),
   endemic: flag.describe('Only species restricted to a single country'),
   iucn: list(z.enum(IucnCategory)),
   threatened: flag.describe('Only species assessed as CR, EN or VU'),

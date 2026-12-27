@@ -1,0 +1,45 @@
+type Format = (value: number, options?: { maximumSignificantDigits?: number }) => string;
+
+const rounded = { maximumSignificantDigits: 3 } as const;
+
+/** 2.2 → "2.2 cm", 4.1 m for anything over a metre. */
+export function formatLength(cm: number, format: Format) {
+  return cm >= 100 ? `${format(cm / 100, rounded)} m` : `${format(cm, rounded)} cm`;
+}
+
+export function formatWeight(grams: number, format: Format) {
+  if (grams >= 1_000_000) return `${format(grams / 1_000_000, rounded)} t`;
+  return grams >= 1000 ? `${format(grams / 1000, rounded)} kg` : `${format(grams, rounded)} g`;
+}
+
+export const formatDepth = (metres: number, format: Format) => `${format(Math.round(metres))} m`;
+
+/** "24 to 28 °C" as 24–28, or one bound when the other is unknown. Null without data. */
+export function formatRange(range: { min: number | null; max: number | null }, unit: string, format: Format) {
+  const { min, max } = range;
+  const suffix = unit && ` ${unit}`;
+  if (min === null && max === null) return null;
+  if (min === null || max === null || min === max) return `${format((min ?? max)!)}${suffix}`;
+  return `${format(min)}–${format(max)}${suffix}`;
+}
+
+const STEPS = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
+
+/** Length of the scale bar for a fish: the longest round number under 40% of its body. */
+export function scaleBar(lengthCm: number) {
+  const step = STEPS.findLast((value) => value <= lengthCm * 0.4) ?? STEPS[0]!;
+  return { cm: step, share: step / lengthCm };
+}
+
+/**
+ * Width of a cutout for each unit of body length. Fishes lie along the picture,
+ * so it is 1, except for those that stand, as seahorses do.
+ */
+export const widthPerLength = (cutout: { width: number | null; height: number | null } | null) =>
+  cutout?.width && cutout.height && cutout.height > cutout.width * 1.5 ? cutout.width / cutout.height : 1;
+
+/** Ocean zones by depth, for the depth gauge. */
+export const DEPTH_STOPS = [0, 200, 1000, 4000, 6000, 11000];
+
+/** Position from 0 to 1 on a scale that gives the shallows most of the room. */
+export const depthPosition = (metres: number) => Math.min(1, Math.log10(1 + metres / 10) / Math.log10(1 + 11000 / 10));

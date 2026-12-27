@@ -1,0 +1,138 @@
+{
+  "hero/sharks-and-jacks": {
+    "width": 1920,
+    "height": 1157,
+    "author": "Avoini",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jack_fish_and_reef_sharks.jpg"
+  },
+  "hero/aquarium": {
+    "width": 1280,
+    "height": 960,
+    "author": "Brudinho5",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aquascape_im_Triangel_Design.jpg"
+  },
+  "habitats/rivers-and-streams": {
+    "width": 960,
+    "height": 640,
+    "author": "Liquid Art",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Drina_River_Starting_Point_Underwater_-_The_place_where_Piva_and_Tara_river_waters_meet.jpg"
+  },
+  "habitats/lakes": {
+    "width": 960,
+    "height": 641,
+    "author": "Sergey Pesterev",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Baikal_in_winter.jpg"
+  },
+  "habitats/swamps-and-floodplains": {
+    "width": 960,
+    "height": 539,
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flavio_Andre_Pantanal_Vista_aerea_Pocone_MT_(40958332021).jpg"
+  },
+  "habitats/caves": {
+    "width": 960,
+    "height": 720,
+    "author": "dronepicr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diving_the_Cenotes_in_Yucatan,_Mexico_(41791832870).jpg"
+  },
+  "habitats/estuaries": {
+    "width": 960,
+    "height": 664,
+    "author": "Adam Cli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dart_estuary_2.jpg"
+  },
+  "habitats/mangroves": {
+    "width": 960,
+    "height": 640,
+    "author": "KimonBerlin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:They%27re_used_by_the_mangroves_to_breathe_since_normal_roots_are_underwater_most_of_the_time_(6768976247).jpg"
+  },
+  "habitats/tide-pools": {
+    "width": 960,
+    "height": 640,
+    "author": "The Cosmonaut",
+    "license": "CC BY-SA 2.5 ca",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tide_pool_-_Cape_Enrage.jpg"
+  },
+  "habitats/seagrass-beds": {
+    "width": 960,
+    "height": 720,
+    "author": "Giovanni Ciccarello",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Posidonia_oceanica_in_Sicily_1.jpg"
+  },
+  "habitats/reefs": {
+    "width": 960,
+    "height": 676,
+    "author": "USFWS - Pacific Region",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_school_of_manini_at_Kingman_Reef_NWR_(12197790793).jpg"
+  },
+  "habitats/rocky-bottoms": {
+    "width": 960,
+    "height": 640,
+    "author": "National Marine Sanctuaries",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MBNMS_-_Anemone_in_Kelp_(27225664213).jpg"
+  },
+  "habitats/sandy-and-muddy-bottoms": {
+    "width": 960,
+    "height": 540,
+    "author": "Kris Mikael Krister",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southern_Stingray_Dasyatis_Americana_(227919279).jpeg"
+  },
+  "habitats/coastal-seas": {
+    "width": 960,
+    "height": 720,
+    "author": "Peter Southwood",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kelp_forest_at_Strawberry_Rocks_PC013138.jpg"
+  },
+  "habitats/open-ocean": {
+    "width": 960,
+    "height": 638,
+    "author": "Marc Taquet",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Requin_soyeux_accompagn%C3%A9_de_coureurs_arc-en-ciel_(Ifremer_00577-68946_-_27934).jpg"
+  },
+  "habitats/deep-sea": {
+    "width": 960,
+    "height": 720,
+    "author": "Image courtesy of Submarine Ring of Fire 2006 Exploration, NOAA Vents Program.",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Expl1373_-_Flickr_-_NOAA_Photo_Library.jpg"
+  },
+  "habitats/polar-seas": {
+    "width": 960,
+    "height": 639,
+    "author": "Erwan AMICE",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ice_planet_and_antarctic_jellyfish.jpg"
+  }
+}

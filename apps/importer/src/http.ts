@@ -7,7 +7,8 @@ export const cacheDir = resolve(import.meta.dirname, '../../../.cache');
 
 /** Optional URL or email sent to the sources. Never sent unless it is set. */
 const contact = process.env.IMPORTER_CONTACT;
-const USER_AGENT = `aquafy-importer/0.1 (${contact || 'open source fish encyclopedia'})`;
+// Says nothing about who runs it unless they fill in IMPORTER_CONTACT.
+const USER_AGENT = `species-data-importer/0.1${contact ? ` (${contact})` : ''}`;
 
 /**
  * Wikimedia allows 10 requests per minute, over all of its sites, to clients
@@ -16,7 +17,7 @@ const USER_AGENT = `aquafy-importer/0.1 (${contact || 'open source fish encyclop
  */
 export const wikimedia = contact
   ? { intervalMs: 400, speciesLimit: Infinity }
-  : { intervalMs: 6500, speciesLimit: 3000 };
+  : { intervalMs: 6500, speciesLimit: 3060 };
 
 /** GET with retries. Honours Retry-After and backs off on 429 and 5xx. */
 export async function get(url: string, headers: Record<string, string> = {}): Promise<Response> {
@@ -61,14 +62,21 @@ export function isCached(path: string) {
  * Fetches `items` in batches, one request at a time and at most one request per
  * `intervalMs`. Every batch is cached, so an interrupted run resumes.
  */
-export async function fetchInBatches<T, R>(options: {
+export async function fetchInBatches<T extends { matchedByName: boolean }, R>(options: {
   name: string;
   items: T[];
   size: number;
   intervalMs: number;
   fetchBatch: (batch: T[]) => Promise<R[]>;
 }): Promise<R[]> {
-  const { name, items, size, intervalMs, fetchBatch } = options;
+  // Species matched by name keep batches of their own, so finding more of them never shifts the others.
+  const linked = options.items.filter((item) => !item.matchedByName);
+  const byName = options.items.filter((item) => item.matchedByName);
+  if (linked.length && byName.length) {
+    return [...(await fetchInBatches({ ...options, items: linked })), ...(await fetchInBatches({ ...options, items: byName }))];
+  }
+  const { items, size, intervalMs, fetchBatch } = options;
+  const name = byName.length ? `${options.name}-by-name` : options.name;
   const results: R[] = [];
   const total = Math.ceil(items.length / size);
   for (let index = 0; index < total; index++) {

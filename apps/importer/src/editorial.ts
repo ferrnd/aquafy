@@ -7,7 +7,7 @@ const readJson = <T>(path: string): T => JSON.parse(readFileSync(resolve(dir, pa
 export type Locale = 'en' | 'pt';
 type Localised<T> = Record<Locale, T>;
 
-/** Hand-written profile that completes and overrides the imported data. */
+/** In-depth profile that completes and overrides the imported data. */
 export interface EditorialSpecies {
   scientificName: string;
   names?: Partial<Localised<string>>;
@@ -47,6 +47,7 @@ export interface Cutout {
 export const editorialSpecies = () =>
   readdirSync(resolve(dir, 'species')).flatMap((file) => readJson<EditorialSpecies[]>(`species/${file}`));
 
+export const familyNames = () => readJson<Record<string, string>>('family-names.json');
 export const portugueseNames = () => readJson<Record<string, string>>('portuguese-names.json');
 export const habitatTexts = () =>
   readJson<Record<string, Localised<{ name: string; description: string }>>>('habitats.json');

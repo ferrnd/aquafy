@@ -48,6 +48,9 @@ async function bySpecies(table: FishBaseTable, columns?: string[]) {
   return (id: number) => groups.get(id) ?? [];
 }
 
+/** "Acanturídeos. Peixes-cirurgião" opens with the Latin name in Portuguese. */
+const familyNamePt = (name: string) => capitalise(name.split('. ').at(-1)!) || null;
+
 function splitName(name: string | null) {
   const parts = /^(.+?) \((.+)\)$/.exec(name ?? '');
   return parts ? [parts[1]!, parts[2]!] : [name];
@@ -135,6 +138,7 @@ export async function build() {
   const idByName = new Map([...scientificNames].map(([id, name]) => [name, id]));
 
   const portugueseNames = editorial.portugueseNames();
+  const familyNames = editorial.familyNames();
   const profiles = new Map(editorial.editorialSpecies().map((profile) => [profile.scientificName, profile]));
   const cutouts = Map.groupBy(editorial.cutouts(), (cutout) => cutout.scientificName);
   const prices = editorial.prices();
@@ -278,6 +282,10 @@ export async function build() {
       if (!country || !countries.has(country) || !status || entry.CurrentPresence === 'absent') continue;
       inCountries.set(country, strongest(inCountries.get(country), status));
     }
+    // FishBase seldom marks endemism. A species that never enters the sea and
+    // has a single country outside its introductions is endemic to that country.
+    const original = [...inCountries].filter(([, status]) => status !== 'INTRODUCED');
+    if (!saltwater && original.length === 1 && original[0]![1] === 'NATIVE') inCountries.set(original[0]![0], 'ENDEMIC');
     for (const [countryId, status] of inCountries) out.SpeciesCountry.push({ speciesId: id, countryId, status });
     const inRegions = new Map<string, string>();
     for (const entry of regionRows(id)) {
@@ -602,7 +610,7 @@ export async function build() {
         id: Number(row.FamCode),
         name: text(row.Family),
         nameEn: text(row.CommonName) || null,
-        namePt: text(row.CommonName_Portuguese) || null,
+        namePt: familyNames[text(row.Family)] ?? familyNamePt(text(row.CommonName_Portuguese)),
         orderId: orderIds.get(text(row.Order)),
       })),
   );

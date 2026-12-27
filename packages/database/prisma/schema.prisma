@@ -662,7 +662,7 @@ model Threat {
 model AquariumProfile {
   speciesId            Int                  @id
   species              FishSpecies          @relation(fields: [speciesId], references: [id], onDelete: Cascade)
-  /// EDITORIAL when reviewed by hand, FISHBASE when only trade data exists.
+  /// EDITORIAL when written for this project from cited pages, FISHBASE when only trade data exists.
   provenance           TextProvenance
   trade                AquariumTrade?
   suitability          AquariumSuitability?

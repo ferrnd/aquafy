@@ -1,0 +1,23 @@
+name: Data correction
+description: A species page shows something wrong, or misses something a source confirms
+labels: [data]
+body:
+  - type: input
+    id: species
+    attributes:
+      label: Species
+      description: Scientific name or catalogue code
+      placeholder: Paracheirodon innesi, AQF-10691
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Name the field and the value you expect.
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Corrections need a source other people can check, such as an article, a FishBase page or an IUCN assessment.
+    validations: { required: true }

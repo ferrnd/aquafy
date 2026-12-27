@@ -1,6 +1,6 @@
 {
   "name": "aquafy",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "A bilingual encyclopedia of the world's fishes",
   "license": "MIT",
@@ -15,10 +15,19 @@
   "scripts": {
     "build": "npm run build -ws --if-present",
     "typecheck": "npm run typecheck -ws --if-present",
-    "test": "npm run test -ws --if-present"
+    "test": "npm run test -ws --if-present",
+    "lint": "eslint --max-warnings 0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
-    "typescript": "5.9"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0"
+  },
+  "type": "module",
+  "overrides": {
+    "effect": "^3.22.6",
+    "mysql2": "^3.27.0"
   }
 }
