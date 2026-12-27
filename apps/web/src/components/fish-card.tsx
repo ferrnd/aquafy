@@ -8,7 +8,7 @@ import { FishArt } from './fish-art';
 import { IucnBadge } from './iucn-badge';
 
 /** A specimen plate: cutout, scale bar with the real size, names and status. */
-export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { fish: Fish; priority?: boolean; heading?: 'h2' | 'h3' }) {
+export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { fish: Fish; priority?: boolean; heading?: 'h2' | 'h3' | 'h4' }) {
   const t = useTranslations('card');
   const water = useTranslations('enums.water');
   const locale = useLocale();
@@ -18,8 +18,8 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
 
   return (
     <article className="group relative flex h-full flex-col">
-      <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[3px] bg-plate p-6 transition-colors group-hover:bg-foam">
-        <div className="grid h-full w-full place-items-center">
+      <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[3px] bg-plate px-6 pt-10 pb-9 transition-colors group-hover:bg-foam">
+        <div className="grid h-full min-h-0 w-full place-items-center">
           <FishArt fish={fish} priority={priority} sizes="(min-width: 1280px) 280px, (min-width: 640px) 33vw, 90vw" className={fish.cutout ? 'max-h-full' : 'max-w-[72%]'} />
         </div>
         {!fish.cutout && <p className="absolute right-3 bottom-2 left-3 text-center text-[0.8rem] text-muted">{t('illustration')}</p>}
@@ -51,9 +51,19 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
   );
 }
 
-export function FishGrid({ fish, priority = 0, heading }: { fish: Fish[]; priority?: number; heading?: 'h2' | 'h3' }) {
+export function FishGrid({
+  fish,
+  priority = 0,
+  heading,
+  columns = 'xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4',
+}: {
+  fish: Fish[];
+  priority?: number;
+  heading?: 'h2' | 'h3' | 'h4';
+  columns?: string;
+}) {
   return (
-    <ul className="grid gap-x-6 gap-y-10 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+    <ul className={`grid gap-x-6 gap-y-10 ${columns}`}>
       {fish.map((item, index) => (
         <li key={item.id}>
           <FishCard fish={item} priority={index < priority} heading={heading} />
