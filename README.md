@@ -13,6 +13,8 @@ Aquafy covers fishes of rivers, lakes, estuaries, reefs, the open ocean and the 
 | --- | --- |
 | ![Catalogue with combined filters](docs/images/catalogue.jpg) | ![Page of the arapaima](docs/images/species.jpg) |
 
+![Four species drawn to the same scale](docs/images/compare.jpg)
+
 ## Features
 
 - **Species pages**: identification, physical traits, distribution map, diet, food web, reproduction, conservation status, aquarium care, photos of living animals, sources and the list of facts still missing
