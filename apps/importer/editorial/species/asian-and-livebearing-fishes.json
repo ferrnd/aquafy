@@ -1,0 +1,869 @@
+[
+  {
+    "scientificName": "Betta splendens",
+    "names": {
+      "en": "Siamese fighting fish",
+      "pt": "Betta"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "An air-breathing fish from the rice paddies and floodplains of Thailand. Centuries of selection turned a small brown fish into hundreds of colour and fin varieties.",
+        "pt": "Peixe que respira ar, dos arrozais e várzeas da Tailândia. Séculos de seleção transformaram um peixinho marrom em centenas de variedades de cor e nadadeira."
+      },
+      "APPEARANCE": {
+        "en": "Wild fish are short-finned and dark, with green or blue iridescence. Males of the farmed varieties carry large flowing fins.",
+        "pt": "Os selvagens têm nadadeiras curtas e cor escura, com iridescência verde ou azul. Machos das variedades criadas têm nadadeiras grandes e soltas."
+      },
+      "DIET": {
+        "en": "Feeds on zooplankton and on the larvae of mosquitoes and other insects.",
+        "pt": "Alimenta-se de zooplâncton e de larvas de mosquitos e outros insetos."
+      },
+      "REPRODUCTION": {
+        "en": "The male builds a bubble nest at the surface, places the eggs in it and guards them alone.",
+        "pt": "O macho constrói um ninho de bolhas na superfície, coloca os ovos nele e os guarda sozinho."
+      },
+      "CONSERVATION": {
+        "en": "Vulnerable in the wild, although farmed by the million. Drainage and pollution of wetlands and crossing with escaped farmed bettas threaten the native populations.",
+        "pt": "Vulnerável na natureza, embora seja criado aos milhões. A drenagem e a poluição de áreas alagadas e o cruzamento com bettas de criação que escapam ameaçam as populações nativas."
+      },
+      "AQUARIUM": {
+        "en": "Best kept alone. Two males fight, and long fins attract nippers. Despite how it is sold, it needs a heated and filtered tank of about 40 litres, not a bowl.",
+        "pt": "Melhor sozinho. Dois machos brigam, e nadadeiras longas atraem mordidas. Apesar da forma como é vendido, precisa de um aquário aquecido e filtrado de cerca de 40 litros, e não de um pote."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "AGGRESSIVE",
+      "minTankLengthCm": 45,
+      "minVolumeL": 41,
+      "minGroup": 1,
+      "tempMinC": 22,
+      "tempMaxC": 30,
+      "phMin": 6,
+      "phMax": 8,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "LOW",
+      "waterFlow": "LOW",
+      "substrate": "ANY",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/betta-splendens/",
+      "https://www.fishbase.org/summary/Betta-splendens.html"
+    ],
+    "threats": {
+      "kinds": [
+        "POLLUTION",
+        "HABITAT_LOSS"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Siamese_fighting_fish"
+    }
+  },
+  {
+    "scientificName": "Trichogaster lalius",
+    "names": {
+      "en": "Dwarf gourami",
+      "pt": "Colisa-lália"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A small labyrinth fish from the slow waters of the Ganges and Brahmaputra basins.",
+        "pt": "Pequeno anabantídeo das águas lentas das bacias do Ganges e do Brahmaputra."
+      },
+      "APPEARANCE": {
+        "en": "Males have oblique red and turquoise bars. Females are silvery. The pelvic fins work as feelers.",
+        "pt": "Os machos têm barras oblíquas vermelhas e turquesa. As fêmeas são prateadas. As pélvicas funcionam como tentáculos sensoriais."
+      },
+      "AQUARIUM": {
+        "en": "Shy and territorial. One male per tank, plenty of plants and calm companions. Buy from a reliable source, since farmed fish often carry an incurable virus.",
+        "pt": "Tímida e territorial. Um macho por aquário, muitas plantas e companheiros calmos. Compre de fonte confiável, pois peixes de criação podem carregar um vírus sem cura."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minTankLengthCm": 60,
+      "minVolumeL": null,
+      "minGroup": 1,
+      "tempMinC": 22,
+      "tempMaxC": 27,
+      "phMin": 6,
+      "phMax": 7.5,
+      "hardnessMinDh": 2,
+      "hardnessMaxDh": 18,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "LOW",
+      "waterFlow": "LOW",
+      "substrate": "ANY",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/trichogaster-lalius/",
+      "https://www.fishbase.org/summary/Trichogaster-lalius.html"
+    ]
+  },
+  {
+    "scientificName": "Trichopodus leerii",
+    "names": {
+      "en": "Pearl gourami",
+      "pt": "Tricogaster-leeri"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A gourami from acidic lowland swamps of the Malay Peninsula, Sumatra and Borneo.",
+        "pt": "Gourami de pântanos ácidos de baixada da Península Malaia, de Sumatra e de Bornéu."
+      },
+      "APPEARANCE": {
+        "en": "Mosaic of pearly dots over a brown body with a dark line to the tail. Males turn orange-red at the throat.",
+        "pt": "Mosaico de pontos perolados sobre corpo marrom, com linha escura até a cauda. Os machos ficam vermelho-alaranjados na garganta."
+      },
+      "AQUARIUM": {
+        "en": "One of the most peaceful gouramis. Offer plants that reach the surface and avoid boisterous tankmates.",
+        "pt": "Um dos gouramis mais pacíficos. Ofereça plantas que cheguem à superfície e evite companheiros agitados."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 90,
+      "minVolumeL": 81,
+      "minGroup": 2,
+      "tempMinC": 24,
+      "tempMaxC": 30,
+      "phMin": 5.5,
+      "phMax": 8,
+      "hardnessMinDh": 2,
+      "hardnessMaxDh": 30,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "ANY",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/trichopodus-leerii/",
+      "https://www.fishbase.org/summary/Trichopodus-leerii.html"
+    ]
+  },
+  {
+    "scientificName": "Poecilia reticulata",
+    "names": {
+      "en": "Guppy",
+      "pt": "Lebiste (Guppy)"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A livebearer from northeastern South America, spread around the world by aquarists and by mosquito control campaigns.",
+        "pt": "Vivíparo do nordeste da América do Sul, espalhado pelo mundo por aquaristas e por campanhas de controle de mosquitos."
+      },
+      "APPEARANCE": {
+        "en": "Males are small, with colourful tails and spots. Females are larger, plain and round-bellied.",
+        "pt": "Os machos são pequenos, com cauda e manchas coloridas. As fêmeas são maiores, discretas e de ventre arredondado."
+      },
+      "REPRODUCTION": {
+        "en": "Females give birth to live young about every four weeks and can store sperm from one mating for several broods.",
+        "pt": "As fêmeas dão à luz filhotes vivos a cada quatro semanas, aproximadamente, e guardam o esperma de um acasalamento para várias ninhadas."
+      },
+      "ECOLOGY": {
+        "en": "Introduced to dozens of countries, it often displaces small native fishes. Never release aquarium guppies into rivers or lakes.",
+        "pt": "Introduzido em dezenas de países, muitas vezes desloca pequenos peixes nativos. Nunca solte lebistes de aquário em rios ou lagos."
+      },
+      "AQUARIUM": {
+        "en": "Hardy, peaceful and prolific. Keep two or three females for each male and avoid fin nippers.",
+        "pt": "Resistente, pacífico e prolífico. Mantenha duas ou três fêmeas para cada macho e evite peixes que mordem nadadeiras."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 45,
+      "minVolumeL": 41,
+      "minGroup": 5,
+      "tempMinC": 17,
+      "tempMaxC": 28,
+      "phMin": 7,
+      "phMax": 8.5,
+      "hardnessMinDh": 8,
+      "hardnessMaxDh": 30,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "LOW",
+      "waterFlow": "LOW",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/poecilia-reticulata/",
+      "https://www.fishbase.org/summary/Poecilia-reticulata.html"
+    ]
+  },
+  {
+    "scientificName": "Xiphophorus hellerii",
+    "names": {
+      "en": "Green swordtail",
+      "pt": "Espada"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A Central American livebearer whose males grow a long sword on the lower tail lobe.",
+        "pt": "Vivíparo da América Central cujos machos desenvolvem uma longa espada no lobo inferior da cauda."
+      },
+      "APPEARANCE": {
+        "en": "Wild fish are green with a red stripe. Aquarium strains are mostly red, orange or black.",
+        "pt": "Os selvagens são verdes com faixa vermelha. As linhagens de aquário são principalmente vermelhas, laranja ou pretas."
+      },
+      "AQUARIUM": {
+        "en": "Active swimmer and good jumper. Males bully each other, so keep one male with several females.",
+        "pt": "Nadador ativo e bom saltador. Os machos se intimidam, então mantenha um macho com várias fêmeas."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 120,
+      "minVolumeL": 108,
+      "minGroup": 4,
+      "tempMinC": 16,
+      "tempMaxC": 28,
+      "phMin": 7,
+      "phMax": 8,
+      "hardnessMinDh": 10,
+      "hardnessMaxDh": 25,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "MODERATE",
+      "waterFlow": "MODERATE",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/xiphophorus-hellerii/",
+      "https://www.fishbase.org/summary/Xiphophorus-hellerii.html"
+    ]
+  },
+  {
+    "scientificName": "Xiphophorus maculatus",
+    "names": {
+      "en": "Southern platyfish",
+      "pt": "Plati"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A stout, peaceful livebearer from springs and slow canals of Mexico and Central America.",
+        "pt": "Vivíparo robusto e pacífico de nascentes e canais lentos do México e da América Central."
+      },
+      "APPEARANCE": {
+        "en": "Short, deep body without a sword, in almost every colour in aquarium strains.",
+        "pt": "Corpo curto e alto, sem espada, em quase todas as cores nas linhagens de aquário."
+      },
+      "AQUARIUM": {
+        "en": "One of the best fishes for beginners. Prefers moderately hard, neutral to alkaline water.",
+        "pt": "Um dos melhores peixes para iniciantes. Prefere água moderadamente dura, de neutra a alcalina."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 4,
+      "tempMinC": 20,
+      "tempMaxC": 26,
+      "phMin": 7,
+      "phMax": 8.2,
+      "hardnessMinDh": 10,
+      "hardnessMaxDh": 30,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "LOW",
+      "waterFlow": "LOW",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/xiphophorus-maculatus/",
+      "https://www.fishbase.org/summary/Xiphophorus-maculatus.html"
+    ]
+  },
+  {
+    "scientificName": "Poecilia sphenops",
+    "names": {
+      "en": "Molly",
+      "pt": "Molinésia"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "An algae-eating livebearer from Mexico to Colombia that tolerates brackish water.",
+        "pt": "Vivíparo comedor de algas, do México à Colômbia, que tolera água salobra."
+      },
+      "APPEARANCE": {
+        "en": "Silver to olive in the wild. The all-black variety is the best known in aquariums.",
+        "pt": "Prateada a oliva na natureza. A variedade toda preta é a mais conhecida nos aquários."
+      },
+      "AQUARIUM": {
+        "en": "Needs hard, alkaline water and vegetable food. It weakens quickly in the soft, acidic water that tetras prefer.",
+        "pt": "Precisa de água dura e alcalina e de alimento vegetal. Enfraquece rápido na água mole e ácida que os tetras preferem."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 90,
+      "minVolumeL": 81,
+      "minGroup": 4,
+      "tempMinC": 21,
+      "tempMaxC": 28,
+      "phMin": 7,
+      "phMax": 8.5,
+      "hardnessMinDh": 15,
+      "hardnessMaxDh": 30,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/poecilia-sphenops/",
+      "https://www.fishbase.org/summary/Poecilia-sphenops.html"
+    ]
+  },
+  {
+    "scientificName": "Danio rerio",
+    "names": {
+      "en": "Zebra danio",
+      "pt": "Paulistinha"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A small cyprinid from South Asia that became one of the main model animals in genetics and medicine, because its embryos are transparent and grow fast.",
+        "pt": "Pequeno ciprinídeo do sul da Ásia que se tornou um dos principais animais-modelo da genética e da medicina, porque os embriões são transparentes e crescem rápido."
+      },
+      "APPEARANCE": {
+        "en": "Slender body with horizontal blue and gold stripes that extend onto the tail and anal fins.",
+        "pt": "Corpo esguio com listras horizontais azuis e douradas que se estendem até a caudal e a anal."
+      },
+      "AQUARIUM": {
+        "en": "Fast, hardy and tolerant of cool water. Keep eight or more in a long tank.",
+        "pt": "Rápido, resistente e tolerante a água fresca. Mantenha oito ou mais em um aquário comprido."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 90,
+      "minVolumeL": 81,
+      "minGroup": 8,
+      "tempMinC": 18,
+      "tempMaxC": 25,
+      "phMin": 6,
+      "phMax": 8,
+      "hardnessMinDh": 5,
+      "hardnessMaxDh": 20,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "MODERATE",
+      "waterFlow": "MODERATE",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/danio-rerio/",
+      "https://www.fishbase.org/summary/Danio-rerio.html"
+    ]
+  },
+  {
+    "scientificName": "Carassius auratus",
+    "names": {
+      "en": "Goldfish",
+      "pt": "Kinguio (Peixe-dourado)"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "Domesticated in China more than a thousand years ago. It is the oldest ornamental fish and can live for decades.",
+        "pt": "Domesticado na China há mais de mil anos. É o peixe ornamental mais antigo e pode viver por décadas."
+      },
+      "APPEARANCE": {
+        "en": "Wild fish are olive-brown. Domestic forms are orange, white, red or black, with single or double tails and many body shapes. It has no barbels, unlike the carp.",
+        "pt": "Os selvagens são marrom-oliva. As formas domésticas são laranja, brancas, vermelhas ou pretas, com cauda simples ou dupla e vários formatos de corpo. Não tem barbilhões, ao contrário da carpa."
+      },
+      "DIET": {
+        "en": "Feeds on plankton, bottom invertebrates and plant material.",
+        "pt": "Alimenta-se de plâncton, invertebrados do fundo e matéria vegetal."
+      },
+      "AQUARIUM": {
+        "en": "A pond fish, not a bowl fish. It prefers cool water, produces a lot of waste and digs up plants, so it needs volume and strong filtration.",
+        "pt": "É peixe de lago, não de pote. Prefere água fresca, produz muitos dejetos e arranca plantas, por isso precisa de volume e filtragem forte."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": null,
+      "minVolumeL": null,
+      "minGroup": 2,
+      "tempMinC": 10,
+      "tempMaxC": 24,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": false,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Carassius-auratus.html"
+    ]
+  },
+  {
+    "scientificName": "Danio margaritatus",
+    "names": {
+      "en": "Celestial pearl danio",
+      "pt": "Rasbora-galáxia"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "Discovered in 2006 in shallow spring-fed ponds in Myanmar, and in demand by aquarists within weeks.",
+        "pt": "Descoberto em 2006 em lagoas rasas alimentadas por nascentes em Mianmar, e disputado por aquaristas em poucas semanas."
+      },
+      "APPEARANCE": {
+        "en": "Two centimetres long, dark blue with pearly dots and red-banded fins.",
+        "pt": "Dois centímetros de comprimento, azul-escuro com pontos perolados e nadadeiras com faixas vermelhas."
+      },
+      "AQUARIUM": {
+        "en": "Suited to small planted tanks with other tiny, quiet species. Buy captive-bred fish to spare the wild population.",
+        "pt": "Adequado a pequenos aquários plantados com outras espécies minúsculas e calmas. Compre peixes criados em cativeiro para poupar a população selvagem."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 45,
+      "minVolumeL": 41,
+      "minGroup": 8,
+      "tempMinC": 20,
+      "tempMaxC": 26,
+      "phMin": 6.5,
+      "phMax": 7.5,
+      "hardnessMinDh": 5,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "LOW",
+      "waterFlow": "LOW",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/danio-margaritatus/",
+      "https://www.fishbase.org/summary/Danio-margaritatus.html"
+    ]
+  },
+  {
+    "scientificName": "Trigonostigma heteromorpha",
+    "names": {
+      "en": "Harlequin rasbora",
+      "pt": "Rasbora-arlequim"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A schooling cyprinid from peat swamps and forest streams of Malaysia, Singapore, Sumatra and southern Thailand.",
+        "pt": "Ciprinídeo de cardume das turfeiras e dos riachos florestais da Malásia, de Singapura, de Sumatra e do sul da Tailândia."
+      },
+      "APPEARANCE": {
+        "en": "Copper-pink body with a large black triangle on the rear half.",
+        "pt": "Corpo rosa-cobre com um grande triângulo preto na metade posterior."
+      },
+      "REPRODUCTION": {
+        "en": "Unlike most relatives, it sticks its eggs to the underside of broad leaves.",
+        "pt": "Ao contrário da maioria dos parentes, prende os ovos na parte de baixo de folhas largas."
+      },
+      "AQUARIUM": {
+        "en": "Very peaceful, colourful and easy to feed. A safe choice for a first planted tank.",
+        "pt": "Muito pacífica, colorida e fácil de alimentar. Escolha segura para um primeiro aquário plantado."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 8,
+      "tempMinC": 21,
+      "tempMaxC": 28,
+      "phMin": 5,
+      "phMax": 7.5,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 12,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/trigonostigma-heteromorpha/",
+      "https://www.fishbase.org/summary/Trigonostigma-heteromorpha.html"
+    ]
+  },
+  {
+    "scientificName": "Puntigrus tetrazona",
+    "names": {
+      "en": "Sumatra barb",
+      "pt": "Barbo-sumatra"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A bold barb from Sumatra, popular and infamous for biting fins.",
+        "pt": "Barbo ousado de Sumatra, popular e famoso por morder nadadeiras."
+      },
+      "APPEARANCE": {
+        "en": "Gold body with four black bars and red on the fins and snout.",
+        "pt": "Corpo dourado com quatro barras pretas e vermelho nas nadadeiras e no focinho."
+      },
+      "AQUARIUM": {
+        "en": "In groups of eight or more the biting stays inside the shoal. Do not combine with bettas, guppies, angelfish or gouramis.",
+        "pt": "Em grupos de oito ou mais as mordidas ficam dentro do cardume. Não combine com bettas, lebistes, acarás-bandeira ou gouramis."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minTankLengthCm": 80,
+      "minVolumeL": 72,
+      "minGroup": 8,
+      "tempMinC": 20,
+      "tempMaxC": 26,
+      "phMin": 5,
+      "phMax": 8,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 20,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": true,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "MODERATE",
+      "waterFlow": "MODERATE",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/puntigrus-tetrazona/",
+      "https://www.fishbase.org/summary/Puntigrus-tetrazona.html"
+    ]
+  },
+  {
+    "scientificName": "Puntius titteya",
+    "names": {
+      "en": "Cherry barb",
+      "pt": "Barbo-cereja"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A gentle barb found only in shaded streams of southwestern Sri Lanka.",
+        "pt": "Barbo dócil que só existe em riachos sombreados do sudoeste do Sri Lanka."
+      },
+      "APPEARANCE": {
+        "en": "Males turn cherry red when breeding. Females are fawn with a dark side stripe.",
+        "pt": "Os machos ficam vermelho-cereja na reprodução. As fêmeas são bege com faixa lateral escura."
+      },
+      "AQUARIUM": {
+        "en": "Peaceful and undemanding, ideal for planted community tanks with six or more of its kind.",
+        "pt": "Pacífico e pouco exigente, ideal para comunitários plantados, com seis ou mais da mesma espécie."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 6,
+      "tempMinC": 20,
+      "tempMaxC": 27,
+      "phMin": 6,
+      "phMax": 8,
+      "hardnessMinDh": 2,
+      "hardnessMaxDh": 20,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/puntius-titteya/",
+      "https://www.fishbase.org/summary/Puntius-titteya.html"
+    ]
+  },
+  {
+    "scientificName": "Tanichthys albonubes",
+    "names": {
+      "en": "White cloud mountain minnow",
+      "pt": "Tanictis"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A cool-water minnow from southern China, once believed extinct in the wild.",
+        "pt": "Peixinho de água fria do sul da China, já considerado extinto na natureza."
+      },
+      "APPEARANCE": {
+        "en": "Bronze body with a pearly stripe and red on the tail and dorsal fin.",
+        "pt": "Corpo bronze com faixa perolada e vermelho na cauda e na dorsal."
+      },
+      "AQUARIUM": {
+        "en": "Does well without a heater, between 14 and 22 °C. Do not mix with warm-water species.",
+        "pt": "Vive bem sem aquecedor, entre 14 e 22 °C. Não misture com espécies de água quente."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 8,
+      "tempMinC": 14,
+      "tempMaxC": 22,
+      "phMin": 6,
+      "phMax": 8.5,
+      "hardnessMinDh": 5,
+      "hardnessMaxDh": 20,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "MODERATE",
+      "waterFlow": "MODERATE",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/tanichthys-albonubes/",
+      "https://www.fishbase.org/summary/Tanichthys-albonubes.html"
+    ]
+  },
+  {
+    "scientificName": "Epalzeorhynchos bicolor",
+    "names": {
+      "en": "Redtail sharkminnow",
+      "pt": "Labeo-bicolor"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "Common in shops and Critically Endangered in nature. Practically every fish sold is farmed in Thailand.",
+        "pt": "Comum nas lojas e criticamente em perigo na natureza. Praticamente todo exemplar vendido vem de criação na Tailândia."
+      },
+      "APPEARANCE": {
+        "en": "Velvet black body with a red-orange tail and a shark-like dorsal fin.",
+        "pt": "Corpo preto aveludado, cauda vermelho-alaranjada e dorsal que lembra a de um tubarão."
+      },
+      "AQUARIUM": {
+        "en": "Keep one per tank. It becomes territorial with age and chases similar fishes.",
+        "pt": "Mantenha um por aquário. Fica territorial com a idade e persegue peixes parecidos."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "AGGRESSIVE",
+      "minTankLengthCm": 120,
+      "minVolumeL": 243,
+      "minGroup": 1,
+      "tempMinC": 20,
+      "tempMaxC": 26,
+      "phMin": 6,
+      "phMax": 8,
+      "hardnessMinDh": 2,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "SAND",
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/epalzeorhynchos-bicolor/",
+      "https://www.fishbase.org/summary/Epalzeorhynchos-bicolor.html"
+    ]
+  },
+  {
+    "scientificName": "Melanotaenia boesemani",
+    "names": {
+      "en": "Boeseman’s rainbowfish",
+      "pt": "Arco-íris-boesemani"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A two-coloured rainbowfish found only in the Ayamaru lakes of West Papua, Indonesia.",
+        "pt": "Peixe arco-íris de duas cores que só existe nos lagos Ayamaru, na Papua Ocidental, Indonésia."
+      },
+      "APPEARANCE": {
+        "en": "Steel blue front half and orange-yellow rear half, stronger in males.",
+        "pt": "Metade da frente azul-aço e metade de trás amarelo-alaranjada, mais intensas nos machos."
+      },
+      "AQUARIUM": {
+        "en": "An active schooling fish for long tanks with hard, alkaline water. Full colour takes about a year to develop.",
+        "pt": "Peixe ativo de cardume, para aquários compridos com água dura e alcalina. A cor completa leva cerca de um ano para aparecer."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 120,
+      "minVolumeL": 108,
+      "minGroup": 6,
+      "tempMinC": 27,
+      "tempMaxC": 30,
+      "phMin": 7,
+      "phMax": 8,
+      "hardnessMinDh": 10,
+      "hardnessMaxDh": 20,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "MODERATE",
+      "waterFlow": "MODERATE",
+      "substrate": "ANY",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/melanotaenia-boesemani/",
+      "https://www.fishbase.org/summary/Melanotaenia-boesemani.html"
+    ]
+  },
+  {
+    "scientificName": "Melanotaenia praecox",
+    "names": {
+      "en": "Dwarf rainbowfish",
+      "pt": "Arco-íris-neon"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A small neon-blue rainbowfish from the Mamberamo basin, in New Guinea.",
+        "pt": "Pequeno arco-íris azul-neon da bacia do Mamberamo, na Nova Guiné."
+      },
+      "APPEARANCE": {
+        "en": "Metallic blue scales and red fins in males, yellowish in females.",
+        "pt": "Escamas azul-metálicas, com nadadeiras vermelhas nos machos e amareladas nas fêmeas."
+      },
+      "AQUARIUM": {
+        "en": "Peaceful and quick. Six or more fit well in planted tanks with tetras, small barbs and corydoras.",
+        "pt": "Pacífico e veloz. Seis ou mais ficam bem em aquários plantados com tetras, barbos pequenos e coridoras."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 6,
+      "tempMinC": 23,
+      "tempMaxC": 28,
+      "phMin": 6.8,
+      "phMax": 7.5,
+      "hardnessMinDh": 5,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "MODERATE",
+      "waterFlow": "MODERATE",
+      "substrate": "ANY",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/melanotaenia-praecox/",
+      "https://www.fishbase.org/summary/Melanotaenia-praecox.html"
+    ]
+  }
+]
