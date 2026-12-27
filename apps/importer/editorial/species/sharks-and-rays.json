@@ -1,0 +1,219 @@
+[
+  {
+    "scientificName": "Carcharodon carcharias",
+    "names": {
+      "en": "Great white shark",
+      "pt": "Tubarão-branco"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest predatory fish alive. It keeps its body warmer than the water, which lets it hunt fast prey in cold seas.",
+        "pt": "O maior peixe predador vivo. Mantém o corpo mais quente que a água, o que permite caçar presas rápidas em mares frios."
+      },
+      "APPEARANCE": {
+        "en": "Grey back, white belly, conical snout and triangular serrated teeth.",
+        "pt": "Dorso cinza, ventre branco, focinho cônico e dentes triangulares serrilhados."
+      },
+      "DIET": {
+        "en": "Young sharks eat mainly fishes. Adults add seals, sea lions, dolphins and whale carcasses.",
+        "pt": "Os jovens comem principalmente peixes. Os adultos acrescentam focas, leões-marinhos, golfinhos e carcaças de baleia."
+      },
+      "REPRODUCTION": {
+        "en": "Embryos develop inside the mother and feed on unfertilised eggs. Litters are small and growth is slow.",
+        "pt": "Os embriões se desenvolvem dentro da mãe e se alimentam de ovos não fecundados. As ninhadas são pequenas e o crescimento é lento."
+      },
+      "CONSERVATION": {
+        "en": "Vulnerable. Slow reproduction makes it sensitive to deaths in fishing gear. International trade is regulated by CITES.",
+        "pt": "Vulnerável. A reprodução lenta o torna sensível às mortes em equipamentos de pesca. O comércio internacional é regulado pela CITES."
+      }
+    },
+    "threats": {
+      "kinds": [
+        "BYCATCH"
+      ],
+      "sourceUrl": "https://www.fisheries.noaa.gov/species/white-shark"
+    },
+    "sources": [
+      "https://www.fisheries.noaa.gov/species/white-shark",
+      "https://www.fishbase.org/summary/Carcharodon-carcharias.html"
+    ]
+  },
+  {
+    "scientificName": "Rhincodon typus",
+    "names": {
+      "en": "Whale shark",
+      "pt": "Tubarão-baleia"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest fish on Earth. It feeds on plankton and is harmless to people.",
+        "pt": "O maior peixe da Terra. Alimenta-se de plâncton e é inofensivo para as pessoas."
+      },
+      "APPEARANCE": {
+        "en": "Dark grey-blue back with pale spots and stripes. The pattern is unique to each animal, and researchers use it for identification.",
+        "pt": "Dorso cinza-azulado escuro com pontos e listras claras. O padrão é único em cada animal, e pesquisadores o usam para identificação."
+      },
+      "DIET": {
+        "en": "Filters plankton, krill, fish eggs and small fishes through its gills.",
+        "pt": "Filtra plâncton, krill, ovos de peixe e peixes pequenos pelas brânquias."
+      },
+      "CONSERVATION": {
+        "en": "Endangered after a decline of more than half in 75 years, caused mainly by targeted fishing, bycatch and collisions with ships.",
+        "pt": "Em perigo após um declínio de mais da metade em 75 anos, causado principalmente por pesca dirigida, captura acidental e colisões com navios."
+      }
+    },
+    "aquarium": {
+      "suitability": "PUBLIC_AQUARIUM",
+      "difficulty": "EXPERT",
+      "temperament": "PEACEFUL"
+    },
+    "threats": {
+      "kinds": [
+        "OVERFISHING",
+        "BYCATCH"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Whale_shark"
+    },
+    "trend": "DECREASING",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Whale_shark",
+      "https://www.fishbase.org/summary/Rhincodon-typus.html"
+    ]
+  },
+  {
+    "scientificName": "Sphyrna lewini",
+    "names": {
+      "en": "Scalloped hammerhead",
+      "pt": "Tubarão-martelo-recortado"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A schooling hammerhead. The wide head spreads its electric sensors and helps it find rays hidden in the sand.",
+        "pt": "Tubarão-martelo que forma cardumes. A cabeça larga espalha os sensores elétricos e ajuda a achar raias escondidas na areia."
+      },
+      "APPEARANCE": {
+        "en": "Hammer-shaped head with a scalloped front edge and a central notch.",
+        "pt": "Cabeça em forma de martelo, com borda frontal recortada e um entalhe no centro."
+      },
+      "CONSERVATION": {
+        "en": "Critically Endangered. The main pressure is commercial fishing for the fin trade, and the schools make capture easy.",
+        "pt": "Criticamente em perigo. A principal pressão é a pesca comercial para o comércio de barbatanas, e os cardumes facilitam a captura."
+      }
+    },
+    "threats": {
+      "kinds": [
+        "OVERFISHING"
+      ],
+      "sourceUrl": "https://www.fisheries.noaa.gov/species/scalloped-hammerhead-shark"
+    },
+    "sources": [
+      "https://www.fisheries.noaa.gov/species/scalloped-hammerhead-shark",
+      "https://www.fishbase.org/summary/Sphyrna-lewini.html"
+    ]
+  },
+  {
+    "scientificName": "Carcharhinus longimanus",
+    "names": {
+      "en": "Oceanic whitetip shark",
+      "pt": "Tubarão-galha-branca-oceânico"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "Once among the most abundant large animals of the tropical open ocean, now one of the most threatened sharks.",
+        "pt": "Já foi um dos grandes animais mais abundantes do oceano aberto tropical e hoje é um dos tubarões mais ameaçados."
+      },
+      "APPEARANCE": {
+        "en": "Stocky body with rounded dorsal fin and long paddle-like pectoral fins, all mottled in white at the tips.",
+        "pt": "Corpo robusto, dorsal arredondada e peitorais longas como remos, todas com pontas manchadas de branco."
+      },
+      "CONSERVATION": {
+        "en": "Threatened mainly by bycatch in longlines, purse seines and gillnets, and by the high value of its fins.",
+        "pt": "Ameaçado principalmente pela captura acidental em espinhéis, redes de cerco e de emalhe, e pelo alto valor das barbatanas."
+      }
+    },
+    "threats": {
+      "kinds": [
+        "BYCATCH",
+        "OVERFISHING"
+      ],
+      "sourceUrl": "https://www.fisheries.noaa.gov/species/oceanic-whitetip-shark"
+    },
+    "sources": [
+      "https://www.fisheries.noaa.gov/species/oceanic-whitetip-shark",
+      "https://www.fishbase.org/summary/Carcharhinus-longimanus.html"
+    ]
+  },
+  {
+    "scientificName": "Mobula birostris",
+    "names": {
+      "en": "Giant manta",
+      "pt": "Raia-manta"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest ray, with a disc up to nine metres wide. It visits cleaning stations where small fishes remove its parasites.",
+        "pt": "A maior das raias, com disco de até nove metros de largura. Visita estações de limpeza onde peixes pequenos removem seus parasitas."
+      },
+      "APPEARANCE": {
+        "en": "Diamond-shaped body with wing-like fins and two flaps that guide water into the mouth. Belly spots identify each animal.",
+        "pt": "Corpo em losango, nadadeiras em forma de asa e duas abas que conduzem a água à boca. As manchas do ventre identificam cada animal."
+      },
+      "DIET": {
+        "en": "Feeds mainly on zooplankton, and sometimes on small fishes.",
+        "pt": "Alimenta-se principalmente de zooplâncton e às vezes de peixes pequenos."
+      },
+      "CONSERVATION": {
+        "en": "Endangered. It is fished directly and as bycatch, and its gill plates are sold internationally. Females have few pups.",
+        "pt": "Em perigo. É pescada de forma dirigida e acidental, e suas placas branquiais são vendidas no comércio internacional. As fêmeas têm poucos filhotes."
+      }
+    },
+    "threats": {
+      "kinds": [
+        "OVERFISHING",
+        "BYCATCH"
+      ],
+      "sourceUrl": "https://www.fisheries.noaa.gov/species/giant-manta-ray"
+    },
+    "sources": [
+      "https://www.fisheries.noaa.gov/species/giant-manta-ray",
+      "https://www.fishbase.org/summary/Mobula-birostris.html"
+    ]
+  },
+  {
+    "scientificName": "Pristis pristis",
+    "names": {
+      "en": "Common sawfish",
+      "pt": "Peixe-serra"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A ray with the shape of a shark and a toothed saw used to find and strike prey. It moves between the sea and large rivers, including the Amazon.",
+        "pt": "Raia com formato de tubarão e uma serra dentada usada para localizar e golpear presas. Transita entre o mar e grandes rios, inclusive o Amazonas."
+      },
+      "APPEARANCE": {
+        "en": "Shark-like body, flattened head and a long rostrum with large teeth on both sides.",
+        "pt": "Corpo semelhante ao de um tubarão, cabeça achatada e rostro longo com dentes grandes dos dois lados."
+      },
+      "CONSERVATION": {
+        "en": "Critically Endangered. Habitat loss and accidental capture in nets are the main threats, and trade is banned by CITES Appendix I. In Brazil the remaining population is concentrated on the northern coast.",
+        "pt": "Criticamente em perigo. A perda de habitat e a captura acidental em redes são as principais ameaças, e o comércio é proibido pelo Apêndice I da CITES. No Brasil, a população restante se concentra na costa norte."
+      }
+    },
+    "threats": {
+      "kinds": [
+        "HABITAT_LOSS",
+        "BYCATCH"
+      ],
+      "sourceUrl": "https://www.fisheries.noaa.gov/species/largetooth-sawfish"
+    },
+    "sources": [
+      "https://www.fisheries.noaa.gov/species/largetooth-sawfish",
+      "https://www.fishbase.org/summary/Pristis-pristis.html"
+    ]
+  }
+]
