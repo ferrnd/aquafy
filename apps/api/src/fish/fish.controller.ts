@@ -38,6 +38,9 @@ const card = dataOf(fishCard);
 const detail = dataOf(fishDetail);
 const slugParam = z.object({ slug: z.string().trim().toLowerCase().max(120) });
 
+const slugEntry = z.object({ slug: z.string(), updatedAt: z.iso.datetime() });
+const slugsQuery = localeQuery.extend({ page: z.coerce.number().int().min(1).max(100).default(1) });
+
 @ApiTags('Fish')
 @Controller('fish')
 export class FishController {
@@ -56,6 +59,12 @@ export class FishController {
   @Docs('Ranked search that tolerates typos and missing accents', cards)
   async search(@Query({ schema: searchQuery }) { q, limit }: z.output<typeof searchQuery>) {
     return { data: await this.fish.search(q, limit) };
+  }
+
+  @Get('slugs')
+  @Docs('Addresses of the species pages, ten thousand at a time, for sitemaps', dataOf(z.array(slugEntry)))
+  async slugs(@Query({ schema: slugsQuery }) { page }: z.output<typeof slugsQuery>) {
+    return { data: await this.fish.slugs(page) };
   }
 
   @Get('random')

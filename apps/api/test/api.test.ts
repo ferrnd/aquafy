@@ -167,6 +167,13 @@ describe('tools', () => {
   const idsOf = async (...slugs: string[]) =>
     Promise.all(slugs.map(async (slug) => (await get(`/fish/slug/${slug}`)).body.data.id as number));
 
+  it('lists every address once for the sitemap', async () => {
+    const [first, last] = await Promise.all([get('/fish/slugs?page=1').expect(200), get('/fish/slugs?page=4').expect(200)]);
+    expect(first.body.data).toHaveLength(10_000);
+    expect(last.body.data.length).toBeGreaterThan(0);
+    expect(new Set(first.body.data.map((row: { slug: string }) => row.slug)).size).toBe(10_000);
+  });
+
   it('compares species in the requested order', async () => {
     const ids = await idsOf('rhincodon-typus', 'paracheirodon-innesi');
     const { body } = await get(`/fish/compare?ids=${ids}`).expect(200);
