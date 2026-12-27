@@ -6,7 +6,8 @@ import { CloseIcon } from '@/components/icons';
 import { Pagination } from '@/components/pagination';
 import { Link, redirect } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
-import { api, ApiFailure, data, type Country, type Family, type FishCard, type Habitat, type Page } from '@/lib/api';
+import { api, ApiFailure, data, type Country, type FishCard, type Habitat, type Page } from '@/lib/api';
+import { allFamilies } from '@/lib/families';
 import { catalogueQuery, FILTERS, SORTS, without, type Filter } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import { language } from '@/lib/names';
@@ -34,15 +35,6 @@ export async function generateMetadata({ params, searchParams }: Props) {
     // Filtered lists repeat the catalogue, so search engines follow only the plain one.
     noIndex: query.size > 0,
   });
-}
-
-/** Every family, a hundred at a time, for the suggestions of the family field. */
-async function allFamilies(locale: AppLocale) {
-  const first = await api<Page<Family>>('/families?perPage=100', { locale });
-  const rest = await Promise.all(
-    Array.from({ length: first.meta.totalPages - 1 }, (_, index) => data<Family[]>(`/families?perPage=100&page=${index + 2}`, { locale })),
-  );
-  return [first.data, ...rest].flat();
 }
 
 async function search(query: URLSearchParams, locale: AppLocale) {
