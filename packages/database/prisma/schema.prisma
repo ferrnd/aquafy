@@ -1,0 +1,795 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------- vocabulary
+
+enum Locale {
+  en
+  pt
+}
+
+enum Continent {
+  AFRICA
+  ANTARCTICA
+  ASIA
+  EUROPE
+  NORTH_AMERICA
+  OCEANIA
+  SOUTH_AMERICA
+}
+
+enum BodyShape {
+  FUSIFORM
+  ELONGATED
+  EEL_LIKE
+  SHORT_DEEP
+  OTHER
+}
+
+enum WaterZone {
+  PELAGIC
+  PELAGIC_NERITIC
+  PELAGIC_OCEANIC
+  BENTHOPELAGIC
+  DEMERSAL
+  REEF_ASSOCIATED
+  BATHYPELAGIC
+  BATHYDEMERSAL
+}
+
+enum Climate {
+  TROPICAL
+  SUBTROPICAL
+  TEMPERATE
+  BOREAL
+  POLAR
+  DEEP_WATER
+  HIGH_ALTITUDE
+}
+
+enum Migration {
+  NON_MIGRATORY
+  OCEANODROMOUS
+  POTAMODROMOUS
+  AMPHIDROMOUS
+  ANADROMOUS
+  CATADROMOUS
+}
+
+enum HumanDanger {
+  HARMLESS
+  TRAUMATOGENIC
+  VENOMOUS
+  CIGUATERA
+  POISONOUS_TO_EAT
+  POTENTIAL_PEST
+  OTHER
+}
+
+enum Electrogenic {
+  NONE
+  SENSING_ONLY
+  WEAK_DISCHARGE
+  STRONG_DISCHARGE
+}
+
+enum FisheriesImportance {
+  HIGHLY_COMMERCIAL
+  COMMERCIAL
+  MINOR_COMMERCIAL
+  SUBSISTENCE
+  BYCATCH
+  POTENTIAL
+  NONE
+}
+
+/// How males and females differ, for shape and for colour.
+enum SexualDimorphism {
+  NONE
+  ALWAYS
+  BREEDING_SEASON
+  JUVENILES_AND_ADULTS
+}
+
+enum Confidence {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+/// IUCN Red List categories. NE means the species was never assessed.
+enum IucnCategory {
+  EX
+  EW
+  CR
+  EN
+  VU
+  NT
+  LC
+  DD
+  NE
+}
+
+enum PopulationTrend {
+  INCREASING
+  STABLE
+  DECREASING
+}
+
+enum ThreatKind {
+  HABITAT_LOSS
+  POLLUTION
+  OVERFISHING
+  BYCATCH
+  CLIMATE_CHANGE
+  DAMS
+  INVASIVE_SPECIES
+  AQUARIUM_TRADE
+  DISEASE
+  RESTRICTED_RANGE
+}
+
+enum Resilience {
+  HIGH
+  MEDIUM
+  LOW
+  VERY_LOW
+}
+
+enum DietCategory {
+  HERBIVORE
+  OMNIVORE
+  CARNIVORE
+  DETRITIVORE
+  PLANKTIVORE
+}
+
+enum FeedingStrategy {
+  HUNTER
+  GRAZER
+  PLANKTON_SELECTOR
+  FILTER_FEEDER
+  SUBSTRATE_BROWSER
+  PARASITE
+  CLEANER
+  SCAVENGER
+  VARIABLE
+  OTHER
+}
+
+enum ReproductiveMode {
+  SEPARATE_SEXES
+  PROTOGYNY
+  PROTANDRY
+  HERMAPHRODITISM
+  PARTHENOGENESIS
+}
+
+enum Fertilization {
+  EXTERNAL
+  INTERNAL
+  BROOD_POUCH
+  MOUTH
+  OTHER
+}
+
+enum MatingSystem {
+  MONOGAMY
+  POLYGYNY
+  POLYANDRY
+  PROMISCUITY
+}
+
+enum ReproductiveGuild {
+  OPEN_SPAWNER
+  BROOD_HIDER
+  CLUTCH_TENDER
+  NESTER
+  EXTERNAL_BROODER
+  LIVE_BEARER
+  NON_GUARDER
+  GUARDER
+  BEARER
+}
+
+enum ParentalCare {
+  NONE
+  PATERNAL
+  MATERNAL
+  BIPARENTAL
+}
+
+enum OccurrenceStatus {
+  NATIVE
+  ENDEMIC
+  INTRODUCED
+  QUESTIONABLE
+  EXTIRPATED
+  STRAY
+  NOT_ESTABLISHED
+}
+
+enum WaterBodyKind {
+  RIVER
+  LAKE
+  LAGOON
+  SEA
+  OCEAN
+  REEF
+  SEAMOUNT
+}
+
+enum ImageKind {
+  CUTOUT
+  PHOTO
+}
+
+enum LifeStage {
+  ADULT
+  JUVENILE
+}
+
+/// Where a piece of prose came from. Shown next to the text in the interface.
+enum TextProvenance {
+  EDITORIAL
+  WIKIPEDIA
+  FISHBASE
+  MACHINE_TRANSLATION
+}
+
+enum TextSection {
+  SUMMARY
+  APPEARANCE
+  BIOLOGY
+  DISTRIBUTION
+  DIET
+  ECOLOGY
+  REPRODUCTION
+  SEXUAL_DIMORPHISM
+  CONSERVATION
+  AQUARIUM
+}
+
+enum AquariumTrade {
+  HIGHLY_COMMERCIAL
+  COMMERCIAL
+  PUBLIC_AQUARIUM
+  POTENTIAL
+}
+
+enum AquariumSuitability {
+  SUITABLE
+  EXPERT_ONLY
+  PUBLIC_AQUARIUM
+  UNSUITABLE
+}
+
+enum Difficulty {
+  EASY
+  MODERATE
+  HARD
+  EXPERT
+}
+
+enum Temperament {
+  PEACEFUL
+  SEMI_AGGRESSIVE
+  AGGRESSIVE
+}
+
+enum Intensity {
+  LOW
+  MODERATE
+  HIGH
+}
+
+enum Substrate {
+  SAND
+  FINE_GRAVEL
+  GRAVEL
+  CORAL_SAND
+  ANY
+}
+
+enum PriceKind {
+  FISH
+  TANK
+  EQUIPMENT
+  FOOD_MONTHLY
+  MAINTENANCE_MONTHLY
+}
+
+// ------------------------------------------------------------------ taxonomy
+
+model TaxonClass {
+  id     Int          @id
+  name   String       @unique
+  nameEn String?
+  orders TaxonOrder[]
+}
+
+model TaxonOrder {
+  id       Int        @id
+  name     String     @unique
+  nameEn   String?
+  classId  Int
+  class    TaxonClass @relation(fields: [classId], references: [id])
+  families Family[]
+
+  @@index([classId])
+}
+
+model Family {
+  id      Int           @id
+  name    String        @unique
+  nameEn  String?
+  namePt  String?
+  orderId Int
+  order   TaxonOrder    @relation(fields: [orderId], references: [id])
+  species FishSpecies[]
+
+  @@index([orderId])
+}
+
+// ------------------------------------------------------------------- species
+
+model FishSpecies {
+  /// Equal to the FishBase SpecCode for imported species, which makes imports
+  /// idempotent. Species created through the API start at 10,000,000.
+  id             Int     @id @default(autoincrement())
+  slug           String  @unique
+  scientificName String  @unique
+  genus          String
+  epithet        String
+  authorship     String?
+  subfamily      String?
+  familyId       Int
+  family         Family  @relation(fields: [familyId], references: [id])
+
+  nameEn String?
+  namePt String?
+
+  bodyShape         BodyShape?
+  maxLengthCm       Float?
+  /// TL (total), SL (standard), FL (fork), WD (disc width)...
+  lengthType        String?
+  commonLengthCm    Float?
+  maxWeightG        Float?
+  longevityWildY    Float?
+  longevityCaptiveY Float?
+  shapeDimorphism   SexualDimorphism?
+  colourDimorphism  SexualDimorphism?
+
+  freshwater      Boolean
+  brackish        Boolean
+  saltwater       Boolean
+  zone            WaterZone?
+  climate         Climate?
+  migration       Migration?
+  depthMinM       Float?
+  depthMaxM       Float?
+  depthCommonMinM Float?
+  depthCommonMaxM Float?
+  tempMinC        Float?
+  tempMaxC        Float?
+  phMin           Float?
+  phMax           Float?
+  hardnessMinDh   Float?
+  hardnessMaxDh   Float?
+
+  humanDanger  HumanDanger?
+  electrogenic Electrogenic?
+  fisheries    FisheriesImportance?
+  gameFish     Boolean              @default(false)
+  /// Listed in the Global Invasive Species Database.
+  invasive     Boolean              @default(false)
+
+  gbifId        Int?
+  inaturalistId Int?
+  wormsId       Int?
+  wikidataId    String?
+
+  /// Number of Wikipedia editions with an article about the species.
+  popularity      Int        @default(0)
+  featured        Boolean    @default(false)
+  /// 0-100, share of the tracked fact groups that have data.
+  completeness    Int        @default(0)
+  confidence      Confidence @default(LOW)
+  missingFields   String[]
+  /// Lowercase, unaccented names, synonyms and family. Trigram indexed.
+  searchText      String     @default("")
+  sourceUpdatedAt DateTime?  @db.Date
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @default(now()) @updatedAt
+
+  commonNames  CommonName[]
+  synonyms     Synonym[]
+  texts        SpeciesText[]
+  habitats     SpeciesHabitat[]
+  countries    SpeciesCountry[]
+  regions      SpeciesRegion[]
+  waterBodies  SpeciesWaterBody[]
+  diet         Diet?
+  foodItems    FoodItem[]
+  eats         FeedingInteraction[] @relation("predator")
+  eatenBy      FeedingInteraction[] @relation("prey")
+  reproduction Reproduction?
+  conservation Conservation?
+  threats      Threat[]
+  aquarium     AquariumProfile?
+  prices       PriceEstimate[]
+  images       SpeciesImage[]
+  references   SpeciesReference[]
+
+  @@index([familyId])
+  @@index([popularity(sort: Desc), id])
+  @@index([maxLengthCm])
+  @@index([createdAt])
+  @@index([genus])
+}
+
+model CommonName {
+  id          Int         @id @default(autoincrement())
+  speciesId   Int
+  species     FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  locale      Locale
+  name        String
+  /// Country where the name is used, when known.
+  countryId   Int?
+  country     Country?    @relation(fields: [countryId], references: [id])
+
+  @@index([speciesId, locale])
+}
+
+model Synonym {
+  id         Int         @id @default(autoincrement())
+  speciesId  Int
+  species    FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  name       String
+  authorship String?
+
+  @@index([speciesId])
+}
+
+/// Prose, one row per species, language, section and origin.
+model SpeciesText {
+  id         Int            @id @default(autoincrement())
+  speciesId  Int
+  species    FishSpecies    @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  locale     Locale
+  section    TextSection
+  provenance TextProvenance
+  body       String
+  sourceUrl  String?
+  license    String?
+
+  @@unique([speciesId, locale, section, provenance])
+}
+
+// ---------------------------------------------------- habitat and distribution
+
+model Habitat {
+  id           Int                  @id @default(autoincrement())
+  slug         String               @unique
+  translations HabitatTranslation[]
+  species      SpeciesHabitat[]
+}
+
+model HabitatTranslation {
+  habitatId   Int
+  habitat     Habitat @relation(fields: [habitatId], references: [id], onDelete: Cascade)
+  locale      Locale
+  name        String
+  description String
+
+  @@id([habitatId, locale])
+}
+
+model SpeciesHabitat {
+  speciesId Int
+  species   FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  habitatId Int
+  habitat   Habitat     @relation(fields: [habitatId], references: [id], onDelete: Cascade)
+
+  @@id([speciesId, habitatId])
+  @@index([habitatId])
+}
+
+model Country {
+  /// ISO 3166-1 numeric code.
+  id          Int              @id
+  iso2        String           @unique @db.Char(2)
+  nameEn      String
+  namePt      String
+  continent   Continent
+  species     SpeciesCountry[]
+  regions     Region[]
+  commonNames CommonName[]
+
+  @@index([continent])
+}
+
+model Region {
+  /// ISO 3166-2 code, for example BR-AM.
+  id        String          @id
+  countryId Int
+  country   Country         @relation(fields: [countryId], references: [id])
+  name      String
+  species   SpeciesRegion[]
+
+  @@index([countryId])
+}
+
+model SpeciesCountry {
+  speciesId Int
+  species   FishSpecies      @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  countryId Int
+  country   Country          @relation(fields: [countryId], references: [id])
+  status    OccurrenceStatus
+
+  @@id([speciesId, countryId])
+  @@index([countryId, status])
+}
+
+model SpeciesRegion {
+  speciesId Int
+  species   FishSpecies      @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  regionId  String
+  region    Region           @relation(fields: [regionId], references: [id])
+  status    OccurrenceStatus
+
+  @@id([speciesId, regionId])
+  @@index([regionId])
+}
+
+model WaterBody {
+  id      Int                @id
+  name    String
+  namePt  String?
+  kind    WaterBodyKind
+  species SpeciesWaterBody[]
+
+  @@index([kind])
+}
+
+model SpeciesWaterBody {
+  speciesId   Int
+  species     FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  waterBodyId Int
+  waterBody   WaterBody   @relation(fields: [waterBodyId], references: [id])
+
+  @@id([speciesId, waterBodyId])
+  @@index([waterBodyId])
+}
+
+// ----------------------------------------------------------- diet and food web
+
+model Diet {
+  speciesId    Int              @id
+  species      FishSpecies      @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  category     DietCategory?
+  strategy     FeedingStrategy?
+  trophicLevel Float?
+
+  @@index([category])
+}
+
+/// Number of published diet records of a species for each food group.
+model FoodItem {
+  speciesId Int
+  species   FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  /// Slug of the food group, for example "benthic-crustaceans".
+  group     String
+  records   Int
+
+  @@id([speciesId, group])
+}
+
+/// One documented "predator eats prey" pair. Either side may be a species of
+/// the catalogue or an animal that is only named, such as a seabird.
+model FeedingInteraction {
+  id            Int          @id @default(autoincrement())
+  predatorId    Int?
+  predator      FishSpecies? @relation("predator", fields: [predatorId], references: [id], onDelete: Cascade)
+  predatorName  String
+  /// Slug of the predator group, for example "sea-birds".
+  predatorGroup String?
+  preyId        Int?
+  prey          FishSpecies? @relation("prey", fields: [preyId], references: [id], onDelete: Cascade)
+  preyName      String
+  referenceId   Int?
+  reference     Reference?   @relation(fields: [referenceId], references: [id])
+
+  @@index([predatorId])
+  @@index([preyId])
+}
+
+// ------------------------------------------------- reproduction, conservation
+
+model Reproduction {
+  speciesId        Int                @id
+  species          FishSpecies        @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  mode             ReproductiveMode?
+  fertilization    Fertilization?
+  matingSystem     MatingSystem?
+  guild            ReproductiveGuild?
+  parentalCare     ParentalCare?
+  /// Months (1-12) with recorded spawning.
+  spawningMonths   Int[]
+  fecundityMin     Int?
+  fecundityMax     Int?
+  maturityLengthCm Float?
+  maturityAgeY     Float?
+}
+
+model Conservation {
+  speciesId            Int              @id
+  species              FishSpecies      @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  category             IucnCategory
+  assessedAt           DateTime?        @db.Date
+  iucnTaxonId          Int?
+  iucnAssessmentId     Int?
+  trend                PopulationTrend?
+  /// CITES appendix: I, II or III.
+  citesAppendix        String?
+  /// Convention on Migratory Species appendix.
+  cmsAppendix          String?
+  resilience           Resilience?
+  /// 0-100, intrinsic vulnerability to fishing estimated by FishBase.
+  fishingVulnerability Float?
+
+  @@index([category])
+}
+
+model Threat {
+  speciesId Int
+  species   FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  kind      ThreatKind
+  sourceUrl String
+
+  @@id([speciesId, kind])
+}
+
+// ------------------------------------------------------------------ aquarium
+
+model AquariumProfile {
+  speciesId            Int                  @id
+  species              FishSpecies          @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  /// EDITORIAL when reviewed by hand, FISHBASE when only trade data exists.
+  provenance           TextProvenance
+  trade                AquariumTrade?
+  suitability          AquariumSuitability?
+  difficulty           Difficulty?
+  minTankLengthCm      Int?
+  minVolumeL           Int?
+  minGroup             Int?
+  temperament          Temperament?
+  territorial          Boolean?
+  finNipper            Boolean?
+  shrimpSafe           Boolean?
+  tempMinC             Float?
+  tempMaxC             Float?
+  phMin                Float?
+  phMax                Float?
+  hardnessMinDh        Float?
+  hardnessMaxDh        Float?
+  /// Specific gravity, saltwater species only.
+  salinityMinSg        Float?
+  salinityMaxSg        Float?
+  filtration           Intensity?
+  waterFlow            Intensity?
+  lighting             Intensity?
+  plantSafe            Boolean?
+  substrate            Substrate?
+  waterChangeDays      Int?
+  breedingDifficulty   Difficulty?
+
+  @@index([suitability])
+  @@index([difficulty])
+}
+
+model PriceEstimate {
+  id         Int         @id @default(autoincrement())
+  speciesId  Int
+  species    FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  kind       PriceKind
+  min        Decimal     @db.Decimal(10, 2)
+  max        Decimal     @db.Decimal(10, 2)
+  /// ISO 4217.
+  currency   String      @db.Char(3)
+  /// Reference market, for example "BR".
+  region     String
+  observedAt DateTime    @db.Date
+  sourceName String
+  sourceUrl  String
+
+  @@index([speciesId])
+  @@index([kind, currency, min])
+}
+
+// -------------------------------------------------------------------- images
+
+model SpeciesImage {
+  id          Int         @id @default(autoincrement())
+  speciesId   Int
+  species     FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  kind        ImageKind
+  position    Int         @default(0)
+  /// Absolute URL, or a path under the web app for cutouts.
+  url         String
+  width       Int?
+  height      Int?
+  author      String
+  sourceName  String
+  sourceUrl   String
+  license     String
+  licenseUrl  String?
+  place       String?
+  latitude    Float?
+  longitude   Float?
+  takenAt     DateTime?   @db.Date
+  lifeStage   LifeStage?
+
+  @@unique([speciesId, url])
+  @@index([speciesId, kind, position])
+}
+
+// ------------------------------------------------------------------- sources
+
+/// A dataset the catalogue is built from.
+model DataSource {
+  id          String   @id
+  name        String
+  url         String
+  license     String
+  licenseUrl  String?
+  version     String
+  retrievedAt DateTime @db.Date
+}
+
+/// A published work cited by the source databases.
+model Reference {
+  id           Int                  @id
+  citation     String
+  title        String?
+  year         Int?
+  doi          String?
+  species      SpeciesReference[]
+  interactions FeedingInteraction[]
+}
+
+model SpeciesReference {
+  speciesId   Int
+  species     FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  referenceId Int
+  reference   Reference   @relation(fields: [referenceId], references: [id])
+  /// Part of the record the work supports: taxonomy, size, diet...
+  topic       String
+
+  @@id([speciesId, topic, referenceId])
+}
+
+// ------------------------------------------------------------------ glossary
+
+model GlossaryTerm {
+  id           Int                   @id @default(autoincrement())
+  slug         String                @unique
+  topic        String
+  translations GlossaryTranslation[]
+}
+
+model GlossaryTranslation {
+  termId     Int
+  term       GlossaryTerm @relation(fields: [termId], references: [id], onDelete: Cascade)
+  locale     Locale
+  name       String
+  definition String
+
+  @@id([termId, locale])
+}
