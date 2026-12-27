@@ -1,4 +1,4 @@
-import { fetchInBatches, get } from '../http.js';
+import { fetchInBatches, get, wikimedia } from '../http.js';
 import type { WikidataFish } from './wikidata.js';
 
 export interface WikipediaExtract {
@@ -12,9 +12,9 @@ export async function fetchWikipedia(locale: 'en' | 'pt', fish: WikidataFish[]) 
   const titleOf = (item: WikidataFish) => (locale === 'en' ? item.enTitle : item.ptTitle)!;
   return fetchInBatches<WikidataFish, WikipediaExtract>({
     name: `wikipedia-${locale}`,
-    items: fish.filter(titleOf),
+    items: fish.filter(titleOf).slice(0, wikimedia.speciesLimit),
     size: 20,
-    intervalMs: 400,
+    intervalMs: wikimedia.intervalMs,
     async fetchBatch(batch) {
       const params = new URLSearchParams({
         action: 'query',
@@ -24,7 +24,6 @@ export async function fetchWikipedia(locale: 'en' | 'pt', fish: WikidataFish[]) 
         exlimit: '20',
         format: 'json',
         formatversion: '2',
-        maxlag: '5',
         titles: batch.map(titleOf).join('|'),
       });
       const response = await get(`https://${locale}.wikipedia.org/w/api.php?${params}`);

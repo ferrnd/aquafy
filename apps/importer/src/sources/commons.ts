@@ -1,4 +1,4 @@
-import { fetchInBatches, get } from '../http.js';
+import { fetchInBatches, get, wikimedia } from '../http.js';
 import type { WikidataFish } from './wikidata.js';
 
 export interface CommonsImage {
@@ -28,9 +28,9 @@ const text = (html?: string) =>
 export async function fetchCommons(fish: WikidataFish[]) {
   return fetchInBatches<WikidataFish, CommonsImage>({
     name: 'commons',
-    items: fish.filter((item) => item.commonsFile),
+    items: fish.filter((item) => item.commonsFile).slice(0, wikimedia.speciesLimit),
     size: 50,
-    intervalMs: 500,
+    intervalMs: wikimedia.intervalMs,
     async fetchBatch(batch) {
       const params = new URLSearchParams({
         action: 'query',
@@ -41,7 +41,6 @@ export async function fetchCommons(fish: WikidataFish[]) {
         iiextmetadatalanguage: 'en',
         format: 'json',
         formatversion: '2',
-        maxlag: '5',
         titles: batch.map((item) => `File:${item.commonsFile}`).join('|'),
       });
       const response = await get(`https://commons.wikimedia.org/w/api.php?${params}`);

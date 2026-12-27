@@ -5,7 +5,18 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 export const cacheDir = resolve(import.meta.dirname, '../../../.cache');
 
-const USER_AGENT = 'aquafy-importer/0.1 (open source fish encyclopedia)';
+/** Optional URL or email sent to the sources. Never sent unless it is set. */
+const contact = process.env.IMPORTER_CONTACT;
+const USER_AGENT = `aquafy-importer/0.1 (${contact || 'open source fish encyclopedia'})`;
+
+/**
+ * Wikimedia allows 10 requests per minute, over all of its sites, to clients
+ * without contact details and 200 to those with them. The coverage follows.
+ * https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits
+ */
+export const wikimedia = contact
+  ? { intervalMs: 400, speciesLimit: Infinity }
+  : { intervalMs: 6500, speciesLimit: 3000 };
 
 /** GET with retries. Honours Retry-After and backs off on 429 and 5xx. */
 export async function get(url: string, headers: Record<string, string> = {}): Promise<Response> {
