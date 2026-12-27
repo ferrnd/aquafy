@@ -34,20 +34,21 @@ export function SearchBox({
   const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [state, setState] = useState<State>({ status: 'idle' });
+  const [answer, setAnswer] = useState<State>({ status: 'idle' });
   const query = text.trim();
+  const state: State = query.length < 2 ? { status: 'idle' } : answer;
 
   useEffect(() => {
-    if (query.length < 2) return setState({ status: 'idle' });
+    if (query.length < 2) return;
     const controller = new AbortController();
     const timer = setTimeout(() => {
-      setState({ status: 'loading' });
+      setAnswer({ status: 'loading' });
       clientApi<FishCard[]>(`/fish/search?limit=7&locale=${locale}&q=${encodeURIComponent(query)}`, controller.signal)
         .then((fish) => {
           setActive(-1);
-          setState({ status: 'done', query, fish });
+          setAnswer({ status: 'done', query, fish });
         })
-        .catch(() => controller.signal.aborted || setState({ status: 'failed' }));
+        .catch(() => controller.signal.aborted || setAnswer({ status: 'failed' }));
     }, 200);
     return () => {
       clearTimeout(timer);

@@ -55,4 +55,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-export const useFavorites = () => useSyncExternalStore(subscribe, read, () => NONE);
+/** Null on the server and until the browser reads its storage. */
+export const useStoredFavorites = () => useSyncExternalStore<number[] | null>(subscribe, read, () => null);
+
+export const useFavorites = () => useStoredFavorites() ?? NONE;
