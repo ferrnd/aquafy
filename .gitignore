@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+
+# generated Prisma client
+packages/database/src/generated/
+
+# importer downloads and local database cluster
+.cache/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# tooling
+.claude/
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
