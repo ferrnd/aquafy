@@ -462,6 +462,8 @@
     "countries": "Países com mais peixes nativos ameaçados",
     "brazil": "Peixes ameaçados do Brasil",
     "critical": "Criticamente em perigo",
+    "rare": "As mais raras",
+    "rareText": "{count, number} espécies criticamente em perigo que vivem em um único país. Se sumirem dali, somem do mundo.",
     "help": "O que você pode fazer",
     "helpItems": {
       "trade": "Compre apenas peixes nascidos em cativeiro e pergunte a origem.",

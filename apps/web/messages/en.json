@@ -462,6 +462,8 @@
     "countries": "Countries with most threatened native fishes",
     "brazil": "Threatened fishes of Brazil",
     "critical": "Critically endangered",
+    "rare": "The rarest",
+    "rareText": "{count, number} critically endangered species that live in a single country. Losing them there means losing them everywhere.",
     "help": "What you can do",
     "helpItems": {
       "trade": "Buy only captive-bred fishes and ask where they come from.",

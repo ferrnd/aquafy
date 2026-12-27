@@ -26,11 +26,12 @@ export async function generateMetadata({ params }: Props) {
 export default async function ConservationPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, home, statistics, critical, brazilian] = await Promise.all([
+  const [t, home, statistics, critical, rare, brazilian] = await Promise.all([
     getTranslations('conservation'),
     getTranslations('home'),
     data<Statistics>('/statistics'),
     api<Page<FishCard>>('/fish?iucn=CR&withCutout=true&perPage=8', { locale }),
+    api<Page<FishCard>>('/fish?iucn=CR&endemic=true&perPage=4', { locale }),
     api<Page<FishCard>>('/fish?country=BR&native=true&threatened=true&perPage=8', { locale }),
   ]);
   const lang = language(locale);
@@ -70,10 +71,16 @@ export default async function ConservationPage({ params }: Props) {
         </div>
       </section>
       <section className="wrap py-16 md:py-24">
-        <SectionHeading title={t('brazil')} action={more('/fish?country=BR&native=true&threatened=true')} />
-        <FishGrid fish={brazilian.data} />
+        <SectionHeading title={t('rare')} text={t('rareText', { count: rare.meta.total })} action={more('/fish?iucn=CR&endemic=true')} />
+        <FishGrid fish={rare.data} />
       </section>
-      <section className="wrap grid gap-14 pb-24 lg:grid-cols-2">
+      <section className="bg-foam py-16 md:py-24">
+        <div className="wrap">
+          <SectionHeading title={t('brazil')} action={more('/fish?country=BR&native=true&threatened=true')} />
+          <FishGrid fish={brazilian.data} />
+        </div>
+      </section>
+      <section className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-2">
         <div>
           <h2 className="mb-6 text-2xl md:text-3xl">{t('countries')}</h2>
           <BarTable
