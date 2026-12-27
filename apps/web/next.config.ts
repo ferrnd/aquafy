@@ -28,6 +28,7 @@ const config: NextConfig = {
   outputFileTracingRoot: resolve(import.meta.dirname, '../..'),
   poweredByHeader: false,
   agentRules: false,
+  experimental: { agentUpgrade: false },
   typedRoutes: false,
   images: { formats: ['image/avif', 'image/webp'], deviceSizes: [640, 828, 1080, 1440, 1920], imageSizes: [160, 256, 384] },
   env: {
