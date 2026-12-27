@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run src",
     "e2e": "playwright test",
     "api:types": "openapi-typescript ../api/openapi.json -o src/lib/api-types.ts"
   },
