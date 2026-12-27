@@ -39,7 +39,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('nav');
-  const { nav, search, card, catalogue, quiz, favorites, compare, aquarium, families, glossary, fish, enums, errors } =
+  const { nav, search, card, catalogue, quiz, favorites, compare, aquarium, families, glossary, statistics, fish, enums, errors } =
     await getMessages();
 
   return (
@@ -60,6 +60,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             aquarium,
             families,
             glossary,
+            statistics,
             errors,
             fish: { gallery: fish.gallery, share: fish.share, copied: fish.copied, nav: fish.nav },
             enums: { iucn: enums.iucn, water: enums.water, bodyShape: enums.bodyShape },

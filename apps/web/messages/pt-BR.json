@@ -377,7 +377,8 @@
     "family": "Família",
     "empty": "Nenhuma família corresponde a esta busca.",
     "known": "Espécies mais conhecidas",
-    "all": "Ver as {count, number} espécies da família"
+    "all": "Ver as {count, number} espécies da família",
+    "familyDescription": "{name}: {count, plural, one {# espécie} other {# espécies}} com fotos, distribuição e estado de conservação."
   },
   "compare": {
     "title": "Comparar espécies",
@@ -403,7 +404,7 @@
     "checker": "Eles podem viver juntos?",
     "volume": "Volume do aquário, em litros (opcional)",
     "check": "Conferir",
-    "pick": "Adicione pelo menos duas espécies.",
+    "pick": "Adicione de duas a oito espécies",
     "verdicts": {
       "COMPATIBLE": "Podem dividir um aquário",
       "CAUTION": "Pode funcionar, com cuidado",
@@ -574,7 +575,8 @@
     "table": "Mostrar como tabela",
     "group": "Grupo",
     "count": "Espécies",
-    "brazil": "espécies registradas no Brasil"
+    "brazil": "espécies registradas no Brasil",
+    "columnValue": "{count, plural, one {# espécie descrita} other {# espécies descritas}}"
   },
   "about": {
     "title": "Sobre os dados",
@@ -604,7 +606,8 @@
     "contributeText": "Abra uma issue com a espécie, a informação errada e uma fonte para a correta.",
     "contributeLink": "Relatar no GitHub",
     "photoCredits": "Créditos das fotos do site",
-    "photoCredit": "{author}, {license}"
+    "homePhoto": "Página inicial",
+    "perPhoto": "Indicada em cada foto"
   },
   "errors": {
     "notFound": "Esta página nadou para longe",

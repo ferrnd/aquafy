@@ -377,7 +377,8 @@
     "family": "Family",
     "empty": "No family matches this search.",
     "known": "Best known species",
-    "all": "See the {count, number} species of the family"
+    "all": "See the {count, number} species of the family",
+    "familyDescription": "{name}: {count, plural, one {# species} other {# species}} with photos, distribution and conservation status."
   },
   "compare": {
     "title": "Compare species",
@@ -403,7 +404,7 @@
     "checker": "Can they live together?",
     "volume": "Tank volume, in litres (optional)",
     "check": "Check",
-    "pick": "Add at least two species.",
+    "pick": "Add from two to eight species",
     "verdicts": {
       "COMPATIBLE": "They can share a tank",
       "CAUTION": "It may work, with care",
@@ -574,7 +575,8 @@
     "table": "Show as table",
     "group": "Group",
     "count": "Species",
-    "brazil": "species recorded in Brazil"
+    "brazil": "species recorded in Brazil",
+    "columnValue": "{count, plural, one {# species described} other {# species described}}"
   },
   "about": {
     "title": "About the data",
@@ -604,7 +606,8 @@
     "contributeText": "Open an issue with the species, the wrong fact and a source for the right one.",
     "contributeLink": "Report on GitHub",
     "photoCredits": "Credits of the site photos",
-    "photoCredit": "{author}, {license}"
+    "homePhoto": "Home page",
+    "perPhoto": "Shown on each photo"
   },
   "errors": {
     "notFound": "This page swam away",
