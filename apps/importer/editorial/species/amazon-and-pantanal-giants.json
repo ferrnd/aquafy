@@ -1,0 +1,444 @@
+[
+  {
+    "scientificName": "Arapaima gigas",
+    "names": {
+      "en": "Arapaima",
+      "pt": "Pirarucu"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "One of the largest freshwater fishes in the world. It breathes air and must surface every few minutes, which is how riverside fishers count and catch it.",
+        "pt": "Um dos maiores peixes de água doce do mundo. Respira ar e precisa subir à superfície a cada poucos minutos, e é assim que os ribeirinhos o contam e capturam."
+      },
+      "APPEARANCE": {
+        "en": "Long cylindrical body, flat head, and rear scales edged in red. The scales are hard enough to resist piranha teeth.",
+        "pt": "Corpo longo e cilíndrico, cabeça achatada e escamas posteriores com borda vermelha. As escamas são duras o bastante para resistir aos dentes das piranhas."
+      },
+      "DIET": {
+        "en": "Eats mostly fishes, plus crustaceans and other animals near the surface, sucked in with a sudden gulp.",
+        "pt": "Come principalmente peixes, além de crustáceos e outros animais perto da superfície, sugados em um golpe rápido."
+      },
+      "REPRODUCTION": {
+        "en": "Pairs dig a nest on sandy bottoms at the start of the flood. The male guards the young, which swim close to his dark head.",
+        "pt": "O casal escava um ninho em fundo de areia no início da cheia. O macho cuida dos filhotes, que nadam junto à cabeça escura dele."
+      },
+      "CONSERVATION": {
+        "en": "The IUCN lists it as Data Deficient. Fishing drove it out of many areas, but community-managed lakes in the Brazilian Amazon, such as those of the Mamirauá reserve, have rebuilt their stocks.",
+        "pt": "A IUCN o classifica como Dados Insuficientes. A pesca o eliminou de muitas áreas, mas lagos manejados por comunidades na Amazônia brasileira, como os da reserva Mamirauá, recuperaram seus estoques."
+      }
+    },
+    "aquarium": {
+      "suitability": "PUBLIC_AQUARIUM",
+      "difficulty": "EXPERT",
+      "temperament": "SEMI_AGGRESSIVE",
+      "tempMinC": 25,
+      "tempMaxC": 29
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Arapaima-gigas.html",
+      "https://en.wikipedia.org/wiki/Arapaima_gigas"
+    ]
+  },
+  {
+    "scientificName": "Colossoma macropomum",
+    "names": {
+      "en": "Tambaqui",
+      "pt": "Tambaqui"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A fruit-eating relative of piranhas and the most farmed native fish in Brazil.",
+        "pt": "Parente das piranhas que come frutos e o peixe nativo mais criado no Brasil."
+      },
+      "APPEARANCE": {
+        "en": "Deep, heavy body, dark below and olive above. Its molar-like teeth look surprisingly human.",
+        "pt": "Corpo alto e pesado, escuro embaixo e oliva em cima. Os dentes em forma de molar lembram os humanos."
+      },
+      "DIET": {
+        "en": "During the flood it enters the forest and cracks fallen seeds and fruits. Young fish filter zooplankton.",
+        "pt": "Na cheia entra na floresta e quebra sementes e frutos caídos. Os jovens filtram zooplâncton."
+      },
+      "ECOLOGY": {
+        "en": "It swallows many seeds whole and drops them far from the parent tree, so it helps to plant the flooded forest.",
+        "pt": "Engole muitas sementes inteiras e as solta longe da árvore-mãe, ajudando a plantar a floresta alagada."
+      }
+    },
+    "aquarium": {
+      "suitability": "PUBLIC_AQUARIUM",
+      "difficulty": "EXPERT",
+      "temperament": "PEACEFUL",
+      "tempMinC": 22,
+      "tempMaxC": 28
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Colossoma-macropomum.html",
+      "https://en.wikipedia.org/wiki/Tambaqui"
+    ]
+  },
+  {
+    "scientificName": "Salminus brasiliensis",
+    "names": {
+      "en": "Golden dorado",
+      "pt": "Dourado"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The top predator of rivers in the Paraná, Paraguay and Uruguay basins, prized by anglers for its leaps.",
+        "pt": "Predador de topo dos rios das bacias do Paraná, Paraguai e Uruguai, admirado por pescadores pelos saltos."
+      },
+      "APPEARANCE": {
+        "en": "Golden body with a small dark line on each scale and a black stripe through the middle of the tail.",
+        "pt": "Corpo dourado com um pequeno traço escuro em cada escama e uma faixa preta no meio da cauda."
+      },
+      "DIET": {
+        "en": "Hunts smaller fishes in fast water and at the mouths of tributaries.",
+        "pt": "Caça peixes menores em água rápida e na foz de afluentes."
+      },
+      "REPRODUCTION": {
+        "en": "Migrates upstream in the rainy season to spawn, the movement known in Brazil as piracema. Dams block that journey.",
+        "pt": "Sobe o rio na estação chuvosa para desovar, movimento conhecido como piracema. As barragens bloqueiam essa viagem."
+      }
+    },
+    "aquarium": {
+      "suitability": "UNSUITABLE",
+      "temperament": "AGGRESSIVE"
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Salminus-brasiliensis.html"
+    ]
+  },
+  {
+    "scientificName": "Pygocentrus nattereri",
+    "names": {
+      "en": "Red-bellied piranha",
+      "pt": "Piranha-vermelha"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "More scavenger and fin-biter than monster. Its shoals work mainly as defence against larger predators, not as hunting packs.",
+        "pt": "Mais carniceira e mordedora de nadadeiras do que monstro. O cardume serve principalmente de defesa contra predadores maiores, não de bando de caça."
+      },
+      "APPEARANCE": {
+        "en": "Silver-grey body with a red belly, blunt head and one row of interlocking triangular teeth.",
+        "pt": "Corpo cinza-prateado, ventre vermelho, cabeça rombuda e uma fileira de dentes triangulares que se encaixam."
+      },
+      "DIET": {
+        "en": "Eats fishes, insects, worms, carrion and some plant matter.",
+        "pt": "Come peixes, insetos, vermes, carniça e um pouco de matéria vegetal."
+      },
+      "AQUARIUM": {
+        "en": "Needs about 1,300 litres for a group of five or more and no other species. The bite is serious. Never release it.",
+        "pt": "Precisa de cerca de 1.300 litros para um grupo de cinco ou mais e nenhuma outra espécie. A mordida é séria. Nunca solte na natureza."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "HARD",
+      "temperament": "AGGRESSIVE",
+      "minTankLengthCm": 240,
+      "minVolumeL": 1296,
+      "minGroup": 5,
+      "tempMinC": 24,
+      "tempMaxC": 28,
+      "phMin": 5.5,
+      "phMax": 7.5,
+      "hardnessMinDh": 2,
+      "hardnessMaxDh": 12,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": true,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "SAND",
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/pygocentrus-nattereri/",
+      "https://www.fishbase.org/summary/Pygocentrus-nattereri.html"
+    ]
+  },
+  {
+    "scientificName": "Osteoglossum bicirrhosum",
+    "names": {
+      "en": "Arawana",
+      "pt": "Aruanã-prateado"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A surface hunter that jumps up to snatch insects and small animals from branches over flooded forest.",
+        "pt": "Caçador de superfície que salta para pegar insetos e pequenos animais nos galhos sobre a floresta alagada."
+      },
+      "APPEARANCE": {
+        "en": "Long, ribbon-like silver body, upturned mouth and two chin barbels.",
+        "pt": "Corpo prateado longo como uma fita, boca voltada para cima e dois barbilhões no queixo."
+      },
+      "REPRODUCTION": {
+        "en": "The male carries eggs and young in his mouth for weeks.",
+        "pt": "O macho carrega ovos e filhotes na boca por semanas."
+      },
+      "AQUARIUM": {
+        "en": "Reaches 90 cm and jumps with force. Few homes have room for an adult.",
+        "pt": "Chega a 90 cm e salta com força. Poucas casas têm espaço para um adulto."
+      }
+    },
+    "aquarium": {
+      "suitability": "PUBLIC_AQUARIUM",
+      "difficulty": "HARD",
+      "temperament": "AGGRESSIVE",
+      "tempMinC": 20,
+      "tempMaxC": 30,
+      "phMin": 5,
+      "phMax": 7.5,
+      "hardnessMinDh": 2,
+      "hardnessMaxDh": 15,
+      "minGroup": 1,
+      "shrimpSafe": false,
+      "finNipper": false,
+      "territorial": true,
+      "plantSafe": true
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/osteoglossum-bicirrhosum/",
+      "https://www.fishbase.org/summary/Osteoglossum-bicirrhosum.html"
+    ]
+  },
+  {
+    "scientificName": "Phractocephalus hemioliopterus",
+    "names": {
+      "en": "Redtail catfish",
+      "pt": "Pirarara"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A massive Amazonian catfish sold as a five-centimetre pet. It passes one metre and 40 kg.",
+        "pt": "Bagre amazônico enorme, vendido como mascote de cinco centímetros. Passa de um metro e de 40 kg."
+      },
+      "APPEARANCE": {
+        "en": "Dark back, broad white stripe along the side and an orange-red tail.",
+        "pt": "Dorso escuro, larga faixa branca na lateral e cauda vermelho-alaranjada."
+      },
+      "DIET": {
+        "en": "Eats fishes, crabs and fallen fruits.",
+        "pt": "Come peixes, caranguejos e frutos caídos."
+      },
+      "AQUARIUM": {
+        "en": "Not a home aquarium fish. Public aquariums regularly turn away adults that owners can no longer house.",
+        "pt": "Não é peixe para aquário doméstico. Aquários públicos recusam com frequência adultos que os donos não conseguem mais manter."
+      }
+    },
+    "aquarium": {
+      "suitability": "PUBLIC_AQUARIUM",
+      "difficulty": "EXPERT",
+      "temperament": "AGGRESSIVE",
+      "tempMinC": 20,
+      "tempMaxC": 26,
+      "phMin": 5.5,
+      "phMax": 6.8,
+      "shrimpSafe": false
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Phractocephalus-hemioliopterus.html"
+    ]
+  },
+  {
+    "scientificName": "Brachyplatystoma filamentosum",
+    "names": {
+      "en": "Kumakuma",
+      "pt": "Piraíba"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest catfish in the Amazon, with reports of 3.6 metres and 200 kg.",
+        "pt": "O maior bagre da Amazônia, com registros de 3,6 metros e 200 kg."
+      },
+      "APPEARANCE": {
+        "en": "Grey, streamlined body with a flat head, small eyes and very long barbels.",
+        "pt": "Corpo cinza e hidrodinâmico, cabeça achatada, olhos pequenos e barbilhões muito longos."
+      },
+      "ECOLOGY": {
+        "en": "Patrols the deep channels of large rivers and the estuary and feeds on other fishes.",
+        "pt": "Percorre os canais profundos dos grandes rios e o estuário e se alimenta de outros peixes."
+      }
+    },
+    "aquarium": {
+      "suitability": "UNSUITABLE",
+      "temperament": "AGGRESSIVE"
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Brachyplatystoma-filamentosum.html"
+    ]
+  },
+  {
+    "scientificName": "Electrophorus electricus",
+    "names": {
+      "en": "Electric eel",
+      "pt": "Poraquê"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "Not a true eel but a knifefish that produces strong electric discharges to stun prey and defend itself. In 2019 it was split into three species, one of which reaches 860 volts.",
+        "pt": "Não é uma enguia verdadeira, e sim um peixe elétrico que produz descargas fortes para atordoar presas e se defender. Em 2019 foi dividido em três espécies, uma delas capaz de chegar a 860 volts."
+      },
+      "APPEARANCE": {
+        "en": "Cylindrical, scaleless, grey-brown body with an orange throat. Most of its length is electric organ.",
+        "pt": "Corpo cilíndrico, sem escamas, marrom-acinzentado, com garganta alaranjada. A maior parte do comprimento é órgão elétrico."
+      },
+      "ECOLOGY": {
+        "en": "Lives in muddy, oxygen-poor water and breathes air through the lining of its mouth.",
+        "pt": "Vive em água barrenta e pobre em oxigênio e respira ar pela mucosa da boca."
+      }
+    },
+    "aquarium": {
+      "suitability": "PUBLIC_AQUARIUM",
+      "difficulty": "EXPERT",
+      "temperament": "AGGRESSIVE",
+      "tempMinC": 23,
+      "tempMaxC": 28
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Electrophorus-electricus.html",
+      "https://www.nature.com/articles/s41467-019-11690-z"
+    ]
+  },
+  {
+    "scientificName": "Cichla temensis",
+    "names": {
+      "en": "Speckled pavon",
+      "pt": "Tucunaré-açu"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest of the peacock basses and a magnet for sport fishing in the Rio Negro.",
+        "pt": "O maior dos tucunarés e um ímã para a pesca esportiva no Rio Negro."
+      },
+      "APPEARANCE": {
+        "en": "Olive-gold body with three dark bars in breeding adults, or rows of pale dots outside the season, and an eye-like spot on the tail.",
+        "pt": "Corpo oliva-dourado com três barras escuras nos adultos em reprodução, ou fileiras de pontos claros fora da época, e um ocelo na cauda."
+      },
+      "REPRODUCTION": {
+        "en": "Both parents guard eggs and young, unusual dedication for such a large predator.",
+        "pt": "Os dois pais guardam ovos e filhotes, dedicação incomum para um predador tão grande."
+      }
+    },
+    "aquarium": {
+      "suitability": "PUBLIC_AQUARIUM",
+      "difficulty": "HARD",
+      "temperament": "AGGRESSIVE",
+      "shrimpSafe": false
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Cichla-temensis.html"
+    ]
+  },
+  {
+    "scientificName": "Potamotrygon motoro",
+    "names": {
+      "en": "South American freshwater stingray",
+      "pt": "Arraia-motoro"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A river stingray whose ancestors came from the sea. It buries itself in sand, with only the eyes showing.",
+        "pt": "Arraia de rio cujos ancestrais vieram do mar. Enterra-se na areia e deixa só os olhos de fora."
+      },
+      "APPEARANCE": {
+        "en": "Round brown disc with orange spots ringed in black and a venomous spine on the tail.",
+        "pt": "Disco marrom e redondo com manchas laranja contornadas de preto e ferrão peçonhento na cauda."
+      },
+      "REPRODUCTION": {
+        "en": "Gives birth to live, fully formed pups.",
+        "pt": "Dá à luz filhotes vivos e já formados."
+      },
+      "AQUARIUM": {
+        "en": "For specialists only: at least 1,600 litres of open sand and very clean water. In Brazil, capture and trade of river stingrays depend on environmental permits.",
+        "pt": "Só para especialistas: pelo menos 1.600 litros, areia livre e água muito limpa. No Brasil, a captura e a venda de arraias de rio dependem de autorização ambiental."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "EXPERT",
+      "temperament": "AGGRESSIVE",
+      "minTankLengthCm": 240,
+      "minVolumeL": 1620,
+      "minGroup": 1,
+      "tempMinC": 24,
+      "tempMaxC": 26,
+      "phMin": 6,
+      "phMax": 7.5,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 12,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": false,
+      "lighting": "LOW",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "SAND",
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/potamotrygon-motoro/",
+      "https://www.fishbase.org/summary/Potamotrygon-motoro.html"
+    ]
+  },
+  {
+    "scientificName": "Apteronotus albifrons",
+    "names": {
+      "en": "Black ghost",
+      "pt": "Ituí-cavalo"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A knifefish that navigates in the dark with a weak electric field and can swim backwards as easily as forwards.",
+        "pt": "Peixe-faca que se orienta no escuro com um campo elétrico fraco e nada para trás com a mesma facilidade que para a frente."
+      },
+      "APPEARANCE": {
+        "en": "Black, blade-shaped body with a rippling anal fin and two white rings on the tail.",
+        "pt": "Corpo preto em forma de lâmina, nadadeira anal ondulante e dois anéis brancos na cauda."
+      },
+      "AQUARIUM": {
+        "en": "Shy and nocturnal. Needs hiding places, dim light and about 650 litres, and eats small fishes at night.",
+        "pt": "Tímido e noturno. Precisa de esconderijos, luz fraca e cerca de 650 litros, e come peixes pequenos à noite."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "HARD",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minTankLengthCm": 180,
+      "minVolumeL": 648,
+      "minGroup": 1,
+      "tempMinC": 23,
+      "tempMaxC": 28,
+      "phMin": 6,
+      "phMax": 8,
+      "hardnessMinDh": 5,
+      "hardnessMaxDh": 10,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "SAND",
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/apteronotus-albifrons/",
+      "https://www.fishbase.org/summary/Apteronotus-albifrons.html"
+    ]
+  }
+]
