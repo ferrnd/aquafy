@@ -48,6 +48,11 @@ async function bySpecies(table: FishBaseTable, columns?: string[]) {
   return (id: number) => groups.get(id) ?? [];
 }
 
+function splitName(name: string | null) {
+  const parts = /^(.+?) \((.+)\)$/.exec(name ?? '');
+  return parts ? [parts[1]!, parts[2]!] : [name];
+}
+
 /** First non-empty mapped value over several rows of the same species. */
 function first<T>(rows: Row[], pick: (row: Row) => T | null): T | null {
   for (const row of rows) {
@@ -102,7 +107,7 @@ export async function build() {
     new Map((await fetchWikipedia('pt', fish)).map((item) => [item.fishbaseId, item])),
     new Map((await fetchCommons(fish)).map((item) => [item.fishbaseId, item])),
     new Map((await fetchInatTaxa(fish)).map((item) => [item.id, item])),
-    new Map((await fetchInatObservations(fish.slice(0, 1500))).map((item) => [item.taxonId, item.photos])),
+    new Map((await fetchInatObservations(fish)).map((item) => [item.taxonId, item.photos])),
   ];
 
   const stocks = await bySpecies('stocks');
@@ -218,14 +223,17 @@ export async function build() {
     };
     const brazilian = names.find((name) => name.Language === 'Portuguese' && isoCode(name.C_Code) === 76);
     const anyPortuguese = names.find((name) => name.Language === 'Portuguese');
-    const nameEn = profile?.names?.en ?? (text(row.FBname) || taxon?.nameEn || null);
-    const namePt =
+    const nameEn = profile?.names?.en ?? (text(row.FBname).replace(/;$/, '') || taxon?.nameEn || null);
+    const pickedPt =
       profile?.names?.pt ??
       portugueseNames[scientificName] ??
       taxon?.namePt ??
       (text(brazilian?.ComName ?? anyPortuguese?.ComName) || null);
+    // "Lebiste (Guppy)" is a main name and an alternative.
+    const [namePt, otherPt] = splitName(pickedPt);
     if (nameEn) addName('en', nameEn, null);
     if (namePt) addName('pt', namePt, null);
+    if (otherPt) addName('pt', otherPt, null);
     if (taxon?.namePt) addName('pt', taxon.namePt, null);
     for (const name of names) {
       const locale = { English: 'en', Portuguese: 'pt' }[text(name.Language)] as editorial.Locale | undefined;
