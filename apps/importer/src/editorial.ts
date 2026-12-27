@@ -7,7 +7,7 @@ const readJson = <T>(path: string): T => JSON.parse(readFileSync(resolve(dir, pa
 export type Locale = 'en' | 'pt';
 type Localised<T> = Record<Locale, T>;
 
-/** Hand-written profile that completes and overrides the imported data. */
+/** In-depth profile that completes and overrides the imported data. */
 export interface EditorialSpecies {
   scientificName: string;
   names?: Partial<Localised<string>>;

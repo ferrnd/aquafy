@@ -81,7 +81,7 @@ export class FishController {
   }
 
   @Get('featured')
-  @Docs('Species with a hand-written profile', page)
+  @Docs('Species with an in-depth profile', page)
   featured(@Query({ schema: fishQuery }) query: FishQuery) {
     return this.fish.list({ ...query, featured: true }, currentLocale());
   }

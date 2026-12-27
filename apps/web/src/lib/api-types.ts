@@ -97,7 +97,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Species with a hand-written profile */
+        /** Species with an in-depth profile */
         get: operations["FishController_featured_v1"];
         put?: never;
         post?: never;
