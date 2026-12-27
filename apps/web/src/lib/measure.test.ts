@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { depthPosition, formatLength, formatRange, formatWeight, scaleBar } from './measure';
+import { depthPosition, formatLength, formatRange, formatWeight, scaleBar, widthPerLength } from './measure';
 import { photoLoader } from './photo';
 
 const format = (value: number, options?: Intl.NumberFormatOptions) => new Intl.NumberFormat('en', options).format(value);
@@ -23,6 +23,13 @@ describe('measures', () => {
     expect(scaleBar(2.2)).toEqual({ cm: 0.5, share: 0.5 / 2.2 });
     expect(scaleBar(30).cm).toBe(10);
     expect(scaleBar(1700).cm).toBe(500);
+  });
+
+  it('measures standing fishes by their height', () => {
+    expect(widthPerLength({ width: 560, height: 200 })).toBe(1);
+    expect(widthPerLength({ width: 252, height: 360 })).toBe(1); // Pterophyllum altum
+    expect(widthPerLength({ width: 180, height: 360 })).toBe(0.5);
+    expect(widthPerLength(null)).toBe(1);
   });
 
   it('places depths between the surface and the deepest trench', () => {

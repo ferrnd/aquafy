@@ -1,7 +1,7 @@
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import type { CSSProperties } from 'react';
 import type { FishCard } from '@/lib/client-api';
-import { formatLength } from '@/lib/measure';
+import { formatLength, widthPerLength } from '@/lib/measure';
 import { displayName } from '@/lib/names';
 import { FishArt } from './fish-art';
 
@@ -38,7 +38,7 @@ export function BodyScale({ fish }: { fish: FishCard }) {
   return (
     <figure className="rounded-[3px] bg-plate p-5">
       <div className={isSmall ? 'max-w-md space-y-5' : 'space-y-5'}>
-        <div style={{ width: width(fish.maxLengthCm) }} className="min-w-1.5">
+        <div style={{ width: width(fish.maxLengthCm * widthPerLength(fish.cutout)) }} className="min-w-1.5">
           <FishArt fish={fish} sizes="(min-width: 1024px) 560px, 90vw" className="w-full!" />
         </div>
         <div style={{ width: width(reference) }} className="min-w-1.5 text-[#7d959f]">

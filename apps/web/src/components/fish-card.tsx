@@ -1,7 +1,7 @@
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { FishCard as Fish } from '@/lib/client-api';
-import { formatLength, scaleBar } from '@/lib/measure';
+import { formatLength, scaleBar, widthPerLength } from '@/lib/measure';
 import { commonName } from '@/lib/names';
 import { FavoriteButton } from './favorite-button';
 import { FishArt } from './fish-art';
@@ -14,21 +14,24 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
   const locale = useLocale();
   const format = useFormatter().number;
   const name = commonName(fish, locale);
-  const bar = fish.maxLengthCm && fish.cutout ? scaleBar(fish.maxLengthCm) : null;
+  const ratio = (fish.cutout?.width ?? 0) / (fish.cutout?.height ?? 1);
+  // A curled eel is longer than its picture, so it gets no scale.
+  const bar = fish.maxLengthCm && ratio && (fish.bodyShape !== 'EEL_LIKE' || ratio > 4) ? scaleBar(fish.maxLengthCm) : null;
 
   return (
     <article className="group relative flex h-full flex-col">
       <div className="relative grid aspect-[4/3] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[3px] bg-plate px-6 pt-10 pb-9 transition-colors group-hover:bg-foam">
-        <div className="grid h-full min-h-0 w-full grid-rows-[minmax(0,1fr)] place-items-center">
+        <div className="@container-size relative grid h-full min-h-0 w-full grid-rows-[minmax(0,1fr)] place-items-center">
           <FishArt fish={fish} priority={priority} sizes="(min-width: 1280px) 280px, (min-width: 640px) 33vw, 90vw" className={fish.cutout ? 'max-h-full' : 'max-w-[72%]'} />
+          {bar && (
+            <div className="absolute -bottom-6.5 -left-3 text-[0.8rem] leading-none text-muted" aria-hidden="true">
+              {/* The picture fills the frame in one direction, so its size follows from the frame. */}
+              <div className="mb-1 h-1.5 border-x border-b border-current" style={{ width: `calc(min(100cqw, 100cqh * ${ratio}) * ${bar.share / widthPerLength(fish.cutout)})` }} />
+              {formatLength(bar.cm, format)}
+            </div>
+          )}
         </div>
         {!fish.cutout && <p className="absolute right-3 bottom-2 left-3 text-center text-[0.8rem] text-muted">{t('illustration')}</p>}
-        {bar && (
-          <div className="absolute bottom-2.5 left-3 text-[0.8rem] leading-none text-muted" aria-hidden="true">
-            <div className="mb-1 h-1.5 border-x border-b border-current" style={{ width: `${Math.max(18, bar.share * 200)}px` }} />
-            {formatLength(bar.cm, format)}
-          </div>
-        )}
       </div>
       <div className="flex flex-1 flex-col pt-3">
         <Heading className="text-xl leading-snug">

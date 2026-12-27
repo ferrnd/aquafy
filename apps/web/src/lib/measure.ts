@@ -31,6 +31,13 @@ export function scaleBar(lengthCm: number) {
   return { cm: step, share: step / lengthCm };
 }
 
+/**
+ * Width of a cutout for each unit of body length. Fishes lie along the picture,
+ * so it is 1, except for those that stand, as seahorses do.
+ */
+export const widthPerLength = (cutout: { width: number | null; height: number | null } | null) =>
+  cutout?.width && cutout.height && cutout.height > cutout.width * 1.5 ? cutout.width / cutout.height : 1;
+
 /** Ocean zones by depth, for the depth gauge. */
 export const DEPTH_STOPS = [0, 200, 1000, 4000, 6000, 11000];
 

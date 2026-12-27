@@ -8,7 +8,7 @@ import { SpeciesPicker } from '@/components/species-picker';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { data, type FishDetail } from '@/lib/api';
-import { formatDepth, formatLength, formatRange, formatWeight } from '@/lib/measure';
+import { formatDepth, formatLength, formatRange, formatWeight, widthPerLength } from '@/lib/measure';
 import { pageMetadata } from '@/lib/metadata';
 import { commonName, displayName } from '@/lib/names';
 import { parseIds, selectedFish } from '@/lib/selection';
@@ -96,7 +96,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
                   (fish) =>
                     fish.maxLengthCm && (
                       <div key={fish.id}>
-                        <div style={{ width: `${(fish.maxLengthCm / largest) * 100}%` }} className="min-w-1.5">
+                        <div style={{ width: `${((fish.maxLengthCm * widthPerLength(fish.cutout)) / largest) * 100}%` }} className="min-w-1.5">
                           <FishArt fish={fish} sizes="(min-width: 1024px) 1100px, 90vw" decorative className="w-full!" />
                         </div>
                         <p className="mt-1.5 text-[0.95rem]">
