@@ -10,13 +10,14 @@ import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/metadata';
 import '../globals.css';
 
+// `subsets` only picks what is preloaded. Browsers fetch latin-ext when a name needs it.
 const display = Newsreader({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   style: ['normal', 'italic'],
   axes: ['opsz'],
   variable: '--font-display',
 });
-const ui = Hanken_Grotesk({ subsets: ['latin', 'latin-ext'], variable: '--font-ui' });
+const ui = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-ui' });
 
 export const viewport: Viewport = { themeColor: '#072a40' };
 

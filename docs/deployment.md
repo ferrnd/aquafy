@@ -55,7 +55,7 @@ docker build --target web -t aquafy-web \
 
 ## Images
 
-The cutouts are static files of the site, so the CDN of the host serves them. Photos come from the open data bucket of iNaturalist and from Wikimedia Commons, which already work as CDNs. To keep copies of your own, store them in a bucket, preserve the credits, change `SpeciesImage.url`, and add the new host to the content security policy in `apps/web/next.config.ts`.
+The cutouts are static files of the site, so the CDN of the host serves them. Photos come from the open data bucket of iNaturalist and from Wikimedia Commons, which already work as CDNs, in the sizes those hosts offer. They skip the image optimizer on purpose: tens of thousands of photos would exceed the quota of most plans. To keep copies of your own, store them in a bucket, preserve the credits, change `SpeciesImage.url`, and add the new host to the content security policy in `apps/web/next.config.ts`.
 
 ## Domain and HTTPS
 
