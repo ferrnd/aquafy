@@ -1,0 +1,464 @@
+[
+  {
+    "scientificName": "Amphiprion ocellaris",
+    "names": {
+      "en": "Clown anemonefish",
+      "pt": "Peixe-palhaço"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "Lives among the stinging tentacles of large sea anemones, protected by a layer of mucus. The anemone gives shelter and the fish drives intruders away.",
+        "pt": "Vive entre os tentáculos urticantes de grandes anêmonas, protegido por uma camada de muco. A anêmona dá abrigo e o peixe afasta intrusos."
+      },
+      "APPEARANCE": {
+        "en": "Orange with three white bars edged in black, the middle one bulging toward the head.",
+        "pt": "Laranja com três faixas brancas de borda preta, a do meio curvada em direção à cabeça."
+      },
+      "REPRODUCTION": {
+        "en": "Every fish starts as a male. The largest of the group becomes the only female, and if she dies the dominant male changes sex and takes her place.",
+        "pt": "Todo peixe nasce macho. O maior do grupo se torna a única fêmea, e se ela morre o macho dominante muda de sexo e assume o lugar."
+      },
+      "AQUARIUM": {
+        "en": "The best first marine fish. Keep a single pair and choose captive-bred fish. An anemone is not required.",
+        "pt": "O melhor primeiro peixe marinho. Mantenha um único casal e prefira exemplares criados em cativeiro. A anêmona não é obrigatória."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minVolumeL": 50,
+      "minGroup": 2,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "tempMinC": 24,
+      "tempMaxC": 27,
+      "phMin": 8.1,
+      "phMax": 8.4,
+      "salinityMinSg": 1.02,
+      "salinityMaxSg": 1.025,
+      "territorial": true,
+      "shrimpSafe": true,
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/amphiprion-ocellaris",
+      "https://www.fishbase.org/summary/Amphiprion-ocellaris.html"
+    ]
+  },
+  {
+    "scientificName": "Paracanthurus hepatus",
+    "names": {
+      "en": "Palette surgeonfish",
+      "pt": "Cirurgião-patela (Blue tang)"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A blue surgeonfish of Indo-Pacific reefs with strong currents.",
+        "pt": "Cirurgião azul de recifes do Indo-Pacífico com correnteza forte."
+      },
+      "APPEARANCE": {
+        "en": "Royal blue with a black palette-shaped mark and a yellow tail. A sharp spine folds against each side of the tail base.",
+        "pt": "Azul-real com desenho preto em forma de paleta e cauda amarela. Um espinho afiado se dobra em cada lado da base da cauda."
+      },
+      "DIET": {
+        "en": "Young fish eat plankton. Adults add filamentous algae.",
+        "pt": "Os jovens comem plâncton. Os adultos acrescentam algas filamentosas."
+      },
+      "AQUARIUM": {
+        "en": "Grows to 30 cm and needs a tank of about 700 litres. Prone to white spot disease when stressed.",
+        "pt": "Chega a 30 cm e precisa de um aquário de cerca de 700 litros. Sujeito à doença dos pontos brancos quando estressado."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "HARD",
+      "temperament": "PEACEFUL",
+      "minVolumeL": 700,
+      "minGroup": 1,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "HIGH",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "territorial": false,
+      "shrimpSafe": true,
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/paracanthurus-hepatus",
+      "https://www.fishbase.org/summary/Paracanthurus-hepatus.html"
+    ]
+  },
+  {
+    "scientificName": "Zebrasoma flavescens",
+    "names": {
+      "en": "Yellow tang",
+      "pt": "Cirurgião-amarelo (Yellow tang)"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The bright yellow grazer of Hawaiian reefs, where it keeps algae from covering corals.",
+        "pt": "O pastador amarelo-vivo dos recifes do Havaí, onde evita que as algas cubram os corais."
+      },
+      "APPEARANCE": {
+        "en": "Plain yellow, disc-shaped body with a pointed snout and a white spine at the tail base.",
+        "pt": "Corpo todo amarelo, em forma de disco, com focinho pontudo e espinho branco na base da cauda."
+      },
+      "DIET": {
+        "en": "Browses on filamentous algae throughout the day.",
+        "pt": "Pasta algas filamentosas durante todo o dia."
+      },
+      "AQUARIUM": {
+        "en": "Useful against algae and aggressive toward similar surgeonfishes. Offer seaweed every day.",
+        "pt": "Útil contra algas e agressivo com cirurgiões parecidos. Ofereça alga marinha todos os dias."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minVolumeL": 250,
+      "minGroup": 1,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "HIGH",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "tempMinC": 24,
+      "tempMaxC": 28,
+      "territorial": true,
+      "shrimpSafe": true,
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/zebrasoma-flavescens",
+      "https://www.fishbase.org/summary/Zebrasoma-flavescens.html"
+    ]
+  },
+  {
+    "scientificName": "Synchiropus splendidus",
+    "names": {
+      "en": "Mandarinfish",
+      "pt": "Peixe-mandarim"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A tiny dragonet of Pacific lagoons and one of the few vertebrates whose blue comes from a real pigment.",
+        "pt": "Pequeno dragonete de lagunas do Pacífico e um dos poucos vertebrados cujo azul vem de um pigmento verdadeiro."
+      },
+      "APPEARANCE": {
+        "en": "Orange and blue maze pattern. The skin has no scales and is covered with bad-tasting mucus.",
+        "pt": "Desenho labiríntico em laranja e azul. A pele não tem escamas e é coberta por um muco de gosto ruim."
+      },
+      "AQUARIUM": {
+        "en": "Starves in new tanks, since it hunts live copepods all day. Only for mature systems of about 500 litres, or for captive-bred fish trained on prepared food.",
+        "pt": "Morre de fome em aquários novos, pois caça copépodes vivos o dia todo. Só para sistemas maduros de cerca de 500 litros, ou para exemplares de cativeiro acostumados a ração."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "EXPERT",
+      "temperament": "PEACEFUL",
+      "minVolumeL": 500,
+      "minGroup": 1,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "LOW",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "territorial": true,
+      "shrimpSafe": true,
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/synchiropus-splendidus",
+      "https://www.fishbase.org/summary/Synchiropus-splendidus.html"
+    ]
+  },
+  {
+    "scientificName": "Gramma loreto",
+    "names": {
+      "en": "Royal gramma",
+      "pt": "Gramma real"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A Caribbean cave dweller that swims upside down under ledges, always with the belly toward the rock.",
+        "pt": "Morador de tocas do Caribe que nada de cabeça para baixo sob as saliências, sempre com o ventre voltado para a rocha."
+      },
+      "APPEARANCE": {
+        "en": "Purple front half that blends into a golden yellow rear half.",
+        "pt": "Metade da frente roxa que se funde com a metade de trás amarelo-dourada."
+      },
+      "AQUARIUM": {
+        "en": "Hardy, small and reef safe. One per tank, with crevices to claim.",
+        "pt": "Resistente, pequeno e seguro para recifes. Um por aquário, com frestas para ocupar."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minVolumeL": 100,
+      "minGroup": 1,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "tempMinC": 22,
+      "tempMaxC": 27,
+      "territorial": true,
+      "shrimpSafe": true,
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/gramma-loreto",
+      "https://www.fishbase.org/summary/Gramma-loreto.html"
+    ]
+  },
+  {
+    "scientificName": "Pterapogon kauderni",
+    "names": {
+      "en": "Banggai cardinalfish",
+      "pt": "Cardeal-de-Banggai"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A fish native to a single group of Indonesian islands, where it shelters among the spines of sea urchins.",
+        "pt": "Peixe nativo de um único grupo de ilhas da Indonésia, onde se abriga entre os espinhos de ouriços-do-mar."
+      },
+      "APPEARANCE": {
+        "en": "Silver with black bars, white dots and long, elegant fins.",
+        "pt": "Prateado com barras pretas, pontos brancos e nadadeiras longas e elegantes."
+      },
+      "REPRODUCTION": {
+        "en": "The male carries the eggs in his mouth and releases fully formed young, with no drifting larval stage.",
+        "pt": "O macho carrega os ovos na boca e solta filhotes já formados, sem fase larval à deriva."
+      },
+      "CONSERVATION": {
+        "en": "Endangered by collection for the aquarium trade and by loss of urchins and seagrass. Because the young do not drift away, a depleted site recovers slowly.",
+        "pt": "Ameaçado pela coleta para aquários e pela perda de ouriços e de pradarias marinhas. Como os filhotes não se dispersam, um local esgotado se recupera devagar."
+      },
+      "AQUARIUM": {
+        "en": "Calm and hardy, and bred by hobbyists. Buy only captive-bred fish and keep one established pair.",
+        "pt": "Calmo e resistente, reproduzido por aquaristas. Compre apenas exemplares de cativeiro e mantenha um casal formado."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minVolumeL": 150,
+      "minGroup": 2,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "LOW",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "territorial": true,
+      "shrimpSafe": true,
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/pterapogon-kauderni",
+      "https://www.fishbase.org/summary/Pterapogon-kauderni.html"
+    ],
+    "threats": {
+      "kinds": [
+        "AQUARIUM_TRADE",
+        "DISEASE"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Banggai_cardinalfish"
+    }
+  },
+  {
+    "scientificName": "Pterois volitans",
+    "names": {
+      "en": "Red lionfish",
+      "pt": "Peixe-leão"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A venomous Pacific predator that invaded the western Atlantic, from the United States to Brazil, and devastates native reef fishes.",
+        "pt": "Predador peçonhento do Pacífico que invadiu o Atlântico ocidental, dos Estados Unidos ao Brasil, e devasta peixes nativos dos recifes."
+      },
+      "APPEARANCE": {
+        "en": "Red and white stripes, fan-like pectoral fins and long venomous dorsal spines.",
+        "pt": "Listras vermelhas e brancas, peitorais em leque e longos espinhos dorsais com peçonha."
+      },
+      "ECOLOGY": {
+        "en": "In the Atlantic it has few natural predators and breeds all year. In Brazil it was recorded first at Arraial do Cabo and later spread along the northern and northeastern coast.",
+        "pt": "No Atlântico tem poucos predadores naturais e se reproduz o ano todo. No Brasil foi registrado primeiro em Arraial do Cabo e depois se espalhou pelas costas norte e nordeste."
+      },
+      "AQUARIUM": {
+        "en": "The spines cause very painful wounds. It eats any fish or shrimp that fits in its mouth. Never release it into the sea.",
+        "pt": "Os espinhos causam ferimentos muito dolorosos. Come qualquer peixe ou camarão que caiba na boca. Nunca solte no mar."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "MODERATE",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minVolumeL": 400,
+      "minGroup": 1,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "tempMinC": 22,
+      "tempMaxC": 28,
+      "territorial": false,
+      "shrimpSafe": false,
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/pterois-volitans",
+      "https://www.fishbase.org/summary/Pterois-volitans.html"
+    ]
+  },
+  {
+    "scientificName": "Chelmon rostratus",
+    "names": {
+      "en": "Copperband butterflyfish",
+      "pt": "Borboleta-bicudo"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "Uses a long snout like tweezers to pull small invertebrates out of cracks in the reef.",
+        "pt": "Usa o focinho longo como pinça para puxar pequenos invertebrados das fendas do recife."
+      },
+      "APPEARANCE": {
+        "en": "White body with four copper-orange bars and a false eye on the rear dorsal fin.",
+        "pt": "Corpo branco com quatro faixas laranja-cobre e um falso olho na parte de trás da dorsal."
+      },
+      "AQUARIUM": {
+        "en": "Delicate and often refuses food. Only for large, mature systems of about 1,000 litres and experienced keepers.",
+        "pt": "Delicado e muitas vezes recusa alimento. Só para sistemas grandes e maduros, de cerca de 1.000 litros, e aquaristas experientes."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "EXPERT",
+      "temperament": "PEACEFUL",
+      "minVolumeL": 1000,
+      "minGroup": 1,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "territorial": true,
+      "shrimpSafe": false,
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/chelmon-rostratus",
+      "https://www.fishbase.org/summary/Chelmon-rostratus.html"
+    ]
+  },
+  {
+    "scientificName": "Pomacanthus imperator",
+    "names": {
+      "en": "Emperor angelfish",
+      "pt": "Peixe-anjo-imperador"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A large angelfish that changes so much with age that juveniles and adults were once taken for different species.",
+        "pt": "Grande peixe-anjo que muda tanto com a idade que jovens e adultos já foram considerados espécies diferentes."
+      },
+      "APPEARANCE": {
+        "en": "Juveniles are dark blue with white rings. Adults have blue and yellow stripes and a black mask.",
+        "pt": "Os jovens são azul-escuros com anéis brancos. Os adultos têm listras azuis e amarelas e uma máscara preta."
+      },
+      "DIET": {
+        "en": "Eats mainly sponges and other encrusting organisms.",
+        "pt": "Come principalmente esponjas e outros organismos incrustantes."
+      },
+      "AQUARIUM": {
+        "en": "Reaches 40 cm and needs about 800 litres. It bites corals and clams.",
+        "pt": "Chega a 40 cm e precisa de cerca de 800 litros. Morde corais e moluscos bivalves."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "HARD",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minVolumeL": 800,
+      "minGroup": 1,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "territorial": true,
+      "shrimpSafe": true,
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/pomacanthus-imperator",
+      "https://www.fishbase.org/summary/Pomacanthus-imperator.html"
+    ]
+  },
+  {
+    "scientificName": "Hippocampus reidi",
+    "names": {
+      "en": "Longsnout seahorse",
+      "pt": "Cavalo-marinho-de-focinho-longo"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A slender seahorse of the western Atlantic, common in Brazilian estuaries and reefs, where it holds on to seagrass and gorgonians with its tail.",
+        "pt": "Cavalo-marinho esguio do Atlântico ocidental, presente em estuários e recifes brasileiros, onde se prende com a cauda a capins marinhos e gorgônias."
+      },
+      "APPEARANCE": {
+        "en": "Long snout, narrow body and colour that ranges from yellow and orange to brown and black.",
+        "pt": "Focinho longo, corpo estreito e cor que vai do amarelo e laranja ao marrom e preto."
+      },
+      "REPRODUCTION": {
+        "en": "The female transfers the eggs to a pouch on the belly of the male, who fertilises, carries and gives birth to the young.",
+        "pt": "A fêmea transfere os ovos para uma bolsa no ventre do macho, que os fecunda, carrega e dá à luz os filhotes."
+      },
+      "CONSERVATION": {
+        "en": "Pressured by capture for aquariums, crafts and folk medicine, by bycatch and by loss of mangroves and seagrass. International trade is regulated by CITES.",
+        "pt": "Pressionado pela captura para aquários, artesanato e medicina popular, pela pesca acidental e pela perda de manguezais e capins marinhos. O comércio internacional é regulado pela CITES."
+      },
+      "AQUARIUM": {
+        "en": "Only for a species tank with weak flow, holdfasts and several small meals a day. Accept only legal, captive-bred fish.",
+        "pt": "Apenas para aquário exclusivo, com pouca correnteza, pontos de apoio e várias pequenas refeições por dia. Aceite somente exemplares legalizados, nascidos em cativeiro."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "HARD",
+      "temperament": "PEACEFUL",
+      "minVolumeL": 100,
+      "minGroup": 2,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "LOW",
+      "substrate": "CORAL_SAND",
+      "waterChangeDays": 14,
+      "territorial": false,
+      "shrimpSafe": true,
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://reefapp.net/en/encyclopedia/hippocampus-reidi",
+      "https://www.fishbase.org/summary/Hippocampus-reidi.html"
+    ]
+  }
+]
