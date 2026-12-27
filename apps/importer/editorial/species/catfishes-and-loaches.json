@@ -1,0 +1,309 @@
+[
+  {
+    "scientificName": "Corydoras aeneus",
+    "names": {
+      "en": "Bronze corydoras",
+      "pt": "Coridora-bronze"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A small armoured catfish that sifts sand for food and gulps air at the surface, which it absorbs through the intestine.",
+        "pt": "Pequeno bagre encouraçado que revira a areia em busca de alimento e engole ar na superfície, absorvido pelo intestino."
+      },
+      "APPEARANCE": {
+        "en": "Two rows of bony plates cover the flanks, with a metallic green to bronze sheen. Short barbels surround the mouth.",
+        "pt": "Duas fileiras de placas ósseas cobrem os flancos, com brilho metálico de verde a bronze. Barbilhões curtos cercam a boca."
+      },
+      "AQUARIUM": {
+        "en": "Peaceful bottom dweller for groups of six or more. Soft sand protects its barbels. It is not a cleaner and needs its own food.",
+        "pt": "Peixe de fundo pacífico, para grupos de seis ou mais. Areia macia protege os barbilhões. Não é um faxineiro e precisa da própria comida."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 80,
+      "minVolumeL": 72,
+      "minGroup": 6,
+      "tempMinC": 21,
+      "tempMaxC": 27,
+      "phMin": 6,
+      "phMax": 8,
+      "hardnessMinDh": 2,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/corydoras-aeneus/",
+      "https://www.fishbase.org/summary/Corydoras-aeneus.html"
+    ]
+  },
+  {
+    "scientificName": "Corydoras panda",
+    "names": {
+      "en": "Panda corydoras",
+      "pt": "Coridora-panda"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A tiny catfish from cool, clear tributaries of the upper Amazon in Peru.",
+        "pt": "Bagre minúsculo de afluentes frescos e claros do alto Amazonas, no Peru."
+      },
+      "APPEARANCE": {
+        "en": "Cream body with black patches over the eyes, on the dorsal fin and at the tail base, like a panda.",
+        "pt": "Corpo creme com manchas pretas sobre os olhos, na dorsal e na base da cauda, como um panda."
+      },
+      "AQUARIUM": {
+        "en": "Prefers cooler water than most corydoras, up to 25 °C. Keep six or more on fine sand.",
+        "pt": "Prefere água mais fresca que a maioria das coridoras, até 25 °C. Mantenha seis ou mais sobre areia fina."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 45,
+      "minVolumeL": 41,
+      "minGroup": 6,
+      "tempMinC": 22,
+      "tempMaxC": 25,
+      "phMin": 6,
+      "phMax": 7.4,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 12,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "MODERATE",
+      "substrate": "SAND",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/corydoras-panda/",
+      "https://www.fishbase.org/summary/Corydoras-panda.html"
+    ]
+  },
+  {
+    "scientificName": "Hypancistrus zebra",
+    "names": {
+      "en": "Zebra pleco",
+      "pt": "Cascudo-zebra"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A striped catfish found only in the Big Bend of the Xingu river, in Pará, Brazil, an area changed by the Belo Monte dam.",
+        "pt": "Cascudo listrado que só existe na Volta Grande do rio Xingu, no Pará, área alterada pela usina de Belo Monte."
+      },
+      "APPEARANCE": {
+        "en": "Sharp black and white stripes over a flattened body, with a sucker mouth.",
+        "pt": "Listras pretas e brancas bem marcadas sobre um corpo achatado, com boca em forma de ventosa."
+      },
+      "CONSERVATION": {
+        "en": "Critically Endangered. It has a very small natural range, lost habitat to the Belo Monte dam and is targeted by smugglers. Export of wild fish from Brazil is prohibited and international trade is controlled by CITES. Buy only documented captive-bred fish.",
+        "pt": "Criticamente em perigo. Tem distribuição natural muito pequena, perdeu habitat com a usina de Belo Monte e é alvo de contrabando. A exportação de exemplares selvagens do Brasil é proibida e o comércio internacional é controlado pela CITES. Compre apenas exemplares de cativeiro com documentação."
+      },
+      "AQUARIUM": {
+        "en": "Needs warm, oxygen-rich, spotless water and caves. Shy and easily outcompeted at feeding time.",
+        "pt": "Precisa de água quente, muito oxigenada e impecável, além de tocas. É tímido e perde a disputa pela comida com facilidade."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "HARD",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 1,
+      "tempMinC": 26,
+      "tempMaxC": 30,
+      "phMin": 6,
+      "phMax": 7.5,
+      "hardnessMinDh": 2,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "HIGH",
+      "waterFlow": "HIGH",
+      "substrate": "SAND",
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/hypancistrus-zebra/",
+      "https://www.fishbase.org/summary/Hypancistrus-zebra.html"
+    ],
+    "threats": {
+      "kinds": [
+        "DAMS",
+        "RESTRICTED_RANGE"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Zebra_pleco"
+    }
+  },
+  {
+    "scientificName": "Kryptopterus vitreolus",
+    "names": {
+      "en": "Glass catfish",
+      "pt": "Peixe-vidro"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A see-through catfish from Thailand. Its skeleton and the silvery sac that holds the organs are visible in daylight.",
+        "pt": "Bagre transparente da Tailândia. O esqueleto e a bolsa prateada que guarda os órgãos são visíveis à luz do dia."
+      },
+      "APPEARANCE": {
+        "en": "Transparent body, a pair of long barbels and an almost absent dorsal fin.",
+        "pt": "Corpo transparente, um par de barbilhões longos e dorsal quase inexistente."
+      },
+      "AQUARIUM": {
+        "en": "A single fish wastes away. Keep a group in a calm, planted tank with gentle flow.",
+        "pt": "Um exemplar sozinho definha. Mantenha um grupo em aquário calmo e plantado, com correnteza suave."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 90,
+      "minVolumeL": 81,
+      "minGroup": 6,
+      "tempMinC": 20,
+      "tempMaxC": 26,
+      "phMin": 4,
+      "phMax": 7,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 10,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/kryptopterus-vitreolus/",
+      "https://www.fishbase.org/summary/Kryptopterus-vitreolus.html"
+    ]
+  },
+  {
+    "scientificName": "Chromobotia macracanthus",
+    "names": {
+      "en": "Clown loach",
+      "pt": "Bótia-palhaço"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A social loach from Borneo and Sumatra that grows slowly to 30 cm and lives for decades.",
+        "pt": "Bótia social de Bornéu e Sumatra que cresce devagar até 30 cm e vive por décadas."
+      },
+      "APPEARANCE": {
+        "en": "Orange body with three wide black bars and red fins. A retractable spine sits under each eye.",
+        "pt": "Corpo laranja com três faixas pretas largas e nadadeiras vermelhas. Há um espinho retrátil sob cada olho."
+      },
+      "AQUARIUM": {
+        "en": "Sold young and small, but needs a tank of 180 cm for an adult group. Eats snails and may bother slow, long-finned fishes.",
+        "pt": "É vendida jovem e pequena, mas precisa de um aquário de 180 cm para um grupo adulto. Come caramujos e pode incomodar peixes lentos de nadadeiras longas."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "HARD",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minTankLengthCm": 180,
+      "minVolumeL": 648,
+      "minGroup": 5,
+      "tempMinC": 24,
+      "tempMaxC": 30,
+      "phMin": 5,
+      "phMax": 7,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 12,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": true,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "SAND",
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/chromobotia-macracanthus/",
+      "https://www.fishbase.org/summary/Chromobotia-macracanthus.html"
+    ]
+  },
+  {
+    "scientificName": "Pangio kuhlii",
+    "names": {
+      "en": "Coolie loach",
+      "pt": "Cobrinha-kuhli"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "An eel-shaped loach that burrows in the soft bottoms of Southeast Asian forest streams.",
+        "pt": "Peixe em forma de enguia que se enterra no fundo macio de riachos florestais do Sudeste Asiático."
+      },
+      "APPEARANCE": {
+        "en": "Thin, worm-like body in pinkish yellow with dark saddles.",
+        "pt": "Corpo fino como o de uma minhoca, amarelo-rosado com selas escuras."
+      },
+      "AQUARIUM": {
+        "en": "Active at night and shy by day. Give it sand, hiding places and a group of at least five.",
+        "pt": "Ativo à noite e tímido de dia. Ofereça areia, esconderijos e um grupo de pelo menos cinco."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 5,
+      "tempMinC": 21,
+      "tempMaxC": 26,
+      "phMin": 3.5,
+      "phMax": 7,
+      "hardnessMinDh": 0,
+      "hardnessMaxDh": 8,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/pangio-kuhlii/",
+      "https://www.fishbase.org/summary/Pangio-kuhlii.html"
+    ]
+  }
+]
