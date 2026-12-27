@@ -36,4 +36,4 @@ Releases follow [Semantic Versioning](https://semver.org). A breaking change in 
 
 ## Security
 
-Report vulnerabilities in private, through **Security → Report a vulnerability** on GitHub. Do not open an issue for them.
+Do not describe a vulnerability in a public issue. Open an issue that only asks for a private contact, and the maintainer will answer with one.
