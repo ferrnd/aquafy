@@ -52,7 +52,7 @@
     "today": "Fish of the day",
     "readMore": "Read the full record",
     "featured": "Start with these",
-    "featuredText": "Species with a hand-written profile, reviewed photos and care notes.",
+    "featuredText": "Species with an in-depth profile, checked photos and care notes.",
     "seeAll": "See all species",
     "waters": "Three kinds of water",
     "watersText": "Salt sets the first great division between fishes. Some cross it during their lives.",
@@ -594,8 +594,8 @@
     "howItems": {
       "taxonomy": "Species, names, sizes, water, diet, reproduction and distribution come from FishBase. Records are matched by scientific name and database id, so a species never appears twice.",
       "photos": "Photos come from iNaturalist and Wikimedia Commons, under licenses that allow reuse. A photo is used only when the scientific name of the photo matches the species.",
-      "cutouts": "Cutouts on the cards are made from those photos and reviewed by eye. Species without a good one show an outline of the body shape, marked as an illustration.",
-      "texts": "Summaries come from Wikipedia or were written for Aquafy. FishBase notes exist only in English and are labelled in the Portuguese version.",
+      "cutouts": "Cutouts on the cards are made from those photos and checked one by one. Species without a good one show an outline of the body shape, marked as an illustration.",
+      "texts": "Summaries come from Wikipedia or were written for Aquafy from the pages cited, without review by a biologist. FishBase notes exist only in English and are labelled in the Portuguese version.",
       "aquarium": "Care advice for profiled species cites a specialised source. Other species show only what FishBase states.",
       "prices": "Prices were read in Brazilian shops on the date shown. When none was found, the record says that the price is not available."
     },

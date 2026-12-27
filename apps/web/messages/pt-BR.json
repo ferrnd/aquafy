@@ -52,7 +52,7 @@
     "today": "Peixe do dia",
     "readMore": "Ler a ficha completa",
     "featured": "Comece por estes",
-    "featuredText": "Espécies com perfil escrito à mão, fotos revisadas e orientações de cuidado.",
+    "featuredText": "Espécies com perfil aprofundado, fotos conferidas e orientações de cuidado.",
     "seeAll": "Ver todas as espécies",
     "waters": "Três tipos de água",
     "watersText": "O sal é a primeira grande divisão entre os peixes. Alguns a atravessam durante a vida.",
@@ -594,8 +594,8 @@
     "howItems": {
       "taxonomy": "Espécies, nomes, tamanhos, água, alimentação, reprodução e distribuição vêm do FishBase. Os registros são ligados pelo nome científico e pelo identificador da base, para que uma espécie nunca apareça duas vezes.",
       "photos": "As fotos vêm do iNaturalist e do Wikimedia Commons, com licenças que permitem o reuso. Uma foto só é usada quando o nome científico dela coincide com o da espécie.",
-      "cutouts": "Os recortes dos cartões são feitos a partir dessas fotos e revisados a olho. Espécies sem um bom recorte mostram o contorno do formato do corpo, identificado como ilustração.",
-      "texts": "Os resumos vêm da Wikipédia ou foram escritos para o Aquafy. As notas do FishBase existem só em inglês e são identificadas na versão em português.",
+      "cutouts": "Os recortes dos cartões são feitos a partir dessas fotos e conferidos um a um. Espécies sem um bom recorte mostram o contorno do formato do corpo, identificado como ilustração.",
+      "texts": "Os resumos vêm da Wikipédia ou foram escritos para o Aquafy a partir das páginas citadas, sem revisão de um biólogo. As notas do FishBase existem só em inglês e são identificadas na versão em português.",
       "aquarium": "As orientações de cuidado das espécies com perfil citam uma fonte especializada. As demais mostram só o que o FishBase informa.",
       "prices": "Os preços foram lidos em lojas brasileiras na data indicada. Quando nenhum foi encontrado, a ficha informa que o preço não está disponível."
     },
