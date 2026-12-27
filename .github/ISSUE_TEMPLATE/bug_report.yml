@@ -1,0 +1,25 @@
+name: Bug report
+description: Something in the site or the API does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: input
+    id: address
+    attributes:
+      label: Address of the page or request
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
