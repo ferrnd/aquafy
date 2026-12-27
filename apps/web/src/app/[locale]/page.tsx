@@ -79,7 +79,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <section className="wrap grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-        <div className="grid aspect-[16/10] place-items-center rounded-[3px] bg-plate p-8 md:p-14">
+        <div className="grid aspect-[16/10] min-h-0 grid-rows-[minmax(0,1fr)] place-items-center rounded-[3px] bg-plate p-8 md:p-14">
           <FishArt fish={today} sizes="(min-width: 1024px) 700px, 90vw" className="max-h-full" />
         </div>
         <div>

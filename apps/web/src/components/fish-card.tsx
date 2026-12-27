@@ -18,8 +18,8 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
 
   return (
     <article className="group relative flex h-full flex-col">
-      <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[3px] bg-plate px-6 pt-10 pb-9 transition-colors group-hover:bg-foam">
-        <div className="grid h-full min-h-0 w-full place-items-center">
+      <div className="relative grid aspect-[4/3] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[3px] bg-plate px-6 pt-10 pb-9 transition-colors group-hover:bg-foam">
+        <div className="grid h-full min-h-0 w-full grid-rows-[minmax(0,1fr)] place-items-center">
           <FishArt fish={fish} priority={priority} sizes="(min-width: 1280px) 280px, (min-width: 640px) 33vw, 90vw" className={fish.cutout ? 'max-h-full' : 'max-w-[72%]'} />
         </div>
         {!fish.cutout && <p className="absolute right-3 bottom-2 left-3 text-center text-[0.8rem] text-muted">{t('illustration')}</p>}

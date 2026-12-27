@@ -153,7 +153,7 @@ export function Quiz() {
           </figure>
         ) : (
           question.kind !== 'LARGEST' && (
-            <div className="grid aspect-[4/3] place-items-center rounded-[3px] bg-plate p-8">
+            <div className="grid aspect-[4/3] min-h-0 grid-rows-[minmax(0,1fr)] place-items-center rounded-[3px] bg-plate p-8">
               <FishArt fish={question.subject} sizes="500px" className="max-h-full" />
             </div>
           )

@@ -154,7 +154,7 @@ export default async function FishPage({ params }: Props) {
           <Section id="overview" title={t('sections.overview')} bare>
             <FishTexts fish={fish} sections={['SUMMARY', 'BIOLOGY']} lead />
             <div className="mt-10 grid items-center gap-8 md:grid-cols-[1.3fr_1fr]">
-              <div className="grid aspect-[16/10] place-items-center rounded-[3px] bg-plate p-8">
+              <div className="grid aspect-[16/10] min-h-0 grid-rows-[minmax(0,1fr)] place-items-center rounded-[3px] bg-plate p-8">
                 <FishArt fish={fish} sizes="(min-width: 1024px) 520px, 90vw" className="max-h-full" />
               </div>
               <Facts

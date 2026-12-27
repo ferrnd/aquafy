@@ -46,6 +46,17 @@ test('filters combine, stay in the address and can be removed', async ({ page })
   await expect(page).toHaveURL(/\/en\/fish$/);
 });
 
+test('tall cutouts stay inside their card', async ({ page }) => {
+  await page.goto('/en/fish?q=hippocampus&withCutout=true');
+  for (const card of await page.getByRole('article').all()) {
+    const picture = card.getByRole('img').first();
+    await picture.scrollIntoViewIfNeeded();
+    const [image, frame] = await Promise.all([picture.boundingBox(), picture.locator('xpath=../..').boundingBox()]);
+    expect(image!.y).toBeGreaterThanOrEqual(frame!.y);
+    expect(image!.y + image!.height).toBeLessThanOrEqual(frame!.y + frame!.height);
+  }
+});
+
 test('pages of results do not repeat species', async ({ page }) => {
   const titles = () => page.locator('main li h2, main li h3').allInnerTexts();
   await page.goto('/en/fish?sort=scientificName');
