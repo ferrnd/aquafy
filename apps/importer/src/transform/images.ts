@@ -68,7 +68,8 @@ function fromInat(photo: InatPhoto): Photo {
 function fromCommons(image: CommonsImage): Photo {
   const scale = Math.min(1, 1280 / image.width);
   return {
-    url: image.url,
+    // The API appends tracking parameters to file addresses.
+    url: image.url.split('?')[0]!,
     width: Math.round(image.width * scale),
     height: Math.round(image.height * scale),
     author: image.author.slice(0, 200),
