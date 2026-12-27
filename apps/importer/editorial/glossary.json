@@ -1,0 +1,854 @@
+[
+  {
+    "slug": "adipose-fin",
+    "topic": "anatomy",
+    "en": {
+      "name": "Adipose fin",
+      "definition": "Small fleshy fin without rays between the dorsal and tail fins, common in characins, catfishes and salmons."
+    },
+    "pt": {
+      "name": "Nadadeira adiposa",
+      "definition": "Pequena nadadeira carnosa, sem raios, entre a dorsal e a caudal. Comum em caracídeos, bagres e salmões."
+    }
+  },
+  {
+    "slug": "anadromous",
+    "topic": "behaviour",
+    "en": {
+      "name": "Anadromous",
+      "definition": "Describes fishes that grow in the sea and migrate to fresh water to spawn, such as salmons."
+    },
+    "pt": {
+      "name": "Anádromo",
+      "definition": "Peixe que cresce no mar e migra para a água doce para se reproduzir, como os salmões."
+    }
+  },
+  {
+    "slug": "anal-fin",
+    "topic": "anatomy",
+    "en": {
+      "name": "Anal fin",
+      "definition": "Unpaired fin on the underside of the body, behind the vent. It helps keep the fish stable."
+    },
+    "pt": {
+      "name": "Nadadeira anal",
+      "definition": "Nadadeira ímpar na parte de baixo do corpo, atrás do ânus. Ajuda a manter o peixe estável."
+    }
+  },
+  {
+    "slug": "aquascaping",
+    "topic": "aquarium",
+    "en": {
+      "name": "Aquascaping",
+      "definition": "The craft of arranging plants, wood and stone in an aquarium."
+    },
+    "pt": {
+      "name": "Aquapaisagismo",
+      "definition": "Arte de compor plantas, troncos e rochas dentro de um aquário."
+    }
+  },
+  {
+    "slug": "barbel",
+    "topic": "anatomy",
+    "en": {
+      "name": "Barbel",
+      "definition": "Whisker-like organ near the mouth, rich in taste buds, used to find food in dark or murky water."
+    },
+    "pt": {
+      "name": "Barbilhão",
+      "definition": "Órgão em forma de bigode junto à boca, rico em papilas gustativas, usado para achar alimento em água escura ou turva."
+    }
+  },
+  {
+    "slug": "bathypelagic",
+    "topic": "ecology",
+    "en": {
+      "name": "Bathypelagic",
+      "definition": "Living in open water between about 1,000 and 4,000 metres, where no sunlight arrives."
+    },
+    "pt": {
+      "name": "Batipelágico",
+      "definition": "Que vive em água aberta entre cerca de 1.000 e 4.000 metros, onde a luz do sol não chega."
+    }
+  },
+  {
+    "slug": "benthic",
+    "topic": "ecology",
+    "en": {
+      "name": "Benthic",
+      "definition": "Living on or in the bottom."
+    },
+    "pt": {
+      "name": "Bentônico",
+      "definition": "Que vive sobre o fundo ou enterrado nele."
+    }
+  },
+  {
+    "slug": "benthopelagic",
+    "topic": "ecology",
+    "en": {
+      "name": "Benthopelagic",
+      "definition": "Living near the bottom and also feeding in the water above it."
+    },
+    "pt": {
+      "name": "Bentopelágico",
+      "definition": "Que vive perto do fundo e também se alimenta na coluna d'água acima dele."
+    }
+  },
+  {
+    "slug": "biofilter",
+    "topic": "aquarium",
+    "en": {
+      "name": "Biological filtration",
+      "definition": "Use of bacteria that turn toxic ammonia into nitrite and then into the less toxic nitrate."
+    },
+    "pt": {
+      "name": "Filtragem biológica",
+      "definition": "Uso de bactérias que transformam a amônia, tóxica, em nitrito e depois em nitrato, menos tóxico."
+    }
+  },
+  {
+    "slug": "bioluminescence",
+    "topic": "anatomy",
+    "en": {
+      "name": "Bioluminescence",
+      "definition": "Light produced by a living being through a chemical reaction. Common among deep-sea fishes."
+    },
+    "pt": {
+      "name": "Bioluminescência",
+      "definition": "Luz produzida por um ser vivo por meio de uma reação química. Comum em peixes do mar profundo."
+    }
+  },
+  {
+    "slug": "biotope-aquarium",
+    "topic": "aquarium",
+    "en": {
+      "name": "Biotope aquarium",
+      "definition": "Aquarium that reproduces a specific natural place, with its water, plants and animals."
+    },
+    "pt": {
+      "name": "Aquário biótopo",
+      "definition": "Aquário que reproduz um lugar natural específico, com a água, as plantas e os animais de lá."
+    }
+  },
+  {
+    "slug": "blackwater",
+    "topic": "ecology",
+    "en": {
+      "name": "Blackwater",
+      "definition": "Tea-coloured, acidic and very soft water stained by decomposing leaves, as in the Rio Negro."
+    },
+    "pt": {
+      "name": "Água preta",
+      "definition": "Água cor de chá, ácida e muito mole, tingida por folhas em decomposição, como a do Rio Negro."
+    }
+  },
+  {
+    "slug": "brackish",
+    "topic": "ecology",
+    "en": {
+      "name": "Brackish water",
+      "definition": "Water with a salinity between fresh water and sea water, typical of estuaries."
+    },
+    "pt": {
+      "name": "Água salobra",
+      "definition": "Água com salinidade entre a doce e a do mar, típica dos estuários."
+    }
+  },
+  {
+    "slug": "bubble-nest",
+    "topic": "behaviour",
+    "en": {
+      "name": "Bubble nest",
+      "definition": "Floating raft of mucus-coated air bubbles in which bettas and gouramis keep their eggs."
+    },
+    "pt": {
+      "name": "Ninho de bolhas",
+      "definition": "Aglomerado flutuante de bolhas de ar com muco onde bettas e gouramis guardam os ovos."
+    }
+  },
+  {
+    "slug": "buccal-incubation",
+    "topic": "behaviour",
+    "en": {
+      "name": "Mouthbrooding",
+      "definition": "Parental care in which eggs, and sometimes fry, are kept in the mouth of a parent."
+    },
+    "pt": {
+      "name": "Incubação bucal",
+      "definition": "Cuidado parental em que os ovos, e às vezes os alevinos, ficam na boca de um dos pais."
+    }
+  },
+  {
+    "slug": "carbonate-hardness",
+    "topic": "aquarium",
+    "en": {
+      "name": "Carbonate hardness (KH)",
+      "definition": "Concentration of carbonates and bicarbonates, which keep the pH from swinging."
+    },
+    "pt": {
+      "name": "Dureza em carbonatos (KH)",
+      "definition": "Concentração de carbonatos e bicarbonatos, que evitam oscilações do pH."
+    }
+  },
+  {
+    "slug": "catadromous",
+    "topic": "behaviour",
+    "en": {
+      "name": "Catadromous",
+      "definition": "Describes fishes that grow in fresh water and migrate to the sea to spawn, such as eels."
+    },
+    "pt": {
+      "name": "Catádromo",
+      "definition": "Peixe que cresce em água doce e migra para o mar para se reproduzir, como as enguias."
+    }
+  },
+  {
+    "slug": "caudal-fin",
+    "topic": "anatomy",
+    "en": {
+      "name": "Caudal fin",
+      "definition": "The tail fin, the main source of thrust in most fishes."
+    },
+    "pt": {
+      "name": "Nadadeira caudal",
+      "definition": "A nadadeira da cauda, principal fonte de impulso na maioria dos peixes."
+    }
+  },
+  {
+    "slug": "caudal-peduncle",
+    "topic": "anatomy",
+    "en": {
+      "name": "Caudal peduncle",
+      "definition": "Narrow part of the body between the anal fin and the tail fin."
+    },
+    "pt": {
+      "name": "Pedúnculo caudal",
+      "definition": "Parte estreita do corpo entre a nadadeira anal e a caudal."
+    }
+  },
+  {
+    "slug": "chromatophore",
+    "topic": "anatomy",
+    "en": {
+      "name": "Chromatophore",
+      "definition": "Skin cell with pigment that can spread or shrink, which lets some fishes change colour."
+    },
+    "pt": {
+      "name": "Cromatóforo",
+      "definition": "Célula da pele com pigmento que se expande ou se contrai, o que permite a alguns peixes mudar de cor."
+    }
+  },
+  {
+    "slug": "cites",
+    "topic": "conservation",
+    "en": {
+      "name": "CITES",
+      "definition": "International convention that controls trade in threatened wild species through three appendices."
+    },
+    "pt": {
+      "name": "CITES",
+      "definition": "Convenção internacional que controla o comércio de espécies silvestres ameaçadas por meio de três apêndices."
+    }
+  },
+  {
+    "slug": "claspers",
+    "topic": "anatomy",
+    "en": {
+      "name": "Claspers",
+      "definition": "Paired organs that male sharks and rays use to transfer sperm."
+    },
+    "pt": {
+      "name": "Clásperes",
+      "definition": "Par de órgãos que os machos de tubarões e raias usam para transferir o esperma."
+    }
+  },
+  {
+    "slug": "cleaner-fish",
+    "topic": "behaviour",
+    "en": {
+      "name": "Cleaner fish",
+      "definition": "Fish that eats parasites and dead skin from other fishes, often at a fixed station."
+    },
+    "pt": {
+      "name": "Peixe-limpador",
+      "definition": "Peixe que come parasitas e pele morta de outros peixes, muitas vezes em um ponto fixo."
+    }
+  },
+  {
+    "slug": "community-aquarium",
+    "topic": "aquarium",
+    "en": {
+      "name": "Community aquarium",
+      "definition": "Aquarium that holds several peaceful species with similar needs."
+    },
+    "pt": {
+      "name": "Aquário comunitário",
+      "definition": "Aquário com várias espécies pacíficas de necessidades parecidas."
+    }
+  },
+  {
+    "slug": "countershading",
+    "topic": "anatomy",
+    "en": {
+      "name": "Countershading",
+      "definition": "Dark back and pale belly, a pattern that hides a fish from above and from below."
+    },
+    "pt": {
+      "name": "Contrassombreamento",
+      "definition": "Dorso escuro e ventre claro, padrão que esconde o peixe de quem olha de cima e de baixo."
+    }
+  },
+  {
+    "slug": "cycling",
+    "topic": "aquarium",
+    "en": {
+      "name": "Cycling",
+      "definition": "Weeks-long process of growing filter bacteria before fishes enter a new aquarium."
+    },
+    "pt": {
+      "name": "Ciclagem",
+      "definition": "Processo de semanas para formar as bactérias do filtro antes de colocar peixes em um aquário novo."
+    }
+  },
+  {
+    "slug": "demersal",
+    "topic": "ecology",
+    "en": {
+      "name": "Demersal",
+      "definition": "Living close to the bottom of a sea, lake or river and depending on it."
+    },
+    "pt": {
+      "name": "Demersal",
+      "definition": "Que vive próximo ao fundo do mar, lago ou rio e depende dele."
+    }
+  },
+  {
+    "slug": "detritivore",
+    "topic": "ecology",
+    "en": {
+      "name": "Detritivore",
+      "definition": "Animal that feeds on decomposing organic matter."
+    },
+    "pt": {
+      "name": "Detritívoro",
+      "definition": "Animal que se alimenta de matéria orgânica em decomposição."
+    }
+  },
+  {
+    "slug": "dimorphism",
+    "topic": "anatomy",
+    "en": {
+      "name": "Sexual dimorphism",
+      "definition": "Visible difference between males and females in size, shape or colour."
+    },
+    "pt": {
+      "name": "Dimorfismo sexual",
+      "definition": "Diferença visível entre machos e fêmeas em tamanho, forma ou cor."
+    }
+  },
+  {
+    "slug": "dorsal-fin",
+    "topic": "anatomy",
+    "en": {
+      "name": "Dorsal fin",
+      "definition": "Fin on the back that prevents rolling. Some species have two or three."
+    },
+    "pt": {
+      "name": "Nadadeira dorsal",
+      "definition": "Nadadeira das costas, que evita que o corpo gire. Algumas espécies têm duas ou três."
+    }
+  },
+  {
+    "slug": "electroreception",
+    "topic": "anatomy",
+    "en": {
+      "name": "Electroreception",
+      "definition": "Ability to detect electric fields, used by sharks, rays and weakly electric fishes."
+    },
+    "pt": {
+      "name": "Eletrorrecepção",
+      "definition": "Capacidade de perceber campos elétricos, usada por tubarões, raias e peixes de descarga fraca."
+    }
+  },
+  {
+    "slug": "endemic",
+    "topic": "conservation",
+    "en": {
+      "name": "Endemic",
+      "definition": "Found naturally in one place only."
+    },
+    "pt": {
+      "name": "Endêmico",
+      "definition": "Que existe naturalmente em um único lugar."
+    }
+  },
+  {
+    "slug": "eutrophication",
+    "topic": "conservation",
+    "en": {
+      "name": "Eutrophication",
+      "definition": "Excess of nutrients that triggers algal blooms and removes oxygen from the water."
+    },
+    "pt": {
+      "name": "Eutrofização",
+      "definition": "Excesso de nutrientes que provoca proliferação de algas e retira o oxigênio da água."
+    }
+  },
+  {
+    "slug": "fecundity",
+    "topic": "biology",
+    "en": {
+      "name": "Fecundity",
+      "definition": "Number of eggs a female produces in a spawning or a season."
+    },
+    "pt": {
+      "name": "Fecundidade",
+      "definition": "Número de ovos que uma fêmea produz em uma desova ou temporada."
+    }
+  },
+  {
+    "slug": "fork-length",
+    "topic": "biology",
+    "en": {
+      "name": "Fork length (FL)",
+      "definition": "Length from the snout to the fork of the tail fin."
+    },
+    "pt": {
+      "name": "Comprimento furcal (CF)",
+      "definition": "Comprimento do focinho até a furca da nadadeira caudal."
+    }
+  },
+  {
+    "slug": "fry",
+    "topic": "biology",
+    "en": {
+      "name": "Fry",
+      "definition": "Young fish that has just absorbed its yolk sac and begun to feed."
+    },
+    "pt": {
+      "name": "Alevino",
+      "definition": "Peixe jovem que acabou de absorver o saco vitelino e começou a se alimentar."
+    }
+  },
+  {
+    "slug": "general-hardness",
+    "topic": "aquarium",
+    "en": {
+      "name": "General hardness (GH)",
+      "definition": "Concentration of calcium and magnesium in the water, measured in degrees (dH)."
+    },
+    "pt": {
+      "name": "Dureza geral (GH)",
+      "definition": "Concentração de cálcio e magnésio na água, medida em graus (dH)."
+    }
+  },
+  {
+    "slug": "gills",
+    "topic": "anatomy",
+    "en": {
+      "name": "Gills",
+      "definition": "Organs that take oxygen from water and release carbon dioxide."
+    },
+    "pt": {
+      "name": "Brânquias",
+      "definition": "Órgãos que retiram oxigênio da água e liberam gás carbônico."
+    }
+  },
+  {
+    "slug": "invasive-species",
+    "topic": "conservation",
+    "en": {
+      "name": "Invasive species",
+      "definition": "Species taken outside its natural range that spreads and harms native life."
+    },
+    "pt": {
+      "name": "Espécie invasora",
+      "definition": "Espécie levada para fora da sua área natural que se espalha e prejudica a vida nativa."
+    }
+  },
+  {
+    "slug": "iucn-red-list",
+    "topic": "conservation",
+    "en": {
+      "name": "IUCN Red List",
+      "definition": "Global inventory of extinction risk, with categories from Least Concern to Extinct."
+    },
+    "pt": {
+      "name": "Lista Vermelha da IUCN",
+      "definition": "Inventário global do risco de extinção, com categorias que vão de Pouco Preocupante a Extinta."
+    }
+  },
+  {
+    "slug": "labyrinth-organ",
+    "topic": "anatomy",
+    "en": {
+      "name": "Labyrinth organ",
+      "definition": "Folded organ above the gills that lets bettas and gouramis breathe air."
+    },
+    "pt": {
+      "name": "Órgão labirinto",
+      "definition": "Órgão dobrado acima das brânquias que permite a bettas e gouramis respirar ar."
+    }
+  },
+  {
+    "slug": "lateral-line",
+    "topic": "anatomy",
+    "en": {
+      "name": "Lateral line",
+      "definition": "Row of sensors along the body that detects movement and pressure changes in water."
+    },
+    "pt": {
+      "name": "Linha lateral",
+      "definition": "Fileira de sensores ao longo do corpo que percebe movimentos e mudanças de pressão na água."
+    }
+  },
+  {
+    "slug": "livebearer",
+    "topic": "biology",
+    "en": {
+      "name": "Livebearer",
+      "definition": "Fish that gives birth to free-swimming young, such as the guppy."
+    },
+    "pt": {
+      "name": "Vivíparo",
+      "definition": "Peixe que dá à luz filhotes já nadando, como o guppy."
+    }
+  },
+  {
+    "slug": "maturity",
+    "topic": "biology",
+    "en": {
+      "name": "Sexual maturity",
+      "definition": "Size or age at which a fish can reproduce for the first time."
+    },
+    "pt": {
+      "name": "Maturidade sexual",
+      "definition": "Tamanho ou idade em que o peixe pode se reproduzir pela primeira vez."
+    }
+  },
+  {
+    "slug": "mesopelagic",
+    "topic": "ecology",
+    "en": {
+      "name": "Mesopelagic",
+      "definition": "Living in open water between about 200 and 1,000 metres, the twilight zone."
+    },
+    "pt": {
+      "name": "Mesopelágico",
+      "definition": "Que vive em água aberta entre cerca de 200 e 1.000 metros, a zona de penumbra."
+    }
+  },
+  {
+    "slug": "nitrogen-cycle",
+    "topic": "aquarium",
+    "en": {
+      "name": "Nitrogen cycle",
+      "definition": "Transformation of fish waste into ammonia, nitrite and nitrate by bacteria."
+    },
+    "pt": {
+      "name": "Ciclo do nitrogênio",
+      "definition": "Transformação dos dejetos dos peixes em amônia, nitrito e nitrato por bactérias."
+    }
+  },
+  {
+    "slug": "operculum",
+    "topic": "anatomy",
+    "en": {
+      "name": "Operculum",
+      "definition": "Bony plate that covers and protects the gills."
+    },
+    "pt": {
+      "name": "Opérculo",
+      "definition": "Placa óssea que cobre e protege as brânquias."
+    }
+  },
+  {
+    "slug": "ovoviviparous",
+    "topic": "biology",
+    "en": {
+      "name": "Ovoviviparous",
+      "definition": "Describes species whose eggs hatch inside the mother, who then gives birth to live young."
+    },
+    "pt": {
+      "name": "Ovovivíparo",
+      "definition": "Espécie cujos ovos eclodem dentro da mãe, que então dá à luz filhotes vivos."
+    }
+  },
+  {
+    "slug": "parental-care",
+    "topic": "behaviour",
+    "en": {
+      "name": "Parental care",
+      "definition": "Any behaviour that protects eggs or young, such as guarding a nest."
+    },
+    "pt": {
+      "name": "Cuidado parental",
+      "definition": "Qualquer comportamento que protege ovos ou filhotes, como vigiar o ninho."
+    }
+  },
+  {
+    "slug": "pectoral-fins",
+    "topic": "anatomy",
+    "en": {
+      "name": "Pectoral fins",
+      "definition": "Pair of fins behind the gills, used to steer, brake and hover."
+    },
+    "pt": {
+      "name": "Nadadeiras peitorais",
+      "definition": "Par de nadadeiras atrás das brânquias, usado para manobrar, frear e pairar."
+    }
+  },
+  {
+    "slug": "pelagic",
+    "topic": "ecology",
+    "en": {
+      "name": "Pelagic",
+      "definition": "Living in open water, away from the bottom and the shore."
+    },
+    "pt": {
+      "name": "Pelágico",
+      "definition": "Que vive em água aberta, longe do fundo e da costa."
+    }
+  },
+  {
+    "slug": "pelvic-fins",
+    "topic": "anatomy",
+    "en": {
+      "name": "Pelvic fins",
+      "definition": "Pair of fins on the belly that helps with stability and stopping."
+    },
+    "pt": {
+      "name": "Nadadeiras pélvicas",
+      "definition": "Par de nadadeiras no ventre que ajuda na estabilidade e na parada."
+    }
+  },
+  {
+    "slug": "ph",
+    "topic": "aquarium",
+    "en": {
+      "name": "pH",
+      "definition": "Scale of acidity from 0 to 14. Seven is neutral, lower is acidic and higher is alkaline."
+    },
+    "pt": {
+      "name": "pH",
+      "definition": "Escala de acidez de 0 a 14. Sete é neutro, abaixo disso é ácido e acima é alcalino."
+    }
+  },
+  {
+    "slug": "photophore",
+    "topic": "anatomy",
+    "en": {
+      "name": "Photophore",
+      "definition": "Light-producing organ found on many deep-sea fishes."
+    },
+    "pt": {
+      "name": "Fotóforo",
+      "definition": "Órgão que produz luz, presente em muitos peixes do mar profundo."
+    }
+  },
+  {
+    "slug": "piracema",
+    "topic": "behaviour",
+    "en": {
+      "name": "Piracema",
+      "definition": "Upstream spawning migration of South American river fishes, during which fishing is restricted in Brazil."
+    },
+    "pt": {
+      "name": "Piracema",
+      "definition": "Migração rio acima para a desova de peixes de rios sul-americanos, período em que a pesca é restrita no Brasil."
+    }
+  },
+  {
+    "slug": "planktivore",
+    "topic": "ecology",
+    "en": {
+      "name": "Planktivore",
+      "definition": "Animal that feeds on plankton."
+    },
+    "pt": {
+      "name": "Planctívoro",
+      "definition": "Animal que se alimenta de plâncton."
+    }
+  },
+  {
+    "slug": "plankton",
+    "topic": "ecology",
+    "en": {
+      "name": "Plankton",
+      "definition": "Small organisms that drift with the currents and support most aquatic food webs."
+    },
+    "pt": {
+      "name": "Plâncton",
+      "definition": "Pequenos organismos que derivam com as correntes e sustentam a maior parte das cadeias alimentares aquáticas."
+    }
+  },
+  {
+    "slug": "potamodromous",
+    "topic": "behaviour",
+    "en": {
+      "name": "Potamodromous",
+      "definition": "Describes fishes that migrate only within fresh water."
+    },
+    "pt": {
+      "name": "Potamódromo",
+      "definition": "Peixe que migra apenas dentro da água doce."
+    }
+  },
+  {
+    "slug": "protandry",
+    "topic": "biology",
+    "en": {
+      "name": "Protandry",
+      "definition": "Sex change from male to female, as in clownfishes."
+    },
+    "pt": {
+      "name": "Protandria",
+      "definition": "Mudança de sexo de macho para fêmea, como nos peixes-palhaço."
+    }
+  },
+  {
+    "slug": "protogyny",
+    "topic": "biology",
+    "en": {
+      "name": "Protogyny",
+      "definition": "Sex change from female to male, as in many wrasses and groupers."
+    },
+    "pt": {
+      "name": "Protoginia",
+      "definition": "Mudança de sexo de fêmea para macho, como em muitos bodiões e garoupas."
+    }
+  },
+  {
+    "slug": "schooling",
+    "topic": "behaviour",
+    "en": {
+      "name": "Schooling",
+      "definition": "Swimming together in the same direction and in a coordinated way."
+    },
+    "pt": {
+      "name": "Cardume polarizado",
+      "definition": "Nado conjunto, na mesma direção e de forma coordenada."
+    }
+  },
+  {
+    "slug": "shoaling",
+    "topic": "behaviour",
+    "en": {
+      "name": "Shoaling",
+      "definition": "Staying together as a loose social group."
+    },
+    "pt": {
+      "name": "Agrupamento",
+      "definition": "Permanência em um grupo social solto, sem nado coordenado."
+    }
+  },
+  {
+    "slug": "specific-gravity",
+    "topic": "aquarium",
+    "en": {
+      "name": "Specific gravity",
+      "definition": "Density of water relative to pure water, used to estimate salinity. Reef tanks stay near 1.025."
+    },
+    "pt": {
+      "name": "Densidade específica",
+      "definition": "Densidade da água em relação à água pura, usada para estimar a salinidade. Aquários de recife ficam perto de 1,025."
+    }
+  },
+  {
+    "slug": "standard-length",
+    "topic": "biology",
+    "en": {
+      "name": "Standard length (SL)",
+      "definition": "Length from the snout to the base of the tail fin, which leaves the fin out."
+    },
+    "pt": {
+      "name": "Comprimento padrão (CP)",
+      "definition": "Comprimento do focinho até a base da nadadeira caudal, sem contar a nadadeira."
+    }
+  },
+  {
+    "slug": "substrate",
+    "topic": "aquarium",
+    "en": {
+      "name": "Substrate",
+      "definition": "Material that covers the bottom of an aquarium, such as sand or gravel."
+    },
+    "pt": {
+      "name": "Substrato",
+      "definition": "Material que cobre o fundo do aquário, como areia ou cascalho."
+    }
+  },
+  {
+    "slug": "swim-bladder",
+    "topic": "anatomy",
+    "en": {
+      "name": "Swim bladder",
+      "definition": "Gas-filled organ that lets bony fishes hold their depth without effort."
+    },
+    "pt": {
+      "name": "Bexiga natatória",
+      "definition": "Órgão cheio de gás que permite aos peixes ósseos manter a profundidade sem esforço."
+    }
+  },
+  {
+    "slug": "tds",
+    "topic": "aquarium",
+    "en": {
+      "name": "Total dissolved solids (TDS)",
+      "definition": "Amount of minerals and other substances dissolved in water, in parts per million."
+    },
+    "pt": {
+      "name": "Sólidos totais dissolvidos (TDS)",
+      "definition": "Quantidade de minerais e outras substâncias dissolvidas na água, em partes por milhão."
+    }
+  },
+  {
+    "slug": "total-length",
+    "topic": "biology",
+    "en": {
+      "name": "Total length (TL)",
+      "definition": "Length from the snout to the tip of the longest lobe of the tail fin."
+    },
+    "pt": {
+      "name": "Comprimento total (CT)",
+      "definition": "Comprimento do focinho até a ponta do lobo mais longo da nadadeira caudal."
+    }
+  },
+  {
+    "slug": "trophic-level",
+    "topic": "ecology",
+    "en": {
+      "name": "Trophic level",
+      "definition": "Position in the food chain. Plants are 1, plant eaters 2 and top predators reach 4 or more."
+    },
+    "pt": {
+      "name": "Nível trófico",
+      "definition": "Posição na cadeia alimentar. Plantas são 1, herbívoros 2 e predadores de topo passam de 4."
+    }
+  },
+  {
+    "slug": "water-change",
+    "topic": "aquarium",
+    "en": {
+      "name": "Partial water change",
+      "definition": "Regular replacement of part of the aquarium water to remove nitrate and restore minerals."
+    },
+    "pt": {
+      "name": "Troca parcial de água",
+      "definition": "Substituição regular de parte da água do aquário para retirar nitrato e repor minerais."
+    }
+  },
+  {
+    "slug": "zooplankton",
+    "topic": "ecology",
+    "en": {
+      "name": "Zooplankton",
+      "definition": "Animal part of the plankton, such as copepods and larvae."
+    },
+    "pt": {
+      "name": "Zooplâncton",
+      "definition": "Parte animal do plâncton, como copépodes e larvas."
+    }
+  }
+]
