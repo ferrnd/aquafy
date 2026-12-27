@@ -1,0 +1,8 @@
+Aquafy
+
+The MIT license in LICENSE covers the source code only.
+
+The species data and the photographs in this repository, including the cutouts
+in apps/web/public/fish and the files in packages/database/snapshot, keep the
+licenses of their original sources. Part of them excludes commercial use.
+See docs/data-sources.md.

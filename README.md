@@ -106,4 +106,4 @@ docs/          Technical documentation
 
 ## License
 
-The code is under the [MIT license](LICENSE). The data and the photos keep the licenses of their sources, and part of them **excludes commercial use**: read [data sources](docs/data-sources.md) before reusing them.
+The code is under the [MIT license](LICENSE). The data and the photos keep the licenses of their sources, and part of them **excludes commercial use**: read the [notice](NOTICE) and [data sources](docs/data-sources.md) before reusing them.
