@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "fetch": "tsx src/cli.ts fetch",
+    "build:snapshot": "tsx src/cli.ts build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

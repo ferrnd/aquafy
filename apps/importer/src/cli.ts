@@ -1,3 +1,4 @@
+import { build } from './build.js';
 import { fetchCommons } from './sources/commons.js';
 import { fetchFishBase } from './sources/fishbase.js';
 import { fetchInatObservations, fetchInatTaxa } from './sources/inaturalist.js';
@@ -10,16 +11,16 @@ const OBSERVATION_LIMIT = 1500;
 async function fetchAll() {
   await Promise.all([fetchFishBase(), fetchWikidata()]);
   const fish = await readWikidata();
+  // Requests to the same organisation run one after the other.
   await Promise.all([
-    fetchWikipedia('en', fish),
-    fetchWikipedia('pt', fish),
-    fetchCommons(fish),
-    // Same host, so these two run one after the other.
+    fetchWikipedia('pt', fish)
+      .then(() => fetchWikipedia('en', fish))
+      .then(() => fetchCommons(fish)),
     fetchInatTaxa(fish).then(() => fetchInatObservations(fish.slice(0, OBSERVATION_LIMIT))),
   ]);
 }
 
-const commands: Record<string, () => Promise<void>> = { fetch: fetchAll };
+const commands: Record<string, () => Promise<void>> = { fetch: fetchAll, build };
 const command = commands[process.argv[2] ?? ''];
 if (!command) {
   console.error(`Usage: npm run <${Object.keys(commands).join('|')}> -w @aquafy/importer`);
