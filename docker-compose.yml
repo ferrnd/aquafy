@@ -1,0 +1,45 @@
+# The whole stack for local use: docker compose up --build
+# The keys below protect nothing on your machine. Replace them anywhere else.
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: aquafy
+      POSTGRES_PASSWORD: aquafy
+      POSTGRES_DB: aquafy
+    ports: ['127.0.0.1:5432:5432']
+    volumes: ['postgres:/var/lib/postgresql']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aquafy']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  database:
+    build: { context: ., target: database }
+    environment: &database
+      DATABASE_URL: postgresql://aquafy:aquafy@postgres:5432/aquafy
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    build: { context: ., target: api }
+    environment:
+      <<: *database
+      CORS_ORIGINS: http://localhost:3000
+      INTERNAL_API_KEY: local-development-only
+    ports: ['4000:4000']
+    depends_on:
+      database: { condition: service_completed_successfully }
+
+  web:
+    build: { context: ., target: web }
+    environment:
+      API_URL: http://api:4000
+      INTERNAL_API_KEY: local-development-only
+    ports: ['3000:3000']
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  postgres:
