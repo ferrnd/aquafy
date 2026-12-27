@@ -7,7 +7,8 @@ export const cacheDir = resolve(import.meta.dirname, '../../../.cache');
 
 /** Optional URL or email sent to the sources. Never sent unless it is set. */
 const contact = process.env.IMPORTER_CONTACT;
-const USER_AGENT = `aquafy-importer/0.1 (${contact || 'open source fish encyclopedia'})`;
+// Says nothing about who runs it unless they fill in IMPORTER_CONTACT.
+const USER_AGENT = `species-data-importer/0.1${contact ? ` (${contact})` : ''}`;
 
 /**
  * Wikimedia allows 10 requests per minute, over all of its sites, to clients
