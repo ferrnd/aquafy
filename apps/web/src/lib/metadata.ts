@@ -19,7 +19,7 @@ export function pageMetadata(page: {
   noIndex?: boolean;
 }): Metadata {
   const url = `${SITE_URL}/${page.locale}${page.path}`;
-  const image = page.image ?? `${SITE_URL}/hero/reef.jpg`;
+  const image = page.image ?? `${SITE_URL}/hero/sharks-and-jacks.jpg`;
   return {
     title: page.title,
     description: page.description,
