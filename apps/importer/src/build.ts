@@ -1,3 +1,4 @@
+import { normalise, slugify } from '@aquafy/database';
 import * as editorial from './editorial.js';
 import { writeTable } from './snapshot.js';
 import { fetchCommons } from './sources/commons.js';
@@ -9,15 +10,7 @@ import { buildCountries, isoCode } from './transform/countries.js';
 import { HABITATS, habitatsOf } from './transform/habitats.js';
 import { photosOf } from './transform/images.js';
 import { assess } from './transform/quality.js';
-import {
-  aquariumNote,
-  capitalise,
-  cleanExtract,
-  cleanNote,
-  normalise,
-  slugify,
-  truncateSentences,
-} from './transform/text.js';
+import { aquariumNote, capitalise, cleanExtract, cleanNote, truncateSentences } from './transform/text.js';
 import * as vocabulary from './transform/vocabulary.js';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
