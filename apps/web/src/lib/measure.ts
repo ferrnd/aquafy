@@ -1,4 +1,4 @@
-type Format = (value: number, options?: Intl.NumberFormatOptions) => string;
+type Format = (value: number, options?: { maximumSignificantDigits?: number }) => string;
 
 const rounded = { maximumSignificantDigits: 3 } as const;
 

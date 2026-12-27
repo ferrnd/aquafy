@@ -36,7 +36,7 @@ export function BodyScale({ fish }: { fish: FishCard }) {
   const width = (cm: number) => `${(cm / largest) * 100}%`;
   return (
     <figure className="rounded-[3px] bg-plate p-5">
-      <div className="space-y-5">
+      <div className={isSmall ? 'max-w-md space-y-5' : 'space-y-5'}>
         <div style={{ width: width(fish.maxLengthCm) }} className="min-w-1.5">
           <FishArt fish={fish} sizes="(min-width: 1024px) 560px, 90vw" className="w-full!" />
         </div>
