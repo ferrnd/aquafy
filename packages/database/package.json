@@ -9,16 +9,20 @@
     "generate": "prisma generate",
     "build": "prisma generate && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "seed": "tsx src/seed.ts",
     "migrate:dev": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "pg-copy-streams": "^7.0.0"
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",
-    "prisma": "^7.10.1"
+    "@types/pg-copy-streams": "^1.2.5",
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.16"
   }
 }
