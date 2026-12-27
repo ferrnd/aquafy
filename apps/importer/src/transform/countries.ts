@@ -36,6 +36,8 @@ const SPECIAL_CODES: Record<string, number> = {
 export function isoCode(code: unknown): number | null {
   const value = String(code ?? '').trim();
   if (value in SPECIAL_CODES) return SPECIAL_CODES[value]!;
+  // Withdrawn code of the Channel Islands. FishBase gives it the ISO code of the United Kingdom.
+  if (value === '830') return null;
   return /^\d{3}[A-Z]?$/.test(value) ? Number(value.slice(0, 3)) : null;
 }
 
