@@ -1,1 +1,21 @@
-{"name":"@aquafy/importer","version":"0.1.0","private":true,"type":"module","dependencies":{"@aquafy/database":"^0.1.0","hyparquet":"^1.35.3","hyparquet-compressors":"^1.1.5","pg":"^8.23.1","pg-copy-streams":"^7.0.0","sharp":"^0.35.6"},"devDependencies":{"@types/pg":"^8.23.1","@types/pg-copy-streams":"^1.2.5","tsx":"^4.23.16","vitest":"^5.1.2"}}
+{
+  "name": "@aquafy/importer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "tsx src/cli.ts fetch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aquafy/database": "^0.1.0",
+    "hyparquet": "^1.35.3",
+    "hyparquet-compressors": "^1.1.5",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  }
+}
