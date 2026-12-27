@@ -1,5 +1,7 @@
 import 'server-only';
-import type { AppLocale } from '@/i18n/routing';
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
+import { type AppLocale, routing } from '@/i18n/routing';
 import type { components } from './api-types';
 
 type Schemas = components['schemas'];
@@ -36,6 +38,8 @@ export async function api<T>(
   path: string,
   options: { locale?: AppLocale; revalidate?: number | false; noStore?: boolean } = {},
 ): Promise<T> {
+  // Addresses with a dot skip the language routing, so /favicon.ico arrives here as a language.
+  if (options.locale && !hasLocale(routing.locales, options.locale)) notFound();
   const url = new URL(`/api/v1${path}`, process.env.API_URL ?? 'http://localhost:4000');
   if (options.locale) url.searchParams.set('locale', options.locale);
   const key = process.env.INTERNAL_API_KEY;

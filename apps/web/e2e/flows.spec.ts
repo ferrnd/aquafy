@@ -117,7 +117,10 @@ test('a random fish opens a species page', async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/fish\/[a-z-]+$/);
 });
 
-test('unknown addresses answer 404 in the right language', async ({ page }) => {
+test('unknown addresses answer 404 in the right language', async ({ page, request }) => {
+  for (const path of ['/favicon.ico', '/sitemap.xml', '/login.php/fish', '/login.php/favorites']) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
   for (const path of ['/pt-BR/nope', '/pt-BR/fish/not-a-fish', '/pt-BR/habitats/moon', '/pt-BR/families/nothing']) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(404);
