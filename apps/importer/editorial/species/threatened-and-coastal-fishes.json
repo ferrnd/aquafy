@@ -1,0 +1,135 @@
+[
+  {
+    "scientificName": "Anguilla anguilla",
+    "names": {
+      "en": "European eel",
+      "pt": "Enguia-europeia"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "Grows for years in European rivers and then swims thousands of kilometres to spawn once, in the Sargasso Sea.",
+        "pt": "Cresce por anos em rios europeus e depois nada milhares de quilômetros para se reproduzir uma única vez, no mar dos Sargaços."
+      },
+      "APPEARANCE": {
+        "en": "Snake-like body with a continuous fin. It turns from yellowish to silver before the ocean journey.",
+        "pt": "Corpo de serpente com nadadeira contínua. Passa de amarelada a prateada antes da viagem oceânica."
+      },
+      "CONSERVATION": {
+        "en": "Critically Endangered because of hydroelectric dams, overfishing and parasites.",
+        "pt": "Criticamente em perigo por causa de hidrelétricas, sobrepesca e parasitas."
+      }
+    },
+    "threats": {
+      "kinds": [
+        "DAMS",
+        "OVERFISHING",
+        "DISEASE"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/European_eel"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/European_eel",
+      "https://www.fishbase.org/summary/Anguilla-anguilla.html"
+    ]
+  },
+  {
+    "scientificName": "Huso huso",
+    "names": {
+      "en": "Beluga",
+      "pt": "Beluga"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A sturgeon of the Caspian and Black seas and the source of beluga caviar. It can pass 100 years of age.",
+        "pt": "Esturjão dos mares Cáspio e Negro e origem do caviar beluga. Pode passar dos 100 anos."
+      },
+      "APPEARANCE": {
+        "en": "Huge grey body with five rows of bony plates, a short snout and flattened barbels.",
+        "pt": "Corpo cinza enorme com cinco fileiras de placas ósseas, focinho curto e barbilhões achatados."
+      },
+      "CONSERVATION": {
+        "en": "Critically Endangered. Overfishing and poaching for its eggs greatly reduced wild populations.",
+        "pt": "Criticamente em perigo. A sobrepesca e a pesca ilegal em busca das ovas reduziram muito as populações selvagens."
+      }
+    },
+    "threats": {
+      "kinds": [
+        "OVERFISHING"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Beluga_(sturgeon)"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Beluga_(sturgeon)",
+      "https://www.fishbase.org/summary/Huso-huso.html"
+    ]
+  },
+  {
+    "scientificName": "Epinephelus itajara",
+    "names": {
+      "en": "Atlantic goliath grouper",
+      "pt": "Mero"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A giant grouper of mangroves, reefs and wrecks. Adults show little fear of divers, which made them easy targets.",
+        "pt": "Garoupa gigante de manguezais, recifes e naufrágios. Os adultos têm pouco medo de mergulhadores, o que os tornou alvos fáceis."
+      },
+      "APPEARANCE": {
+        "en": "Massive brown-yellow body with small black dots, broad head and rounded tail.",
+        "pt": "Corpo enorme marrom-amarelado com pequenos pontos pretos, cabeça larga e cauda arredondada."
+      },
+      "CONSERVATION": {
+        "en": "Vulnerable. It grows slowly and gathers at known sites to spawn. Fishing for it has been prohibited in Brazil since 2002.",
+        "pt": "Vulnerável. Cresce devagar e se reúne em locais conhecidos para desovar. Sua pesca é proibida no Brasil desde 2002."
+      }
+    },
+    "aquarium": {
+      "suitability": "PUBLIC_AQUARIUM",
+      "difficulty": "EXPERT",
+      "temperament": "AGGRESSIVE"
+    },
+    "threats": {
+      "kinds": [
+        "OVERFISHING"
+      ],
+      "sourceUrl": "https://www.fisheries.noaa.gov/species/atlantic-goliath-grouper"
+    },
+    "sources": [
+      "https://www.fisheries.noaa.gov/species/atlantic-goliath-grouper",
+      "https://www.fishbase.org/summary/Epinephelus-itajara.html"
+    ]
+  },
+  {
+    "scientificName": "Epinephelus striatus",
+    "names": {
+      "en": "Nassau grouper",
+      "pt": "Garoupa-de-nassau"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A Caribbean reef predator that spawns in large gatherings around winter full moons.",
+        "pt": "Predador dos recifes do Caribe que desova em grandes agrupamentos perto das luas cheias do inverno."
+      },
+      "APPEARANCE": {
+        "en": "Five dark bars over a pale body and a black saddle at the tail base. It changes colour in minutes.",
+        "pt": "Cinco barras escuras sobre corpo claro e uma sela preta na base da cauda. Muda de cor em minutos."
+      },
+      "CONSERVATION": {
+        "en": "Fishing at spawning gatherings wiped out many of them, and the species became commercially extinct in much of its range.",
+        "pt": "A pesca nos agrupamentos de desova eliminou muitos deles, e a espécie se tornou comercialmente extinta em boa parte da distribuição."
+      }
+    },
+    "threats": {
+      "kinds": [
+        "OVERFISHING"
+      ],
+      "sourceUrl": "https://www.fisheries.noaa.gov/species/nassau-grouper"
+    },
+    "sources": [
+      "https://www.fisheries.noaa.gov/species/nassau-grouper",
+      "https://www.fishbase.org/summary/Epinephelus-striatus.html"
+    ]
+  }
+]
