@@ -18,11 +18,13 @@ function Links({ query }: { query: string }) {
       locale={locale}
       hrefLang={locale}
       lang={locale}
-      aria-label={LABELS[locale][1]}
       aria-current={locale === active ? 'true' : undefined}
       className="grid h-11 min-w-9 place-items-center text-sm font-semibold text-white/70 hover:text-white aria-[current]:text-white aria-[current]:underline aria-[current]:decoration-lagoon aria-[current]:decoration-2 aria-[current]:underline-offset-8"
     >
-      {LABELS[locale][0]}
+      <span>
+        {LABELS[locale][0]}
+        <span className="sr-only">, {LABELS[locale][1]}</span>
+      </span>
     </Link>
   ));
 }

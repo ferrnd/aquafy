@@ -10,8 +10,8 @@ export const IUCN_COLOURS: Record<FishCard['iucn'], string> = {
   VU: '#8a6400',
   NT: '#5c6f12',
   LC: '#1d6f4c',
-  DD: '#5d6a70',
-  NE: '#7b878c',
+  DD: '#4b5a63',
+  NE: '#66757d',
 };
 
 export function IucnBadge({ code, large = false }: { code: FishCard['iucn']; large?: boolean }) {
