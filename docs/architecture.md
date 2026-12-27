@@ -11,7 +11,7 @@ flowchart LR
     IN[iNaturalist]
     CM[Wikimedia Commons]
   end
-  ED[Hand-written profiles] --> IM
+  ED[In-depth profiles] --> IM
   FB & WD & WP & IN & CM --> IM[apps/importer]
   IM --> SN[(Snapshot<br/>CSV files in the repository)]
   SN -->|seed| DB[(PostgreSQL)]
@@ -57,9 +57,9 @@ Building 72,000 pages in advance would make every deployment slow. Species, fami
 
 The API schemas are written once in Zod. They validate requests, produce the OpenAPI document and, through it, the types of the web client. CI fails when the committed contract and the code differ.
 
-### Cutouts need a person
+### Cutouts are checked one by one
 
-A segmentation model proposes cutouts from openly licensed photos, and a person approves each one. The approved list is in the repository with author, license and address of the original photo.
+A segmentation model proposes cutouts from openly licensed photos, and nothing is published without being looked at: cropped fins, hands, drawings, a second fish or false colors are rejected. The approved list is in the repository with author, license and address of the original photo.
 
 ## Growth
 

@@ -12,22 +12,22 @@ Aquafy does not invent data. Every fact comes from one of the sources below, and
 
 **Commercial use:** FishBase and many photos exclude it. The MIT license of this repository covers the code only. Anyone who wants to use the data commercially must obtain permission or replace those sources.
 
-## Hand-written content
+## Content written for this project
 
-The files in `apps/importer/editorial` were written for this project from cited pages:
+The files in `apps/importer/editorial` were written for this project from cited pages. No biologist or veterinarian has reviewed them; corrections are welcome through the data correction form:
 
 - `species/*.json`: profiles in both languages, each with its sources
 - `prices.json`: prices seen in Brazilian shops on 27 December 2026, with shop, address and date. They are observations, not an average of the market
 - `portuguese-names.json`, `family-names.json`, `habitats.json`, `glossary.json`
 
-Aquarium parameters come from FishBase and, for the hand-written profiles, from the specialist pages cited in each file. The compatibility check applies fixed rules to those parameters. It is educational and does not replace advice from a specialist.
+Aquarium parameters come from FishBase and, for the in-depth profiles, from the specialist pages cited in each file. The compatibility check applies fixed rules to those parameters. It is educational and does not replace advice from a specialist.
 
 ## Photos and cutouts
 
 - Only licenses that allow adaptation and redistribution are accepted: public domain, CC0, CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA. Photos that forbid derivatives are left out.
 - Photos of iNaturalist are the ones its curators chose for each species and, for the best known 1,500, photos of wild animals from research-grade observations, whose identification the community confirmed.
 - Photos stay on the servers of the source. The site shows author, license, place and a link to the original.
-- **Cutouts are derived works.** The background of a credited photo was removed by a segmentation model, a person approved the result, and the fish may have been mirrored or rotated to face left. Each one keeps the license of its photo, listed in `apps/importer/editorial/cutouts.json`.
+- **Cutouts are derived works.** The background of a credited photo was removed by a segmentation model, the result was checked visually, and the fish may have been mirrored or rotated to face left. Each one keeps the license of its photo, listed in `apps/importer/editorial/cutouts.json`.
 
 ## What is missing, and why
 
@@ -36,7 +36,7 @@ Aquarium parameters come from FishBase and, for the hand-written profiles, from 
 | IUCN population trend and threats for most species | The IUCN Red List API requires a personal token and forbids republishing its data without permission. The site shows the category recorded by FishBase, with its assessment date, and threats only for the profiles that cite a source |
 | Prices for most species | There is no open price database. The site says that the price is not available |
 | Photos of the least known species | Many deep-sea species have never been photographed alive |
-| Cutouts for most species | Each one needs a suitable photo and a human review |
+| Cutouts for most species | Each one needs a suitable photo and a visual check |
 
 ## Updating
 
