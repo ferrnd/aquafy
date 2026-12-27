@@ -6,6 +6,7 @@
   "scripts": {
     "fetch": "tsx src/cli.ts fetch",
     "build:snapshot": "tsx src/cli.ts build",
+    "cutouts": "tsx src/cli.ts cutouts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

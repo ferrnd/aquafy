@@ -1,4 +1,5 @@
 import { build } from './build.js';
+import { listCutoutCandidates } from './cutouts.js';
 import { fetchCommons } from './sources/commons.js';
 import { fetchFishBase } from './sources/fishbase.js';
 import { fetchInatObservations, fetchInatTaxa } from './sources/inaturalist.js';
@@ -20,10 +21,10 @@ async function fetchAll() {
   ]);
 }
 
-const commands: Record<string, () => Promise<void>> = { fetch: fetchAll, build };
+const commands: Record<string, () => Promise<void>> = { fetch: fetchAll, build, cutouts: listCutoutCandidates };
 const command = commands[process.argv[2] ?? ''];
 if (!command) {
-  console.error(`Usage: npm run <${Object.keys(commands).join('|')}> -w @aquafy/importer`);
+  console.error(`Usage: tsx src/cli.ts <${Object.keys(commands).join('|')}>`);
   process.exit(1);
 }
 await command();
