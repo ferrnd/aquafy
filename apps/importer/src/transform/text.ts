@@ -1,19 +1,3 @@
-/** Lowercase, accent-free form used for searching. */
-export function normalise(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-export function slugify(value: string) {
-  return normalise(value)
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
 /** Drops markup, inline "(Ref. 123)" citations and repeated spaces from FishBase notes. */
 export function cleanNote(value: unknown): string | null {
   const text = String(value ?? '')

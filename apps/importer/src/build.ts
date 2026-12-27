@@ -1,3 +1,4 @@
+import { normalise, slugify } from '@aquafy/database';
 import * as editorial from './editorial.js';
 import { writeTable } from './snapshot.js';
 import { fetchCommons } from './sources/commons.js';
@@ -9,15 +10,7 @@ import { buildCountries, isoCode } from './transform/countries.js';
 import { HABITATS, habitatsOf } from './transform/habitats.js';
 import { photosOf } from './transform/images.js';
 import { assess } from './transform/quality.js';
-import {
-  aquariumNote,
-  capitalise,
-  cleanExtract,
-  cleanNote,
-  normalise,
-  slugify,
-  truncateSentences,
-} from './transform/text.js';
+import { aquariumNote, capitalise, cleanExtract, cleanNote, truncateSentences } from './transform/text.js';
 import * as vocabulary from './transform/vocabulary.js';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -53,6 +46,11 @@ async function bySpecies(table: FishBaseTable, columns?: string[]) {
     else groups.set(id, [row]);
   }
   return (id: number) => groups.get(id) ?? [];
+}
+
+function splitName(name: string | null) {
+  const parts = /^(.+?) \((.+)\)$/.exec(name ?? '');
+  return parts ? [parts[1]!, parts[2]!] : [name];
 }
 
 /** First non-empty mapped value over several rows of the same species. */
@@ -109,7 +107,7 @@ export async function build() {
     new Map((await fetchWikipedia('pt', fish)).map((item) => [item.fishbaseId, item])),
     new Map((await fetchCommons(fish)).map((item) => [item.fishbaseId, item])),
     new Map((await fetchInatTaxa(fish)).map((item) => [item.id, item])),
-    new Map((await fetchInatObservations(fish.slice(0, 1500))).map((item) => [item.taxonId, item.photos])),
+    new Map((await fetchInatObservations(fish)).map((item) => [item.taxonId, item.photos])),
   ];
 
   const stocks = await bySpecies('stocks');
@@ -225,14 +223,17 @@ export async function build() {
     };
     const brazilian = names.find((name) => name.Language === 'Portuguese' && isoCode(name.C_Code) === 76);
     const anyPortuguese = names.find((name) => name.Language === 'Portuguese');
-    const nameEn = profile?.names?.en ?? (text(row.FBname) || taxon?.nameEn || null);
-    const namePt =
+    const nameEn = profile?.names?.en ?? (text(row.FBname).replace(/;$/, '') || taxon?.nameEn || null);
+    const pickedPt =
       profile?.names?.pt ??
       portugueseNames[scientificName] ??
       taxon?.namePt ??
       (text(brazilian?.ComName ?? anyPortuguese?.ComName) || null);
+    // "Lebiste (Guppy)" is a main name and an alternative.
+    const [namePt, otherPt] = splitName(pickedPt);
     if (nameEn) addName('en', nameEn, null);
     if (namePt) addName('pt', namePt, null);
+    if (otherPt) addName('pt', otherPt, null);
     if (taxon?.namePt) addName('pt', taxon.namePt, null);
     for (const name of names) {
       const locale = { English: 'en', Portuguese: 'pt' }[text(name.Language)] as editorial.Locale | undefined;

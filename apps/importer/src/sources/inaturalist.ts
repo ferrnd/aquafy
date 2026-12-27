@@ -90,11 +90,14 @@ export async function fetchInatTaxa(fish: WikidataFish[]) {
 const LIFE_STAGE_TERM = 1;
 const LIFE_STAGES: Record<number, InatPhoto['lifeStage']> = { 2: 'ADULT', 8: 'JUVENILE' };
 
-/** Photos of wild fish with place and date, one request per species. */
+/** One request per species, so only the best known ones are asked for. */
+const OBSERVATION_LIMIT = 1500;
+
+/** Photos of wild fish with place and date. */
 export async function fetchInatObservations(fish: WikidataFish[]) {
   return fetchInBatches<WikidataFish, { taxonId: number; photos: InatPhoto[] }>({
     name: 'inaturalist-observations',
-    items: fish.filter((item) => item.inaturalistId),
+    items: fish.slice(0, OBSERVATION_LIMIT).filter((item) => item.inaturalistId),
     size: 1,
     intervalMs: 1100,
     async fetchBatch([item]) {

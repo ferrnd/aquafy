@@ -1,31 +1,58 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { editorialSpecies } from './editorial.js';
 import { fetchCommons } from './sources/commons.js';
-import { fetchInatTaxa } from './sources/inaturalist.js';
+import { readTable } from './sources/fishbase.js';
+import { fetchInatObservations, fetchInatTaxa } from './sources/inaturalist.js';
 import { readWikidata } from './sources/wikidata.js';
 import { photosOf } from './transform/images.js';
+import { aquariumTrade } from './transform/vocabulary.js';
 
-const MOST_POPULAR = 520;
-const PHOTOS_PER_SPECIES = 5;
+const MOST_POPULAR = 600;
+const SPECIES_PER_RUN = 520;
+const PHOTOS_PER_SPECIES = 6;
 
-const FILE = resolve(import.meta.dirname, '../cutouts/candidates.json');
+const directory = resolve(import.meta.dirname, '../cutouts');
 
-/** Lists the photos that cutouts/segment.py should try, best candidates first. */
+/**
+ * Lists the photos that cutouts/segment.py should try, best candidates first.
+ * Species that already have an approved cutout are left out, so every run
+ * reaches further: profiles, popular species, then Brazilian and aquarium ones.
+ */
 export async function listCutoutCandidates() {
+  const picks = await readFile(resolve(directory, 'picks.txt'), 'utf8');
+  const approved = new Set(picks.split('\n').map((line) => line.split('|')[0]!.trim()));
   const fish = await readWikidata();
   const profiled = new Set(editorialSpecies().map((profile) => profile.scientificName));
   const taxa = new Map((await fetchInatTaxa(fish)).map((taxon) => [taxon.id, taxon]));
   const commons = new Map((await fetchCommons(fish)).map((image) => [image.fishbaseId, image]));
+  const observations = new Map((await fetchInatObservations(fish)).map((item) => [item.taxonId, item.photos]));
+  const wanted = new Set<number>();
+  for (const row of await readTable('country', ['SpecCode', 'C_Code'])) {
+    if (row.C_Code === '076') wanted.add(Number(row.SpecCode));
+  }
+  for (const row of await readTable('species', ['SpecCode', 'Aquarium'])) {
+    if (aquariumTrade(row.Aquarium)) wanted.add(Number(row.SpecCode));
+  }
+
   const candidates = fish.flatMap((item, rank) => {
     const taxon = taxa.get(item.inaturalistId ?? 0);
-    if (rank >= MOST_POPULAR && !(taxon && profiled.has(taxon.name))) return [];
+    if (!taxon || approved.has(taxon.name)) return [];
+    const priority = profiled.has(taxon.name) ? 0 : rank < MOST_POPULAR ? 1 : wanted.has(item.fishbaseId) ? 2 : null;
+    if (priority === null) return [];
     // A narrow photo rarely shows a whole fish from the side.
-    const photos = photosOf({ taxon, commons: commons.get(item.fishbaseId) })
+    const photos = photosOf({ taxon, observations: observations.get(taxon.id), commons: commons.get(item.fishbaseId) })
       .filter((photo) => photo.width / photo.height >= 1.1)
       .slice(0, PHOTOS_PER_SPECIES);
-    return photos.length && taxon ? [{ scientificName: taxon.name, photos: photos.map((photo) => photo.url) }] : [];
+    return photos.length ? [{ priority, scientificName: taxon.name, photos: photos.map((photo) => photo.url) }] : [];
   });
-  await writeFile(FILE, `[\n${candidates.map((item) => JSON.stringify(item)).join(',\n')}\n]\n`);
-  console.log(`${candidates.length} species, ${candidates.flatMap((item) => item.photos).length} photos`);
+  const selected = candidates
+    .toSorted((a, b) => a.priority - b.priority)
+    .slice(0, SPECIES_PER_RUN)
+    .map(({ scientificName, photos }) => ({ scientificName, photos }));
+  await writeFile(
+    resolve(directory, 'candidates.json'),
+    `[\n${selected.map((item) => JSON.stringify(item)).join(',\n')}\n]\n`,
+  );
+  console.log(`${selected.length} species, ${selected.flatMap((item) => item.photos).length} photos`);
 }

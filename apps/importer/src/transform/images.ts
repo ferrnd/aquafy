@@ -92,19 +92,19 @@ export function photosOf(input: {
   commons?: CommonsImage;
 }) {
   const located = new Map((input.observations ?? []).map((photo) => [photo.id, photo]));
-  const curated = (input.taxon?.photos ?? []).map((photo) => ({ ...photo, ...located.get(photo.id) }));
-  const seen = new Set(curated.map((photo) => photo.id));
-  const others = [...located.values()].filter((photo) => !seen.has(photo.id));
+  // A few taxa list the same photo twice, so both groups are keyed by photo id.
+  const picked = new Map((input.taxon?.photos ?? []).map((photo) => [photo.id, { ...photo, ...located.get(photo.id) }]));
+  const curated = [...picked.values()];
+  const others = [...located.values()].filter((photo) => !picked.has(photo.id));
   const landscapeFirst = (photos: InatPhoto[]) => [
     ...photos.filter((photo) => photo.width >= photo.height),
     ...photos.filter((photo) => photo.width < photo.height),
   ];
+  const fromWikimedia =
+    input.commons && input.commons.width >= MIN_WIDTH && isCommonsPhoto(input.commons) ? [fromCommons(input.commons)] : [];
   const photos = [...landscapeFirst(curated).slice(0, 7), ...landscapeFirst(others)]
     .filter((photo) => photo.width >= MIN_WIDTH)
-    .slice(0, MAX_PHOTOS)
+    .slice(0, MAX_PHOTOS - fromWikimedia.length)
     .map(fromInat);
-  if (input.commons && input.commons.width >= MIN_WIDTH && isCommonsPhoto(input.commons)) {
-    photos.push(fromCommons(input.commons));
-  }
-  return photos.slice(0, MAX_PHOTOS);
+  return [...photos, ...fromWikimedia];
 }
