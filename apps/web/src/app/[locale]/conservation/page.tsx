@@ -14,6 +14,9 @@ type Category = keyof typeof IUCN_COLOURS;
 
 const HELP = ['trade', 'release', 'food', 'record'] as const;
 
+/** Rendered on the first visit, then cached, so the build does not need the API. */
+export const generateStaticParams = () => [];
+
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'conservation' });

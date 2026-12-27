@@ -31,6 +31,9 @@ const read = (slug: string, locale: AppLocale) => apiOrNull<FishDetail>(`/fish/s
 /** Opening of the summary, cut at a word. */
 const excerpt = (text: string) => (text.length <= 160 ? text : `${text.slice(0, text.lastIndexOf(' ', 157))}…`);
 
+/** Rendered on the first visit, then cached. */
+export const generateStaticParams = () => [];
+
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
   const fish = await read(slug, locale);

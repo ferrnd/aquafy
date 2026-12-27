@@ -10,6 +10,9 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 const HOW = ['taxonomy', 'photos', 'cutouts', 'texts', 'aquarium', 'prices'] as const;
 const LIMITS = ['threats', 'prices', 'photos'] as const;
 
+/** Rendered on the first visit, then cached, so the build does not need the API. */
+export const generateStaticParams = () => [];
+
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'about' });

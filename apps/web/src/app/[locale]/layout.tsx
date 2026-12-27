@@ -20,9 +20,6 @@ const ui = Hanken_Grotesk({ subsets: ['latin', 'latin-ext'], variable: '--font-u
 
 export const viewport: Viewport = { themeColor: '#072a40' };
 
-// Pages are rendered on the first visit and then cached, so the build does not need the API.
-export const generateStaticParams = () => [];
-
 export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};

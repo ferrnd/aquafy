@@ -12,6 +12,9 @@ type Props = { params: Promise<{ locale: AppLocale; slug: string }> };
 
 const read = (slug: string, locale: AppLocale) => apiOrNull<Habitat>(`/habitats/${encodeURIComponent(slug)}`, { locale });
 
+/** Rendered on the first visit, then cached. */
+export const generateStaticParams = () => [];
+
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
   const habitat = await read(slug, locale);

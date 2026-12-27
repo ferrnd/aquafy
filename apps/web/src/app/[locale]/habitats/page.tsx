@@ -7,6 +7,9 @@ import { pageMetadata } from '@/lib/metadata';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
+/** Rendered on the first visit, then cached, so the build does not need the API. */
+export const generateStaticParams = () => [];
+
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'habitats' });

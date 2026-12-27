@@ -12,6 +12,9 @@ type Props = { params: Promise<{ locale: AppLocale; name: string }> };
 
 const read = (name: string) => apiOrNull<Family>(`/families/${encodeURIComponent(name)}`);
 
+/** Rendered on the first visit, then cached. */
+export const generateStaticParams = () => [];
+
 export async function generateMetadata({ params }: Props) {
   const { locale, name } = await params;
   const family = await read(name);
