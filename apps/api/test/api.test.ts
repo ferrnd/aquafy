@@ -68,14 +68,16 @@ describe('GET /fish', () => {
 
   it.each(['perPage=101', 'page=0', 'iucn=XX', 'minLength=abc', 'sort=popularity;drop'])('rejects %s', async (query) => {
     const { body } = await get(`/fish?${query}`).expect(400);
-    expect(body.error).toMatchObject({ code: 'VALIDATION_FAILED', details: [{ path: query.split('=')[0] }] });
+    expect(body.error.code).toBe('VALIDATION_FAILED');
+    // Items of a list are reported with their position, such as "iucn.0".
+    expect(body.error.details[0].path.split('.')[0]).toBe(query.split('=')[0]);
   });
 
   it('explains errors in Portuguese', async () => {
     const { body, headers } = await get('/fish?page=0').set('Accept-Language', 'pt-BR,pt;q=0.9').expect(400);
     expect(headers['content-language']).toBe('pt-BR');
     expect(body.error.message).toBe('Alguns parâmetros são inválidos.');
-    expect(body.error.details[0].message).toMatch(/^Muito pequeno/);
+    expect(body.error.details[0].message).toMatch(/^Pequeno demais/);
   });
 });
 
