@@ -1,13 +1,14 @@
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import type { CSSProperties } from 'react';
 import type { FishCard } from '@/lib/client-api';
 import { formatLength } from '@/lib/measure';
 import { displayName } from '@/lib/names';
 import { FishArt } from './fish-art';
 
 /** An adult, 175 units tall, swimming horizontally, so lengths compare directly. */
-export function Diver({ className = '' }: { className?: string }) {
+export function Diver({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
-    <svg viewBox="0 0 175 44" aria-hidden="true" className={className} fill="currentColor">
+    <svg viewBox="0 0 175 44" aria-hidden="true" className={className} style={style} fill="currentColor">
       <circle cx="13" cy="17" r="10" />
       <path d="M26 12c16-7 34-7 50-2l38 8 32 1 27-8c3-1 3 2 1 4l-14 11c-3 2-7 3-11 3l-36 1c-13 1-25 2-36 0l-24-3c-10-1-20-3-27-6-4-2-4-7 0-9Z" />
       <path d="M36 4h36c4 0 6 2 6 5H31c0-3 2-5 5-5Z" />
