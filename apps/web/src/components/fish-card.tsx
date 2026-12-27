@@ -1,0 +1,64 @@
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
+import type { FishCard as Fish } from '@/lib/client-api';
+import { formatLength, scaleBar } from '@/lib/measure';
+import { commonName } from '@/lib/names';
+import { FavoriteButton } from './favorite-button';
+import { FishArt } from './fish-art';
+import { IucnBadge } from './iucn-badge';
+
+/** A specimen plate: cutout, scale bar with the real size, names and status. */
+export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { fish: Fish; priority?: boolean; heading?: 'h2' | 'h3' }) {
+  const t = useTranslations('card');
+  const water = useTranslations('enums.water');
+  const locale = useLocale();
+  const format = useFormatter().number;
+  const name = commonName(fish, locale);
+  const bar = fish.maxLengthCm && fish.cutout ? scaleBar(fish.maxLengthCm) : null;
+
+  return (
+    <article className="group relative flex h-full flex-col">
+      <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[3px] bg-plate p-6 transition-colors group-hover:bg-foam">
+        <div className="grid h-full w-full place-items-center">
+          <FishArt fish={fish} priority={priority} sizes="(min-width: 1280px) 280px, (min-width: 640px) 33vw, 90vw" className={fish.cutout ? 'max-h-full' : 'max-w-[72%]'} />
+        </div>
+        {!fish.cutout && <p className="absolute right-3 bottom-2 left-3 text-center text-[0.8rem] text-muted">{t('illustration')}</p>}
+        {bar && (
+          <div className="absolute bottom-2.5 left-3 text-[0.8rem] leading-none text-muted" aria-hidden="true">
+            <div className="mb-1 h-1.5 border-x border-b border-current" style={{ width: `${Math.max(18, bar.share * 200)}px` }} />
+            {formatLength(bar.cm, format)}
+          </div>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col pt-3">
+        <Heading className="text-xl leading-snug">
+          <Link href={`/fish/${fish.slug}`} className="after:absolute after:inset-0 group-hover:text-teal">
+            {name ?? <em>{fish.scientificName}</em>}
+          </Link>
+        </Heading>
+        <p className="text-muted">{name ? <span className="binomial">{fish.scientificName}</span> : t('noName')}</p>
+        <p className="mt-1 text-[0.95rem]">
+          {[fish.waters.length ? water(fish.waters.join('+') as 'FRESH') : null, fish.maxLengthCm ? t('upTo', { length: formatLength(fish.maxLengthCm, format) }) : null]
+            .filter(Boolean)
+            .join(', ')}
+        </p>
+        <div className="mt-auto flex items-end justify-between gap-2 pt-2">
+          <IucnBadge code={fish.iucn} />
+        </div>
+      </div>
+      <FavoriteButton id={fish.id} name={name ?? fish.scientificName} className="absolute top-1.5 right-1.5" />
+    </article>
+  );
+}
+
+export function FishGrid({ fish, priority = 0, heading }: { fish: Fish[]; priority?: number; heading?: 'h2' | 'h3' }) {
+  return (
+    <ul className="grid gap-x-6 gap-y-10 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+      {fish.map((item, index) => (
+        <li key={item.id}>
+          <FishCard fish={item} priority={index < priority} heading={heading} />
+        </li>
+      ))}
+    </ul>
+  );
+}
