@@ -7,7 +7,8 @@ import { fetchWikidata, readWikidata } from './sources/wikidata.js';
 import { fetchWikipedia } from './sources/wikipedia.js';
 
 async function fetchAll() {
-  await Promise.all([fetchFishBase(), fetchWikidata()]);
+  await fetchFishBase();
+  await fetchWikidata();
   const fish = await readWikidata();
   // Requests to the same organisation run one after the other.
   await Promise.all([
