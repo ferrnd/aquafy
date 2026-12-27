@@ -9,8 +9,8 @@ import { photosOf } from './transform/images.js';
 import { aquariumTrade } from './transform/vocabulary.js';
 
 const MOST_POPULAR = 600;
-const SPECIES_PER_RUN = 520;
-const PHOTOS_PER_SPECIES = 6;
+const SPECIES_PER_RUN = 260;
+const PHOTOS_PER_SPECIES = 8;
 
 const directory = resolve(import.meta.dirname, '../cutouts');
 

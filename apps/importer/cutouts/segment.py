@@ -19,6 +19,8 @@ import onnxruntime
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 SIDE = 1024
+MEAN = np.array([0.485, 0.456, 0.406], np.float32)
+DEVIATION = np.array([0.229, 0.224, 0.225], np.float32)
 WIDTH = 640
 CELL = (190, 120)
 
@@ -39,9 +41,10 @@ def download(url):
 
 
 def mask_of(session, photo):
-    pixels = np.asarray(photo.resize((SIDE, SIDE), Image.BILINEAR), np.float32) / 255 - 0.5
-    output = session.run(None, {session.get_inputs()[0].name: pixels.transpose(2, 0, 1)[None]})[0][0, 0]
-    output = (output - output.min()) / max(output.max() - output.min(), 1e-6)
+    pixels = np.asarray(photo.resize((SIDE, SIDE), Image.BILINEAR), np.float32) / 255
+    pixels = (pixels - MEAN) / DEVIATION
+    output = session.run(None, {session.get_inputs()[0].name: pixels.transpose(2, 0, 1)[None]})[-1][0, 0]
+    output = 1 / (1 + np.exp(-output))
     return np.asarray(Image.fromarray((output * 255).astype(np.uint8)).resize(photo.size, Image.LANCZOS), np.float32) / 255
 
 
