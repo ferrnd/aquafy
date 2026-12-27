@@ -1,0 +1,380 @@
+[
+  {
+    "scientificName": "Pterophyllum scalare",
+    "names": {
+      "en": "Freshwater angelfish",
+      "pt": "Acará-bandeira"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The best known Amazonian cichlid. Its tall, thin body slips between flooded roots and stems, where it hunts and hides.",
+        "pt": "O ciclídeo amazônico mais conhecido. O corpo alto e fino desliza entre raízes e caules alagados, onde caça e se esconde."
+      },
+      "APPEARANCE": {
+        "en": "Disc-shaped, strongly compressed body with long dorsal and anal fins and thread-like pelvic fins. Wild fish are silver with dark vertical bars.",
+        "pt": "Corpo em forma de disco, muito comprimido, com dorsal e anal longas e pélvicas em forma de fio. Os selvagens são prateados com barras verticais escuras."
+      },
+      "DIET": {
+        "en": "Takes insects, small crustaceans and small fishes. Accepts most prepared foods in captivity.",
+        "pt": "Come insetos, pequenos crustáceos e peixes pequenos. Em cativeiro aceita a maioria das rações."
+      },
+      "REPRODUCTION": {
+        "en": "Pairs clean a leaf or another vertical surface, attach the eggs to it and guard both eggs and fry together.",
+        "pt": "O casal limpa uma folha ou outra superfície vertical, prende os ovos nela e cuida junto dos ovos e dos alevinos."
+      },
+      "AQUARIUM": {
+        "en": "Needs height as well as length. Calm for a cichlid, but pairs defend their spawning site and adults eat fishes as small as neon tetras.",
+        "pt": "Precisa de altura, além de comprimento. É calmo para um ciclídeo, mas casais defendem o local da desova e adultos comem peixes pequenos como o tetra neon."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minTankLengthCm": 100,
+      "minVolumeL": 200,
+      "minGroup": 5,
+      "tempMinC": 24,
+      "tempMaxC": 30,
+      "phMin": 6,
+      "phMax": 7.4,
+      "hardnessMinDh": 0,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/pterophyllum-scalare/",
+      "https://www.fishbase.org/summary/Pterophyllum-scalare.html"
+    ]
+  },
+  {
+    "scientificName": "Symphysodon aequifasciatus",
+    "names": {
+      "en": "Blue discus",
+      "pt": "Acará-disco"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A round, shy cichlid that gathers among submerged trees of the Amazon. Decades of selective breeding produced dozens of colour forms.",
+        "pt": "Ciclídeo redondo e tímido que se reúne entre árvores submersas da Amazônia. Décadas de seleção produziram dezenas de variedades de cor."
+      },
+      "APPEARANCE": {
+        "en": "Nearly circular body, laterally compressed, brown to blue-green with vertical bars that show mood.",
+        "pt": "Corpo quase circular, comprimido lateralmente, de marrom a azul-esverdeado, com barras verticais que indicam o humor."
+      },
+      "DIET": {
+        "en": "Feeds on insect larvae, insects and planktonic invertebrates.",
+        "pt": "Alimenta-se de larvas de insetos, insetos e invertebrados do plâncton."
+      },
+      "REPRODUCTION": {
+        "en": "Both parents guard the brood, and the fry feed on nutritious mucus produced by the skin of the adults.",
+        "pt": "Os dois pais cuidam da ninhada, e os alevinos se alimentam de um muco nutritivo produzido pela pele dos adultos."
+      },
+      "AQUARIUM": {
+        "en": "For experienced keepers: warm, very clean, soft water and a quiet group. Choose companions that tolerate 28 °C or more.",
+        "pt": "Para aquaristas experientes: água quente, muito limpa e mole, e um grupo tranquilo. Escolha companheiros que tolerem 28 °C ou mais."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "HARD",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": null,
+      "minVolumeL": null,
+      "minGroup": 5,
+      "tempMinC": 26,
+      "tempMaxC": 30,
+      "phMin": 5,
+      "phMax": 7,
+      "hardnessMinDh": 0,
+      "hardnessMaxDh": 5,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "HIGH",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/symphysodon-aequifasciatus/",
+      "https://www.fishbase.org/summary/Symphysodon-aequifasciatus.html"
+    ]
+  },
+  {
+    "scientificName": "Mikrogeophagus ramirezi",
+    "names": {
+      "en": "Ram cichlid",
+      "pt": "Ramirezi"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A dwarf cichlid from the warm savannah streams of the Orinoco plains, in Venezuela and Colombia.",
+        "pt": "Ciclídeo anão dos riachos quentes de savana das planícies do Orinoco, na Venezuela e na Colômbia."
+      },
+      "APPEARANCE": {
+        "en": "Gold and blue body with a black flank spot, a dark bar through the eye and raised first dorsal rays.",
+        "pt": "Corpo dourado e azul com mancha preta no flanco, barra escura que atravessa o olho e primeiros raios da dorsal elevados."
+      },
+      "REPRODUCTION": {
+        "en": "Spawns on flat stones or in small pits. Both parents guard the eggs.",
+        "pt": "Desova sobre pedras lisas ou em pequenas covas. Os dois pais guardam os ovos."
+      },
+      "AQUARIUM": {
+        "en": "Small but demanding: it needs stable, very clean water at 27 °C or more. Best as a pair with a shoal of peaceful tetras above it.",
+        "pt": "Pequeno, mas exigente: precisa de água estável e muito limpa a 27 °C ou mais. Melhor em casal, com um cardume de tetras pacíficos acima."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "HARD",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 2,
+      "tempMinC": 27,
+      "tempMaxC": 30,
+      "phMin": 4,
+      "phMax": 7,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 10,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/mikrogeophagus-ramirezi/",
+      "https://www.fishbase.org/summary/Mikrogeophagus-ramirezi.html"
+    ]
+  },
+  {
+    "scientificName": "Apistogramma cacatuoides",
+    "names": {
+      "en": "Cockatoo cichlid",
+      "pt": "Apistograma cacatuoides"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A dwarf cichlid of Amazonian leaf litter. One male holds a territory shared by several females.",
+        "pt": "Ciclídeo anão da serrapilheira amazônica. Um macho domina um território dividido por várias fêmeas."
+      },
+      "APPEARANCE": {
+        "en": "Males carry long front dorsal rays that recall the crest of a cockatoo. Females are smaller and turn yellow when breeding.",
+        "pt": "Os machos têm os primeiros raios da dorsal alongados, que lembram a crista de uma cacatua. As fêmeas são menores e ficam amarelas na reprodução."
+      },
+      "REPRODUCTION": {
+        "en": "Eggs are laid on the ceiling of a cave and tended by the female.",
+        "pt": "Os ovos são postos no teto de uma toca e cuidados pela fêmea."
+      },
+      "AQUARIUM": {
+        "en": "Offer one cave for each female, fine sand and small calm tankmates. Captive-bred fish are the best choice for a community.",
+        "pt": "Ofereça uma toca para cada fêmea, areia fina e companheiros pequenos e calmos. Exemplares criados em cativeiro são a melhor escolha para um comunitário."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 2,
+      "tempMinC": 22,
+      "tempMaxC": 29,
+      "phMin": 5,
+      "phMax": 6,
+      "hardnessMinDh": 0,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/apistogramma-cacatuoides/",
+      "https://www.fishbase.org/summary/Apistogramma-cacatuoides.html"
+    ]
+  },
+  {
+    "scientificName": "Astronotus ocellatus",
+    "names": {
+      "en": "Oscar",
+      "pt": "Apaiari (Oscar)"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A large, observant cichlid that learns to recognise its keeper. In Brazil it is also a food fish.",
+        "pt": "Ciclídeo grande e observador, que aprende a reconhecer o tratador. No Brasil também é peixe de consumo."
+      },
+      "APPEARANCE": {
+        "en": "Heavy oval body, dark with rust-red marbling and an eye-like spot at the base of the tail that may confuse predators.",
+        "pt": "Corpo oval e robusto, escuro com marmorizado vermelho-ferrugem e uma mancha em forma de olho na base da cauda, que pode confundir predadores."
+      },
+      "DIET": {
+        "en": "Eats small fishes, crayfish, worms and insect larvae.",
+        "pt": "Come peixes pequenos, lagostins, vermes e larvas de insetos."
+      },
+      "AQUARIUM": {
+        "en": "Sold at 5 cm and grows past 30. Needs a tank of about 540 litres, heavy filtration and companions too large to swallow. It uproots plants.",
+        "pt": "É vendido com 5 cm e passa dos 30. Precisa de um aquário de cerca de 540 litros, filtragem forte e companheiros grandes demais para engolir. Arranca plantas."
+      }
+    },
+    "aquarium": {
+      "suitability": "EXPERT_ONLY",
+      "difficulty": "MODERATE",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minTankLengthCm": 150,
+      "minVolumeL": 540,
+      "minGroup": 1,
+      "tempMinC": 20,
+      "tempMaxC": 28,
+      "phMin": 6,
+      "phMax": 7.5,
+      "hardnessMinDh": 5,
+      "hardnessMaxDh": 20,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": false,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/astronotus-ocellatus/",
+      "https://www.fishbase.org/summary/Astronotus-ocellatus.html"
+    ]
+  },
+  {
+    "scientificName": "Amatitlania nigrofasciata",
+    "names": {
+      "en": "Convict cichlid",
+      "pt": "Acará-do-congo (Nigro)"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A Central American cichlid famous for fierce parental care, and for how easily it breeds.",
+        "pt": "Ciclídeo da América Central famoso pelo cuidado feroz com os filhotes e pela facilidade com que se reproduz."
+      },
+      "APPEARANCE": {
+        "en": "Grey-blue body crossed by eight or nine black bars, like a prison uniform. Females show orange on the belly.",
+        "pt": "Corpo cinza-azulado cruzado por oito ou nove barras pretas, como um uniforme de presidiário. As fêmeas têm laranja no ventre."
+      },
+      "AQUARIUM": {
+        "en": "Best alone or as a pair. When breeding it attacks fishes several times its own size, so it does not belong in a community tank.",
+        "pt": "Melhor sozinho ou em casal. Na reprodução ataca peixes várias vezes maiores, por isso não serve para aquário comunitário."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "AGGRESSIVE",
+      "minTankLengthCm": null,
+      "minVolumeL": null,
+      "minGroup": 1,
+      "tempMinC": 24,
+      "tempMaxC": 28,
+      "phMin": 6,
+      "phMax": 8,
+      "hardnessMinDh": 5,
+      "hardnessMaxDh": 25,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": false,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "GRAVEL",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/amatitlania-nigrofasciata/",
+      "https://www.fishbase.org/summary/Amatitlania-nigrofasciata.html"
+    ]
+  },
+  {
+    "scientificName": "Labidochromis caeruleus",
+    "names": {
+      "en": "Electric yellow cichlid",
+      "pt": "Labidochromis amarelo"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A cichlid found only in Lake Malawi, in Africa. The yellow form in the trade is rare in the wild.",
+        "pt": "Ciclídeo que só existe no lago Malawi, na África. A forma amarela do comércio é rara na natureza."
+      },
+      "APPEARANCE": {
+        "en": "Bright yellow with a black stripe along the dorsal fin and dark pelvic and anal fins in mature males.",
+        "pt": "Amarelo-vivo com faixa preta ao longo da dorsal e pélvicas e anal escuras nos machos maduros."
+      },
+      "REPRODUCTION": {
+        "en": "The female keeps the eggs in her mouth until the fry can swim.",
+        "pt": "A fêmea guarda os ovos na boca até que os alevinos consigam nadar."
+      },
+      "AQUARIUM": {
+        "en": "One of the calmest mbunas. It needs hard, alkaline water, which rules out most Amazonian fishes, and several females for each male.",
+        "pt": "Um dos mbunas mais calmos. Precisa de água dura e alcalina, o que exclui a maioria dos peixes amazônicos, e de várias fêmeas para cada macho."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minTankLengthCm": 90,
+      "minVolumeL": 154,
+      "minGroup": 4,
+      "tempMinC": 24,
+      "tempMaxC": 28,
+      "phMin": 7.7,
+      "phMax": 8.6,
+      "hardnessMinDh": 10,
+      "hardnessMaxDh": 25,
+      "waterChangeDays": 7,
+      "territorial": true,
+      "finNipper": false,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "MODERATE",
+      "filtration": "HIGH",
+      "waterFlow": "MODERATE",
+      "substrate": "SAND",
+      "breedingDifficulty": "EASY"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/labidochromis-caeruleus/",
+      "https://www.fishbase.org/summary/Labidochromis-caeruleus.html"
+    ]
+  }
+]
