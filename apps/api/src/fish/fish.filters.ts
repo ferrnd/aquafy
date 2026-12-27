@@ -12,12 +12,22 @@ const WATER = {
 
 const between = (gte?: number, lte?: number) => (gte === undefined && lte === undefined ? undefined : { gte, lte });
 
+/** Prisma does not escape LIKE wildcards, so they are removed with the field separator. */
+export const searchWords = (query: string) =>
+  normalise(query)
+    .replace(/[|%_\\]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+
 /** Every filter narrows the result, values inside one filter widen it. */
 export function toWhere(filters: FishFilters): Where {
   const and: Where[] = [];
   const add = (condition: Where | undefined | false) => condition && and.push(condition);
 
-  for (const word of normalise(filters.q ?? '').split(' ').filter(Boolean)) add({ searchText: { contains: word } });
+  const words = searchWords(filters.q ?? '');
+  for (const word of words) add({ searchText: { contains: word } });
+  // A query made only of symbols matches nothing instead of the whole catalogue.
+  add(Boolean(filters.q) && !words.length && { id: { in: [] } });
   add(filters.ids && { id: { in: filters.ids } });
   add(filters.water && { OR: filters.water.map((water) => WATER[water]) });
   add(filters.family && { family: { name: { in: filters.family, mode: 'insensitive' } } });

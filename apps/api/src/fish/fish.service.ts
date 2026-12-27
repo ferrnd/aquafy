@@ -3,7 +3,7 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { ApiError, notFound } from '../common/errors.js';
 import { InjectPrisma } from '../common/prisma.js';
 import { paginate } from '../common/schemas.js';
-import { toOrderBy, toWhere } from './fish.filters.js';
+import { searchWords, toOrderBy, toWhere } from './fish.filters.js';
 import { CARD, DETAIL, toCard, toDetail } from './fish.mapper.js';
 import { fishFilters, type FishFilters, type FishInput, type FishQuery } from './fish.schemas.js';
 
@@ -48,9 +48,10 @@ export class FishService {
 
   /** Ranks exact names first, then names that start with the query, then close spellings. */
   async search(query: string, limit: number) {
-    const q = normalise(query).replace(/[|%_\\]/g, ' ').trim();
-    if (!q) return [];
-    const words = q.split(/\s+/).map((word) => `%${word}%`);
+    const terms = searchWords(query);
+    if (!terms.length) return [];
+    const q = terms.join(' ');
+    const words = terms.map((word) => `%${word}%`);
     const rows = await this.prisma.$queryRaw<{ id: number }[]>`
       SELECT id
       FROM "FishSpecies"
