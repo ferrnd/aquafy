@@ -47,7 +47,7 @@
   "home": {
     "title": "Every fish we know, one record at a time",
     "lead": "{count, number} species from rivers, reefs and the deep sea, with sources for every fact.",
-    "heroAlt": "School of fish over a coral reef in clear blue water",
+    "heroAlt": "Three reef sharks swim below a dense school of jacks, seen from below",
     "photoBy": "Photo: {author}, {license}",
     "today": "Fish of the day",
     "readMore": "Read the full record",
@@ -123,7 +123,10 @@
       "recent": "Recently added",
       "price": "Lowest price",
       "-price": "Highest price"
-    }
+    },
+    "familyAny": "Any family",
+    "more": "More filters",
+    "native": "Native to the chosen place"
   },
   "card": {
     "upTo": "up to {length}",
@@ -132,7 +135,8 @@
     "cutoutAlt": "{name} seen from the side, on a plain background",
     "favorite": "Save {name} to favorites",
     "unfavorite": "Remove {name} from favorites",
-    "credit": "Photo: {author}, {license}"
+    "credit": "Photo: {author}, {license}",
+    "species": "{count, plural, one {# species} other {# species}}"
   },
   "fish": {
     "sections": {
@@ -192,9 +196,8 @@
       "longevityWild": "Lifespan in the wild",
       "longevityCaptive": "Lifespan in captivity",
       "years": "{count, number} years",
-      "dimorphism": "Difference between the sexes",
-      "shapeDimorphism": "In shape",
-      "colourDimorphism": "In colour",
+      "shapeDimorphism": "Difference in shape between the sexes",
+      "colourDimorphism": "Difference in colour between the sexes",
       "danger": "Risk to people",
       "electric": "Electric organs",
       "scale": "Size next to an adult of 1.75 m",
@@ -310,7 +313,8 @@
       "priceNote": "Asking prices seen in Brazilian online shops on the date shown. They vary by size, variety and region and are not an offer.",
       "unavailable": "Price not available",
       "observed": "Seen on {date}",
-      "ethics": "A fish is a commitment of years. Never release aquarium animals or plants, and prefer captive-bred specimens."
+      "ethics": "A fish is a commitment of years. Never release aquarium animals or plants, and prefer captive-bred specimens.",
+      "region": "Brazil"
     },
     "gallery": {
       "open": "Open photo {number} of {total}",
@@ -347,7 +351,13 @@
         "conservation": "conservation status",
         "photos": "photos"
       }
-    }
+    },
+    "missing": "No reliable data: {fields}.",
+    "englishNote": "Note from {source}, available only in English",
+    "heroAlt": "{name}, photographed by {author}",
+    "metaDescription": "{name}: photos, distribution, diet, reproduction, conservation status and aquarium care, with sources.",
+    "upTo": "up to {length}",
+    "basedOn": "Based on {host}"
   },
   "habitats": {
     "title": "Habitats",
@@ -563,7 +573,8 @@
     "depthLast": "over {from} m",
     "table": "Show as table",
     "group": "Group",
-    "count": "Species"
+    "count": "Species",
+    "brazil": "species recorded in Brazil"
   },
   "about": {
     "title": "About the data",
@@ -591,7 +602,9 @@
     },
     "contribute": "Found a mistake?",
     "contributeText": "Open an issue with the species, the wrong fact and a source for the right one.",
-    "contributeLink": "Report on GitHub"
+    "contributeLink": "Report on GitHub",
+    "photoCredits": "Credits of the site photos",
+    "photoCredit": "{author}, {license}"
   },
   "errors": {
     "notFound": "This page swam away",
