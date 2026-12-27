@@ -126,9 +126,11 @@ async function Result({ result, locale }: { result: Compatibility; locale: AppLo
     const values = { names: format.list(finding.species.map((id) => names.get(id)!)), minimum: finding.values.minimum ?? 0 };
     return finding.level === 'UNKNOWN' ? t(`unknownRules.${finding.rule as 'SIZE'}`, values) : t(`rules.${finding.rule}`, values);
   };
+  // The species may get along and only the tank be wrong, which is a different answer.
+  const onlyVolume = result.verdict === 'INCOMPATIBLE' && result.findings.every((finding) => finding.level !== 'CONFLICT' || finding.rule === 'VOLUME');
   return (
     <div role="status" className={`mt-10 border-l-4 p-6 md:p-8 ${VERDICT_STYLES[result.verdict]}`}>
-      <p className="font-serif text-3xl font-medium">{t(`verdicts.${result.verdict}`)}</p>
+      <p className="font-serif text-3xl font-medium">{t(`verdicts.${onlyVolume ? 'TANK_TOO_SMALL' : result.verdict}`)}</p>
       <dl className="mt-5 space-y-5">
         {ORDER.map((level) => {
           const findings = result.findings.filter((finding) => finding.level === level);

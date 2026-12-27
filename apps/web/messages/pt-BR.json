@@ -409,7 +409,8 @@
       "COMPATIBLE": "Podem dividir um aquário",
       "CAUTION": "Pode funcionar, com cuidado",
       "INCOMPATIBLE": "Não mantenha juntos",
-      "INSUFFICIENT_DATA": "Faltam dados para responder"
+      "INSUFFICIENT_DATA": "Faltam dados para responder",
+      "TANK_TOO_SMALL": "Este aquário é pequeno demais"
     },
     "levels": {
       "CONFLICT": "Problema",
@@ -566,7 +567,7 @@
     "lengthLast": "mais de {from} cm",
     "decades": "Ainda descobrimos peixes novos",
     "decadesNote": "Espécies válidas por década da descrição científica. A década atual ainda não terminou.",
-    "decadeLabel": "década de {decade}",
+    "decadeLabel": "Década de {decade}",
     "familiesTitle": "Maiores famílias",
     "climate": "Os trópicos concentram a maior parte das espécies",
     "depth": "Maior profundidade das espécies marinhas",
@@ -575,7 +576,7 @@
     "table": "Mostrar como tabela",
     "group": "Grupo",
     "count": "Espécies",
-    "brazil": "espécies registradas no Brasil",
+    "brazil": "espécies nativas do Brasil",
     "columnValue": "{count, plural, one {# espécie descrita} other {# espécies descritas}}"
   },
   "about": {

@@ -19,7 +19,7 @@ export default async function QuizPage({ params }: Props) {
   return (
     <>
       <PageHeader title={t('title')} lead={t('lead')} />
-      <div className="wrap max-w-6xl pb-24">
+      <div className="wrap pb-24">
         <Quiz />
       </div>
     </>

@@ -409,7 +409,8 @@
       "COMPATIBLE": "They can share a tank",
       "CAUTION": "It may work, with care",
       "INCOMPATIBLE": "Do not keep them together",
-      "INSUFFICIENT_DATA": "There is not enough data to say"
+      "INSUFFICIENT_DATA": "There is not enough data to say",
+      "TANK_TOO_SMALL": "This tank is too small"
     },
     "levels": {
       "CONFLICT": "Problem",
@@ -566,7 +567,7 @@
     "lengthLast": "over {from} cm",
     "decades": "Fishes are still being discovered",
     "decadesNote": "Valid species by the decade of their scientific description. The current decade is not over.",
-    "decadeLabel": "{decade}s",
+    "decadeLabel": "The {decade}s",
     "familiesTitle": "Largest families",
     "climate": "The tropics hold most species",
     "depth": "Greatest depth of marine species",
@@ -575,7 +576,7 @@
     "table": "Show as table",
     "group": "Group",
     "count": "Species",
-    "brazil": "species recorded in Brazil",
+    "brazil": "species native to Brazil",
     "columnValue": "{count, plural, one {# species described} other {# species described}}"
   },
   "about": {
