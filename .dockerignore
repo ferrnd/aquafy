@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/.next
+**/*.tsbuildinfo
+**/playwright-report
+**/test-results
+packages/database/src/generated
+.cache
+.claude
+.git
+.github
+.env
+.env.*
+docs
+*.md

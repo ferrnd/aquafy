@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-abyss: #03121c;
+  --color-deep: #072a40;
+  --color-ocean: #0b4f78;
+  --color-current: #0c6f8a;
+  --color-teal: #0a736e;
+  --color-lagoon: #7fd6cd;
+  --color-foam: #eaf4f3;
+  --color-plate: #f3f8f7;
+  --color-line: #d5e0e2;
+  --color-ink: #0a1c28;
+  --color-muted: #4a606d;
+  --color-coral: #c8412b;
+  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-base leading-relaxed text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-medium text-balance;
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-lagoon);
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(3 18 28 / 0.94);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+@utility binomial {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid #8fa3ad;
+  border-radius: 3px;
+  background: white;
+  padding-inline: 0.75rem;
+  color: var(--color-ink);
+}
+
+@utility button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 3px;
+  background: var(--color-deep);
+  padding-inline: 1.25rem;
+  font-weight: 600;
+  color: white;
+  transition: background-color 150ms;
+  &:hover {
+    background: var(--color-ocean);
+  }
+}
+
+@utility button-quiet {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #8fa3ad;
+  border-radius: 3px;
+  background: white;
+  padding-inline: 1rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  &:hover {
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+  }
+}
+
+@utility text-link {
+  color: var(--color-teal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
