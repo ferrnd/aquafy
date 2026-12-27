@@ -48,8 +48,10 @@ export interface Finding {
   values: Record<string, number>;
 }
 
-/** An animal this many times longer than another usually treats it as food. */
+/** A hunter this many times longer than another fish usually treats it as food. */
 const PREY_RATIO = 3;
+/** Peaceful fishes with small mouths only matter to much smaller ones. */
+const SIZE_RATIO = 5;
 
 export function sharedRange(ranges: Range[]): Range | 'none' | 'unknown' {
   if (ranges.some((range) => range.min === null || range.max === null)) return 'unknown';
@@ -92,7 +94,7 @@ export function checkCompatibility(species: Candidate[], volumeL?: number) {
       const hunts = large.diet === 'CARNIVORE' || large.temperament === 'AGGRESSIVE';
       if (a.eats.includes(b.id) || b.eats.includes(a.id)) add('PREDATION', 'CONFLICT', pair);
       else if (ratio === null) add('SIZE', 'UNKNOWN', pair);
-      else if (ratio >= PREY_RATIO) {
+      else if (ratio >= (hunts ? PREY_RATIO : SIZE_RATIO)) {
         add(hunts ? 'PREDATION' : 'SIZE', hunts ? 'CONFLICT' : 'CAUTION', [large.id, small.id], {
           ratio: Math.round(ratio * 10) / 10,
         });
