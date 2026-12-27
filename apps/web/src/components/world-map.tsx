@@ -15,7 +15,7 @@ const path = geoPath(projection).digits(1);
 const shapes = land.map((country) => ({ id: Number(country.id), d: path(country) ?? '' }));
 const mapped = new Set(shapes.map((shape) => shape.id));
 
-const GROUPS = { native: '#0b7f7a', introduced: '#c98a16', uncertain: '#8fa3ad' };
+const GROUPS = { native: '#0a736e', introduced: '#c98a16', uncertain: '#8fa3ad' };
 const groupOf = (status: FishDetail['countries'][number]['status']): keyof typeof GROUPS =>
   status === 'NATIVE' || status === 'ENDEMIC' ? 'native' : status === 'INTRODUCED' ? 'introduced' : 'uncertain';
 
