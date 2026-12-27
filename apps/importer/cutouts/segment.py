@@ -26,7 +26,7 @@ CELL = (190, 120)
 
 
 def download(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "aquafy-importer/0.1 (open source fish encyclopedia)"})
+    request = urllib.request.Request(url, headers={"User-Agent": "species-data-importer/0.1"})
     for _ in range(3):
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
