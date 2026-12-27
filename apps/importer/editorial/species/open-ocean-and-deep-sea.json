@@ -1,0 +1,138 @@
+[
+  {
+    "scientificName": "Mola mola",
+    "names": {
+      "en": "Ocean sunfish",
+      "pt": "Peixe-lua"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "One of the heaviest bony fishes. It basks on its side at the surface after dives into cold, deep water.",
+        "pt": "Um dos peixes ósseos mais pesados. Toma sol de lado na superfície depois de mergulhar em água fria e profunda."
+      },
+      "APPEARANCE": {
+        "en": "A nearly circular body that ends abruptly, with tall dorsal and anal fins and no true tail.",
+        "pt": "Corpo quase circular que termina de repente, com dorsal e anal altas e sem cauda verdadeira."
+      },
+      "DIET": {
+        "en": "Eats jellyfish and other soft animals, fishes, squid and crustaceans.",
+        "pt": "Come águas-vivas e outros animais moles, peixes, lulas e crustáceos."
+      }
+    },
+    "aquarium": {
+      "suitability": "PUBLIC_AQUARIUM",
+      "difficulty": "EXPERT",
+      "temperament": "PEACEFUL"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ocean_sunfish",
+      "https://www.fishbase.org/summary/Mola-mola.html"
+    ]
+  },
+  {
+    "scientificName": "Thunnus thynnus",
+    "names": {
+      "en": "Atlantic bluefin tuna",
+      "pt": "Atum-azul-do-atlântico"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A warm-bodied giant that crosses the Atlantic. Demand for sushi made it one of the most valuable fishes in the world.",
+        "pt": "Gigante de corpo quente que cruza o Atlântico. A demanda por sushi o tornou um dos peixes mais valiosos do mundo."
+      },
+      "APPEARANCE": {
+        "en": "Torpedo-shaped body, metallic blue above and silver below, with fins that fold into grooves.",
+        "pt": "Corpo em forma de torpedo, azul-metálico em cima e prateado embaixo, com nadadeiras que se recolhem em sulcos."
+      },
+      "CONSERVATION": {
+        "en": "A rare recovery story. After severe overfishing, enforced catch quotas allowed some populations to grow, and in 2021 the IUCN moved it from Endangered to Least Concern.",
+        "pt": "Um raro caso de recuperação. Depois de sobrepesca intensa, cotas de captura fiscalizadas permitiram que algumas populações crescessem, e em 2021 a IUCN a passou de Em Perigo para Pouco Preocupante."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Atlantic_bluefin_tuna",
+      "https://www.fishbase.org/summary/Thunnus-thynnus.html"
+    ]
+  },
+  {
+    "scientificName": "Xiphias gladius",
+    "names": {
+      "en": "Swordfish",
+      "pt": "Espadarte"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A solitary ocean hunter that heats its eyes and brain to see fast prey in cold, dark water.",
+        "pt": "Caçador solitário do oceano que aquece os olhos e o cérebro para enxergar presas rápidas em água fria e escura."
+      },
+      "APPEARANCE": {
+        "en": "Long flat bill, tall dorsal fin and no scales or teeth in adults.",
+        "pt": "Bico longo e achatado, dorsal alta e nenhuma escama ou dente nos adultos."
+      },
+      "DIET": {
+        "en": "Slashes schools of fish and squid with its bill and returns for the injured prey.",
+        "pt": "Golpeia cardumes de peixes e lulas com o bico e volta para pegar as presas feridas."
+      }
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Xiphias-gladius.html"
+    ]
+  },
+  {
+    "scientificName": "Melanocetus johnsonii",
+    "names": {
+      "en": "Humpback anglerfish",
+      "pt": "Peixe-diabo-negro"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A deep-sea anglerfish that lures prey in total darkness with light made by bacteria.",
+        "pt": "Peixe-pescador das profundezas que atrai presas na escuridão total com luz produzida por bactérias."
+      },
+      "APPEARANCE": {
+        "en": "Females are round and black, with a huge mouth of long clear teeth and a glowing lure. Males are only a few centimetres long.",
+        "pt": "As fêmeas são redondas e pretas, com boca enorme de dentes longos e transparentes e uma isca luminosa. Os machos têm poucos centímetros."
+      },
+      "REPRODUCTION": {
+        "en": "The tiny male attaches to a female for a short time to mate.",
+        "pt": "O macho minúsculo se prende à fêmea por pouco tempo para acasalar."
+      }
+    },
+    "sources": [
+      "https://www.fishbase.org/summary/Melanocetus-johnsonii.html"
+    ]
+  },
+  {
+    "scientificName": "Latimeria chalumnae",
+    "names": {
+      "en": "Coelacanth",
+      "pt": "Celacanto"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "Known only from fossils until a living one was caught off South Africa in 1938. Its limb-like fins make it a closer relative of land animals than of most fishes.",
+        "pt": "Conhecido apenas por fósseis até que um exemplar vivo foi pescado na África do Sul em 1938. As nadadeiras em forma de membro o tornam parente mais próximo dos animais terrestres do que da maioria dos peixes."
+      },
+      "APPEARANCE": {
+        "en": "Dark blue body with white blotches, fleshy fins and a small extra lobe in the middle of the tail.",
+        "pt": "Corpo azul-escuro com manchas brancas, nadadeiras carnudas e um pequeno lobo extra no meio da cauda."
+      },
+      "ECOLOGY": {
+        "en": "Rests in volcanic caves by day, between 150 and 700 metres deep, and drifts out at night to feed.",
+        "pt": "Descansa em cavernas vulcânicas de dia, entre 150 e 700 metros de profundidade, e sai à noite para se alimentar."
+      },
+      "CONSERVATION": {
+        "en": "Critically Endangered, with very small populations. All international trade is banned by CITES.",
+        "pt": "Criticamente em perigo, com populações muito pequenas. Todo o comércio internacional é proibido pela CITES."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/West_Indian_Ocean_coelacanth",
+      "https://www.fishbase.org/summary/Latimeria-chalumnae.html"
+    ]
+  }
+]
