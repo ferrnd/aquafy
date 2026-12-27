@@ -1,0 +1,62 @@
+{
+  "rivers-and-streams": {
+    "en": { "name": "Rivers and streams", "description": "Running fresh water, from cold mountain brooks to the broad channels of the Amazon. Current, oxygen and seasonal floods shape who can live here." },
+    "pt": { "name": "Rios e riachos", "description": "Água doce corrente, de riachos frios de montanha aos canais largos do Amazonas. Correnteza, oxigênio e cheias sazonais definem quem consegue viver aqui." }
+  },
+  "lakes": {
+    "en": { "name": "Lakes", "description": "Standing fresh water, often isolated for long periods. Old lakes such as Tanganyika and Malawi hold hundreds of species found nowhere else." },
+    "pt": { "name": "Lagos", "description": "Água doce parada, muitas vezes isolada por longos períodos. Lagos antigos, como o Tanganica e o Malawi, abrigam centenas de espécies que não existem em nenhum outro lugar." }
+  },
+  "swamps-and-floodplains": {
+    "en": { "name": "Swamps and floodplains", "description": "Shallow, warm and often poor in oxygen. Many residents breathe air at the surface or enter flooded forests to feed on fruit and insects." },
+    "pt": { "name": "Pântanos e várzeas", "description": "Águas rasas, quentes e muitas vezes pobres em oxigênio. Muitos moradores respiram ar na superfície ou entram na floresta alagada para comer frutos e insetos." }
+  },
+  "caves": {
+    "en": { "name": "Caves", "description": "Permanent darkness and little food. Cave fishes tend to lose eyes and pigment and rely on touch, smell and the lateral line." },
+    "pt": { "name": "Cavernas", "description": "Escuridão permanente e pouco alimento. Peixes de caverna tendem a perder olhos e pigmento e se orientam pelo tato, pelo olfato e pela linha lateral." }
+  },
+  "estuaries": {
+    "en": { "name": "Estuaries", "description": "Where rivers meet the sea and salinity changes with every tide. Rich in food, estuaries serve as nurseries for many marine species." },
+    "pt": { "name": "Estuários", "description": "Onde os rios encontram o mar e a salinidade muda a cada maré. Ricos em alimento, os estuários são berçários de muitas espécies marinhas." }
+  },
+  "mangroves": {
+    "en": { "name": "Mangroves", "description": "Flooded roots along tropical coasts give shelter to juveniles of reef and coastal fishes and to specialists such as mudskippers." },
+    "pt": { "name": "Manguezais", "description": "Raízes alagadas nas costas tropicais abrigam juvenis de peixes de recife e de costa, além de especialistas como os saltadores-do-lodo." }
+  },
+  "tide-pools": {
+    "en": { "name": "Tide pools", "description": "Pools left behind by the falling tide. Temperature and salinity swing within hours, and residents hold on against the waves." },
+    "pt": { "name": "Poças de maré", "description": "Poças que a maré deixa para trás ao baixar. Temperatura e salinidade oscilam em poucas horas, e os moradores precisam resistir às ondas." }
+  },
+  "seagrass-beds": {
+    "en": { "name": "Seagrass beds", "description": "Underwater meadows of flowering plants. Seahorses, pipefishes and young reef fishes hide among the blades." },
+    "pt": { "name": "Pradarias marinhas", "description": "Campos submersos de plantas com flores. Cavalos-marinhos, peixes-cachimbo e jovens peixes de recife se escondem entre as folhas." }
+  },
+  "reefs": {
+    "en": { "name": "Reefs", "description": "Coral and rocky reefs cover a small part of the ocean floor and shelter a very large share of marine fish species." },
+    "pt": { "name": "Recifes", "description": "Recifes de coral e de rocha ocupam uma parte pequena do fundo do mar e abrigam uma parcela muito grande das espécies de peixes marinhos." }
+  },
+  "rocky-bottoms": {
+    "en": { "name": "Rocky bottoms", "description": "Boulders, walls and crevices that offer hiding places, surfaces for algae and firm ground for eggs." },
+    "pt": { "name": "Fundos rochosos", "description": "Blocos, paredões e fendas que oferecem esconderijo, superfície para algas e base firme para os ovos." }
+  },
+  "sandy-and-muddy-bottoms": {
+    "en": { "name": "Sandy and muddy bottoms", "description": "Open ground with little cover. Flatfishes, rays and gobies survive here by camouflage or by digging." },
+    "pt": { "name": "Fundos de areia e lama", "description": "Terreno aberto, com pouca proteção. Linguados, arraias e góbios sobrevivem aqui se camuflando ou se enterrando." }
+  },
+  "coastal-seas": {
+    "en": { "name": "Coastal seas", "description": "Waters over the continental shelf, down to about 200 metres. Light and nutrients from land feed the most productive fisheries in the world." },
+    "pt": { "name": "Mares costeiros", "description": "Águas sobre a plataforma continental, até cerca de 200 metros. A luz e os nutrientes vindos da terra sustentam as pescarias mais produtivas do mundo." }
+  },
+  "open-ocean": {
+    "en": { "name": "Open ocean", "description": "The sunlit water far from land. Tunas, billfishes and ocean sharks cross whole basins in search of food." },
+    "pt": { "name": "Oceano aberto", "description": "A água iluminada longe da terra. Atuns, agulhões e tubarões oceânicos cruzam bacias inteiras em busca de alimento." }
+  },
+  "deep-sea": {
+    "en": { "name": "Deep sea", "description": "Below 200 metres sunlight fades and pressure climbs. Many fishes here make their own light and can go long periods without a meal." },
+    "pt": { "name": "Mar profundo", "description": "Abaixo de 200 metros a luz do sol some e a pressão aumenta. Muitos peixes daqui produzem a própria luz e passam longos períodos sem comer." }
+  },
+  "polar-seas": {
+    "en": { "name": "Polar seas", "description": "Arctic and Antarctic waters close to freezing. Several resident fishes carry antifreeze proteins in their blood." },
+    "pt": { "name": "Mares polares", "description": "Águas do Ártico e da Antártida, próximas do congelamento. Vários peixes residentes têm proteínas anticongelantes no sangue." }
+  }
+}
