@@ -1,0 +1,363 @@
+[
+  {
+    "scientificName": "Paracheirodon innesi",
+    "names": {
+      "en": "Neon tetra",
+      "pt": "Tetra neon"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A small characin from the clear and black waters of the western Amazon, and one of the most kept aquarium fishes in the world. Its blue stripe comes from light reflected by skin cells rather than from pigment.",
+        "pt": "Pequeno caracídeo das águas claras e pretas do oeste da Amazônia e um dos peixes de aquário mais criados do mundo. A faixa azul vem da luz refletida por células da pele, e não de pigmento."
+      },
+      "APPEARANCE": {
+        "en": "Iridescent blue-green stripe from the eye to the adipose fin, with red only on the rear half of the belly. That half stripe separates it from the cardinal tetra, whose red runs the whole length of the body.",
+        "pt": "Faixa azul-esverdeada iridescente do olho até a nadadeira adiposa, com vermelho apenas na metade posterior do ventre. Essa meia faixa a diferencia do cardinal, cujo vermelho percorre o corpo inteiro."
+      },
+      "DIET": {
+        "en": "Eats worms, small insects, crustaceans and some plant matter. In captivity it accepts dry food, best varied with small live or frozen items such as daphnia and mosquito larvae.",
+        "pt": "Come vermes, pequenos insetos, crustáceos e um pouco de matéria vegetal. Em cativeiro aceita ração, de preferência variada com alimentos vivos ou congelados pequenos, como dáfnias e larvas de mosquito."
+      },
+      "REPRODUCTION": {
+        "en": "Scatters a small number of eggs among fine plants. They hatch in about 24 hours and the parents give no care.",
+        "pt": "Espalha poucos ovos entre plantas finas. Eles eclodem em cerca de 24 horas e os pais não oferecem cuidado."
+      },
+      "AQUARIUM": {
+        "en": "Peaceful and best in a group of eight or more with other small, calm species. Dim light, driftwood and leaf litter bring out the colours. Avoid predators such as adult angelfish.",
+        "pt": "Pacífico, vive melhor em grupo de oito ou mais com outras espécies pequenas e calmas. Luz fraca, troncos e folhas secas realçam as cores. Evite predadores, como acarás-bandeira adultos."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 8,
+      "tempMinC": 21,
+      "tempMaxC": 25,
+      "phMin": 4,
+      "phMax": 7.5,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 12,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/paracheirodon-innesi/",
+      "https://www.fishbase.org/summary/Paracheirodon-innesi.html"
+    ]
+  },
+  {
+    "scientificName": "Paracheirodon axelrodi",
+    "names": {
+      "en": "Cardinal tetra",
+      "pt": "Tetra cardinal"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "Emblem of the Rio Negro fishery. Most cardinals in the trade are still caught by riverside communities of Barcelos, in the Brazilian Amazon.",
+        "pt": "Símbolo da pesca ornamental do Rio Negro. A maior parte dos cardinais vendidos ainda é capturada por comunidades ribeirinhas de Barcelos, na Amazônia brasileira."
+      },
+      "APPEARANCE": {
+        "en": "Blue stripe above a red band that covers the full length of the body, from the gill cover to the tail.",
+        "pt": "Faixa azul sobre uma banda vermelha que ocupa todo o comprimento do corpo, do opérculo até a cauda."
+      },
+      "DIET": {
+        "en": "Feeds on worms and small crustaceans in the middle of the water column.",
+        "pt": "Alimenta-se de vermes e pequenos crustáceos no meio da coluna d’água."
+      },
+      "REPRODUCTION": {
+        "en": "Breeding in captivity is possible but difficult. It needs very soft, acidic water and near darkness for the eggs.",
+        "pt": "A reprodução em cativeiro é possível, mas difícil. Exige água muito mole e ácida e quase escuridão para os ovos."
+      },
+      "AQUARIUM": {
+        "en": "Keep eight or more in a planted or blackwater tank. It likes warmer water than the neon tetra, which makes it a classic companion for rams and discus.",
+        "pt": "Mantenha oito ou mais em aquário plantado ou de água preta. Prefere água mais quente que o tetra neon, por isso é companhia clássica para ramirezis e discos."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 60,
+      "minVolumeL": 54,
+      "minGroup": 8,
+      "tempMinC": 23,
+      "tempMaxC": 29,
+      "phMin": 3.5,
+      "phMax": 7.5,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 12,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "EXPERT"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/paracheirodon-axelrodi/",
+      "https://www.fishbase.org/summary/Paracheirodon-axelrodi.html"
+    ]
+  },
+  {
+    "scientificName": "Gymnocorymbus ternetzi",
+    "names": {
+      "en": "Black tetra",
+      "pt": "Tetra negro"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A deep-bodied tetra from the Paraguay and Guaporé basins, hardy enough for a first aquarium.",
+        "pt": "Tetra de corpo alto das bacias do Paraguai e do Guaporé, resistente o bastante para um primeiro aquário."
+      },
+      "APPEARANCE": {
+        "en": "Silver to grey body with two vertical black bars and a long dark anal fin. The colour fades with age.",
+        "pt": "Corpo prateado a cinza com duas barras verticais pretas e uma longa nadadeira anal escura. A cor desbota com a idade."
+      },
+      "AQUARIUM": {
+        "en": "Lively and generally peaceful. Keep it in a group so that chasing stays within the shoal, and away from fishes with trailing fins.",
+        "pt": "Ativo e em geral pacífico. Mantenha em grupo, para que as perseguições fiquem dentro do cardume, e longe de peixes de nadadeiras longas."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 75,
+      "minVolumeL": 68,
+      "minGroup": 6,
+      "tempMinC": 20,
+      "tempMaxC": 26,
+      "phMin": 6,
+      "phMax": 7,
+      "hardnessMinDh": 5,
+      "hardnessMaxDh": 20,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": true,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "ANY",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/gymnocorymbus-ternetzi/",
+      "https://www.fishbase.org/summary/Gymnocorymbus-ternetzi.html"
+    ]
+  },
+  {
+    "scientificName": "Megalamphodus eques",
+    "names": {
+      "en": "Serpae tetra",
+      "pt": "Mato-grosso"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A blood-red tetra from still, plant-choked waters of the Paraguay and Amazon basins.",
+        "pt": "Tetra vermelho-sangue de águas paradas e cheias de plantas das bacias do Paraguai e do Amazonas."
+      },
+      "APPEARANCE": {
+        "en": "Red body with a black, comma-shaped mark behind the gills and a black dorsal fin edged in white.",
+        "pt": "Corpo vermelho com mancha preta em forma de vírgula atrás das brânquias e nadadeira dorsal preta com borda branca."
+      },
+      "AQUARIUM": {
+        "en": "Known for nipping fins, above all in small groups or cramped tanks. Keep at least 12 and avoid slow or long-finned companions.",
+        "pt": "Conhecido por morder nadadeiras, sobretudo em grupos pequenos ou aquários apertados. Mantenha pelo menos 12 e evite companheiros lentos ou de nadadeiras longas."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "SEMI_AGGRESSIVE",
+      "minTankLengthCm": 80,
+      "minVolumeL": 72,
+      "minGroup": 12,
+      "tempMinC": 20,
+      "tempMaxC": 28,
+      "phMin": 5,
+      "phMax": 7.5,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": true,
+      "shrimpSafe": false,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/hyphessobrycon-eques/",
+      "https://www.fishbase.org/summary/Megalamphodus-eques.html"
+    ]
+  },
+  {
+    "scientificName": "Hyphessobrycon herbertaxelrodi",
+    "names": {
+      "en": "Black neon tetra",
+      "pt": "Neon negro"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A peaceful tetra from the Taquari river, in the Brazilian Pantanal region.",
+        "pt": "Tetra pacífico do rio Taquari, na região do Pantanal brasileiro."
+      },
+      "APPEARANCE": {
+        "en": "A pale green-white stripe over a velvet black band, and an eye with a red upper half.",
+        "pt": "Faixa branco-esverdeada sobre uma banda preta aveludada, e olho com a metade superior vermelha."
+      },
+      "AQUARIUM": {
+        "en": "Undemanding and calm. A group of eight or more with other small tetras, dwarf cichlids and corydoras works well.",
+        "pt": "Pouco exigente e calmo. Um grupo de oito ou mais com outros tetras pequenos, ciclídeos anões e coridoras funciona bem."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "EASY",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 80,
+      "minVolumeL": 72,
+      "minGroup": 8,
+      "tempMinC": 20,
+      "tempMaxC": 28,
+      "phMin": 5,
+      "phMax": 7.5,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 12,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "MODERATE"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/hyphessobrycon-herbertaxelrodi/",
+      "https://www.fishbase.org/summary/Hyphessobrycon-herbertaxelrodi.html"
+    ]
+  },
+  {
+    "scientificName": "Petitella bleheri",
+    "names": {
+      "en": "Firehead tetra",
+      "pt": "Rodóstomo"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A tight-schooling tetra of the Negro and Meta basins whose red head works as a water-quality alarm: it fades when conditions decline.",
+        "pt": "Tetra de cardume compacto das bacias do Negro e do Meta. A cabeça vermelha serve de alarme da qualidade da água: ela desbota quando as condições pioram."
+      },
+      "APPEARANCE": {
+        "en": "Silver body, bright red head and a tail fin barred in black and white.",
+        "pt": "Corpo prateado, cabeça vermelho-vivo e nadadeira caudal listrada de preto e branco."
+      },
+      "AQUARIUM": {
+        "en": "Very peaceful, sensitive to neglect and not suited to newly set-up tanks. Swims in formation when kept in good numbers.",
+        "pt": "Muito pacífico, sensível ao descuido e inadequado para aquários recém-montados. Nada em formação quando mantido em bom número."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": null,
+      "minVolumeL": null,
+      "minGroup": 8,
+      "tempMinC": 23,
+      "tempMaxC": 26,
+      "phMin": 5.5,
+      "phMax": 7,
+      "hardnessMinDh": 2,
+      "hardnessMaxDh": 15,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "MODERATE",
+      "substrate": "SAND",
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/hemigrammus-bleheri/",
+      "https://www.fishbase.org/summary/Petitella-bleheri.html"
+    ]
+  },
+  {
+    "scientificName": "Carnegiella strigata",
+    "names": {
+      "en": "Marbled hatchetfish",
+      "pt": "Peixe-borboleta"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A surface fish of Amazonian forest streams that can leap out of the water to escape predators.",
+        "pt": "Peixe de superfície dos igarapés amazônicos que consegue saltar para fora da água para fugir de predadores."
+      },
+      "APPEARANCE": {
+        "en": "Flat back, very deep keeled chest and wing-like pectoral fins, with dark marbled bands over silver.",
+        "pt": "Dorso reto, peito muito profundo em forma de quilha e peitorais em forma de asa, com faixas marmorizadas escuras sobre prata."
+      },
+      "AQUARIUM": {
+        "en": "Timid and gregarious. Needs a tight lid, floating plants and calm companions that use the lower levels.",
+        "pt": "Tímido e gregário. Precisa de tampa bem fechada, plantas flutuantes e companheiros calmos que ocupem o fundo."
+      }
+    },
+    "aquarium": {
+      "suitability": "SUITABLE",
+      "difficulty": "MODERATE",
+      "temperament": "PEACEFUL",
+      "minTankLengthCm": 75,
+      "minVolumeL": 68,
+      "minGroup": 6,
+      "tempMinC": 20,
+      "tempMaxC": 28,
+      "phMin": 4,
+      "phMax": 7,
+      "hardnessMinDh": 1,
+      "hardnessMaxDh": 10,
+      "waterChangeDays": 7,
+      "territorial": false,
+      "finNipper": false,
+      "shrimpSafe": true,
+      "plantSafe": true,
+      "lighting": "LOW",
+      "filtration": "MODERATE",
+      "waterFlow": "LOW",
+      "substrate": "SAND",
+      "breedingDifficulty": "HARD"
+    },
+    "sources": [
+      "https://www.seriouslyfish.com/species/carnegiella-strigata/",
+      "https://www.fishbase.org/summary/Carnegiella-strigata.html"
+    ]
+  }
+]
