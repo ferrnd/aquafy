@@ -82,7 +82,7 @@ export interface Cutout {
   isDrawing?: boolean;
 }
 
-/** Openly licensed drawings of animals that no photo shows whole, and photos of fossils. */
+/** Openly licensed drawings and photos of fossils. The importer never shows them as photos of the animal. */
 export interface Artwork {
   scientificName: string;
   url: string;
@@ -91,6 +91,8 @@ export interface Artwork {
   license: string;
   licenseUrl: string | null;
   isFossil?: boolean;
+  /** Wikimedia Commons, unless it says otherwise. */
+  sourceName?: string;
 }
 
 export const editorialSpecies = () =>

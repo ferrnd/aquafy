@@ -176,6 +176,8 @@ export async function build() {
   const idByName = new Map([...scientificNames].map(([id, name]) => [name, id]));
 
   const portugueseNames = editorial.portugueseNames();
+  // Some people upload drawings to iNaturalist, which lists them among the photos.
+  const drawings = new Set(editorial.artwork().map((work) => work.url));
   const familyNames = editorial.familyNames();
   const profiles = new Map([...editorial.editorialSpecies(), ...extinct.values()].map((profile) => [profile.scientificName, profile]));
   const translations = editorial.translations();
@@ -532,7 +534,7 @@ export async function build() {
       taxon,
       observations: taxon && observations.get(taxon.id),
       commons: commons.get(id),
-    });
+    }).filter((photo) => !drawings.has(photo.url));
     photos.forEach((photo, position) => out.SpeciesImage.push({ speciesId: id, kind: 'PHOTO', position, ...photo, color: null, isDrawing: false }));
     for (const [position, { scientificName: _, file, ...cutout }] of (cutouts.get(scientificName) ?? []).entries()) {
       out.SpeciesImage.push({
