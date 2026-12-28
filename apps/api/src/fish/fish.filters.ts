@@ -14,10 +14,16 @@ const WATER = {
 const between = (gte?: number, lte?: number) => (gte === undefined && lte === undefined ? undefined : { gte, lte });
 
 /** Prisma does not escape LIKE wildcards, so they are removed with the field separator. */
-export const searchWords = (query: string) =>
+export const cleanQuery = (query: string) =>
   normalise(query)
-    .replace(/[|%_\\]/g, ' ')
+    .replace(/[|%_\\-]+/g, ' ')
+    .trim();
+
+/** Words without their plural ending, so "tubarões" finds "tubarão". Shorter words only match more. */
+export const searchWords = (query: string) =>
+  cleanQuery(query)
     .split(/\s+/)
+    .map((word) => (word.length > 4 ? word.replace(/(?:[oa]es|s)$/, '') : word))
     .filter(Boolean);
 
 /** Every filter narrows the result, values inside one filter widen it. */
@@ -30,6 +36,8 @@ export function toWhere(filters: FishFilters): Where {
   // A query made only of symbols matches nothing instead of the whole catalogue.
   add(Boolean(filters.q) && !words.length && { id: { in: [] } });
   add(filters.ids && { id: { in: filters.ids } });
+  add(filters.group && { group: { in: filters.group } });
+  add(filters.extinct && { OR: [{ livedToMa: { not: null } }, { conservation: { category: { in: ['EX', 'EW'] } } }] });
   add(filters.water && { OR: filters.water.map((water) => WATER[water]) });
   add(filters.family && { family: { name: { in: filters.family, mode: 'insensitive' } } });
   add(filters.order && { family: { order: { name: { in: filters.order, mode: 'insensitive' } } } });

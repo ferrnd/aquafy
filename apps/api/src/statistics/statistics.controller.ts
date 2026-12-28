@@ -17,12 +17,14 @@ const statistics = z
       countries: z.int(),
       photos: z.int(),
       speciesWithPhotos: z.int(),
+      prehistoric: z.int(),
       cutouts: z.int(),
       threatened: z.int(),
       references: z.int(),
       brazilian: z.int(),
       brazilianEndemic: z.int(),
     }),
+    groups: z.array(count).describe('Species by kind of animal'),
     water: z.array(count).describe('A species may live in more than one type of water'),
     iucn: z.array(count),
     climate: z.array(count),
@@ -61,6 +63,7 @@ export class StatisticsController {
         (SELECT count(DISTINCT "countryId")::int FROM "SpeciesCountry") AS countries,
         (SELECT count(*)::int FROM "SpeciesImage" WHERE kind = 'PHOTO') AS photos,
         (SELECT count(DISTINCT "speciesId")::int FROM "SpeciesImage" WHERE kind = 'PHOTO') AS "speciesWithPhotos",
+        (SELECT count(*)::int FROM "FishSpecies" WHERE "livedToMa" IS NOT NULL) AS prehistoric,
         (SELECT count(*)::int FROM "SpeciesImage" WHERE kind = 'CUTOUT') AS cutouts,
         (SELECT count(*)::int FROM "Conservation" WHERE category IN ('CR', 'EN', 'VU')) AS threatened,
         (SELECT count(*)::int FROM "Reference") AS "references",
@@ -71,7 +74,9 @@ export class StatisticsController {
              count(*) FILTER (WHERE brackish)::int AS "BRACKISH",
              count(*) FILTER (WHERE saltwater)::int AS "SALT"
       FROM "FishSpecies"`;
-    const [iucn, climate, length, depth, describedByDecade, families, threatenedByCountry] = await Promise.all([
+    const [groups, iucn, climate, length, depth, describedByDecade, families, threatenedByCountry] = await Promise.all([
+      sql.$queryRaw<Count[]>`
+        SELECT "group"::text AS key, count(*)::int AS count FROM "FishSpecies" GROUP BY "group" ORDER BY count DESC`,
       sql.$queryRaw<Count[]>`
         SELECT category::text AS key, count(*)::int AS count FROM "Conservation" GROUP BY category ORDER BY category`,
       sql.$queryRaw<Count[]>`
@@ -105,6 +110,7 @@ export class StatisticsController {
     ]);
     return {
       totals: totals!,
+      groups,
       water: Object.entries(water!).map(([key, count]) => ({ key, count })),
       iucn,
       climate,

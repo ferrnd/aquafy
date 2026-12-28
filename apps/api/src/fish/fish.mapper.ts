@@ -7,6 +7,9 @@ export const CARD = {
   scientificName: true,
   nameEn: true,
   namePt: true,
+  group: true,
+  livedFromMa: true,
+  livedToMa: true,
   freshwater: true,
   brackish: true,
   saltwater: true,
@@ -20,7 +23,8 @@ export const CARD = {
   family: { select: { name: true, nameEn: true, namePt: true } },
   conservation: { select: { category: true } },
   aquarium: { select: { suitability: true, difficulty: true } },
-  images: { where: { kind: 'CUTOUT' }, orderBy: { position: 'asc' }, take: 1 },
+  // The best picture: a cutout, or a photo when there is none.
+  images: { orderBy: [{ kind: 'asc' }, { position: 'asc' }], take: 1 },
 } satisfies Prisma.FishSpeciesSelect;
 
 export const DETAIL = {
@@ -41,6 +45,7 @@ export const DETAIL = {
   prices: { orderBy: [{ kind: 'asc' }, { min: 'asc' }] },
   images: { orderBy: [{ kind: 'asc' }, { position: 'asc' }] },
   references: { include: { reference: true } },
+  legends: { include: { legend: { select: { slug: true, nameEn: true, namePt: true } } } },
 } satisfies Prisma.FishSpeciesInclude;
 
 type CardRow = Prisma.FishSpeciesGetPayload<{ select: typeof CARD }>;
@@ -69,7 +74,8 @@ export function typicalLength(max: number | null, common: number | null, maturit
 }
 
 export function toCard(row: CardRow): FishCard {
-  const cutout = row.images[0];
+  const cutout = row.images.find((image) => image.kind === 'CUTOUT');
+  const photo = row.images.find((image) => image.kind === 'PHOTO');
   return {
     id: row.id,
     code: `AQF-${String(row.id).padStart(5, '0')}`,
@@ -77,6 +83,8 @@ export function toCard(row: CardRow): FishCard {
     scientificName: row.scientificName,
     names: { en: row.nameEn, pt: row.namePt },
     family: { name: row.family.name, names: { en: row.family.nameEn, pt: row.family.namePt } },
+    group: row.group,
+    lived: row.livedFromMa !== null && row.livedToMa !== null ? { fromMa: row.livedFromMa, toMa: row.livedToMa } : null,
     waters: [
       ...(row.freshwater ? (['FRESH'] as const) : []),
       ...(row.brackish ? (['BRACKISH'] as const) : []),
@@ -92,28 +100,31 @@ export function toCard(row: CardRow): FishCard {
     suitability: row.aquarium?.suitability ?? null,
     difficulty: row.aquarium?.difficulty ?? null,
     cutout: cutout ? toImage(cutout) : null,
+    photo: photo && !cutout ? toImage(photo) : null,
   };
 }
 
-const PROVENANCE_RANK = ['EDITORIAL', 'WIKIPEDIA', 'FISHBASE', 'MACHINE_TRANSLATION'];
+const PROVENANCE_RANK = ['EDITORIAL', 'WIKIPEDIA', 'FISHBASE', 'SEALIFEBASE', 'MACHINE_TRANSLATION'];
 
 /** One text per section: the requested language first, then the most trusted source. */
 export function pickTexts(rows: DetailRow['texts'], locale: Locale): FishDetail['texts'] {
   const score = (row: DetailRow['texts'][number]) =>
     (row.locale === locale ? 0 : 10) + PROVENANCE_RANK.indexOf(row.provenance);
-  const best = new Map<string, DetailRow['texts'][number]>();
-  for (const row of rows) {
-    const current = best.get(row.section);
-    if (!current || score(row) < score(current)) best.set(row.section, row);
-  }
-  return [...best.values()].map(({ section, locale, provenance, body, sourceUrl, license }) => ({
-    section,
-    locale,
-    provenance,
-    body,
-    sourceUrl,
-    license,
-  }));
+  return [...Map.groupBy(rows, (row) => row.section).values()].map((texts) => {
+    const ranked = texts.toSorted((a, b) => score(a) - score(b));
+    const { section, locale, provenance, body, sourceUrl, license } = ranked[0]!;
+    // A translation is made from the most trusted text of the other language.
+    const original = provenance === 'MACHINE_TRANSLATION' ? ranked.find((row) => row.locale !== locale) : undefined;
+    return {
+      section,
+      locale,
+      provenance,
+      body,
+      sourceUrl,
+      license,
+      original: original ? { provenance: original.provenance, locale: original.locale, body: original.body } : null,
+    };
+  });
 }
 
 function noticesOf(row: DetailRow) {
@@ -139,7 +150,7 @@ export function toDetail(row: DetailRow, locale: Locale): FishDetail {
   const { aquarium, conservation, reproduction, family } = row;
   const localName = (en: string, pt: string | null) => (locale === 'pt' ? (pt ?? en) : en);
   return {
-    ...toCard({ ...row, images: row.images.filter((image) => image.kind === 'CUTOUT') }),
+    ...toCard(row),
     authorship: row.authorship,
     taxonomy: {
       class: family.order.class.name,
@@ -246,6 +257,7 @@ export function toDetail(row: DetailRow, locale: Locale): FishDetail {
       waterChangeDays: aquarium.waterChangeDays,
       breedingDifficulty: aquarium.breedingDifficulty,
     },
+    legends: row.legends.map(({ legend }) => ({ slug: legend.slug, names: { en: legend.nameEn, pt: legend.namePt } })),
     prices: row.prices.map(({ kind, min, max, currency, region, observedAt, sourceName, sourceUrl }) => ({
       kind,
       min: Number(min),
@@ -266,8 +278,9 @@ export function toDetail(row: DetailRow, locale: Locale): FishDetail {
       sourceUpdatedAt: day(row.sourceUpdatedAt),
     },
     externalIds: {
-      // Species created through the API start at ten million and have no FishBase page.
-      fishbase: row.id < 10_000_000 ? row.id : null,
+      // The id tells the origin of the species: see FishSpecies in the schema.
+      fishbase: row.id < 5_000_000 ? row.id : null,
+      sealifebase: row.id > 5_000_000 && row.id < 9_000_000 ? row.id - 5_000_000 : null,
       gbif: row.gbifId,
       inaturalist: row.inaturalistId,
       worms: row.wormsId,

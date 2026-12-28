@@ -1,4 +1,5 @@
 import {
+  AnimalGroup,
   AquariumSuitability,
   AquariumTrade,
   BodyShape,
@@ -49,6 +50,8 @@ const measure = z.coerce.number().min(0).max(1_000_000).optional();
 export const fishFilters = localeQuery.extend({
   q: z.string().trim().max(100).optional().describe('Words that must appear in any common name, scientific name, synonym or family'),
   ids: list(z.coerce.number().int().positive()).describe('Only these species, up to 50'),
+  group: list(z.enum(AnimalGroup)).describe('Fishes, mammals, jellyfishes and so on'),
+  extinct: flag.describe('Only species that no longer exist, or no longer in the wild'),
   water: list(Water),
   family: list(slug).describe('Family names, such as cichlidae'),
   order: list(slug).describe('Order names, such as characiformes'),
@@ -85,7 +88,7 @@ export const fishQuery = z.object({
 export type FishQuery = z.output<typeof fishQuery>;
 
 export const searchQuery = localeQuery.extend({
-  q: z.string().trim().min(2).max(100),
+  q: z.string().trim().min(1).max(100),
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 
@@ -114,6 +117,7 @@ export const image = z
     takenAt: z.string().nullable(),
     lifeStage: z.enum(LifeStage).nullable(),
     color: z.string().nullable().describe('Main color of a cutout, as #rrggbb. Null for photos'),
+    isDrawing: z.boolean().describe('True for drawings, such as the reconstruction of a prehistoric animal'),
   })
   .meta({ id: 'Image' });
 
@@ -127,6 +131,11 @@ export const fishCard = z
     scientificName: z.string(),
     names,
     family: familyRef,
+    group: z.enum(AnimalGroup),
+    lived: z
+      .object({ fromMa: z.number(), toMa: z.number() })
+      .nullable()
+      .describe('Prehistoric species only: first and last fossils, in millions of years ago'),
     waters: z.array(Water),
     bodyShape: z.enum(BodyShape).nullable(),
     climate: z.enum(Climate).nullable(),
@@ -140,7 +149,8 @@ export const fishCard = z
     iucn: z.enum(IucnCategory),
     suitability: z.enum(AquariumSuitability).nullable(),
     difficulty: z.enum(Difficulty).nullable(),
-    cutout: image.nullable().describe('Transparent photo of the fish. Null when no reliable one exists'),
+    cutout: image.nullable().describe('Transparent picture of the animal: a photo, or a reconstruction of a prehistoric species. Null when no reliable one exists'),
+    photo: image.nullable().describe('Best photo of a species without a cutout'),
   })
   .meta({ id: 'FishCard' });
 export type FishCard = z.output<typeof fishCard>;
@@ -213,6 +223,10 @@ export const fishDetail = z
         body: z.string(),
         sourceUrl: z.string().nullable(),
         license: z.string().nullable(),
+        original: z
+          .object({ provenance: z.enum(TextProvenance), locale: z.enum(['en', 'pt']), body: z.string() })
+          .nullable()
+          .describe('The text that a machine translation was made from'),
       }),
     ),
     habitats: z.array(z.object({ slug: z.string(), name: z.string() })),
@@ -275,6 +289,7 @@ export const fishDetail = z
         breedingDifficulty: z.enum(Difficulty).nullable(),
       })
       .nullable(),
+    legends: z.array(z.object({ slug: z.string(), names: z.object({ en: z.string(), pt: z.string() }) })).describe('Legends this animal may have inspired'),
     prices: z.array(price),
     notices: z.array(z.enum(NOTICES)).describe('Legal and safety warnings that apply to keeping or trading the species'),
     images: z.array(image).describe('Photos of live animals, for the gallery'),
@@ -285,7 +300,7 @@ export const fishDetail = z
       missingFields: z.array(z.string()),
       sourceUpdatedAt: z.string().nullable(),
     }),
-    externalIds: z.object({ fishbase: z.int().nullable(), gbif: z.int().nullable(), inaturalist: z.int().nullable(), worms: z.int().nullable(), wikidata: z.string().nullable() }),
+    externalIds: z.object({ fishbase: z.int().nullable(), sealifebase: z.int().nullable(), gbif: z.int().nullable(), inaturalist: z.int().nullable(), worms: z.int().nullable(), wikidata: z.string().nullable() }),
     updatedAt: z.string(),
   })
   .meta({ id: 'FishDetail' });

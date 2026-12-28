@@ -51,6 +51,27 @@ describe('GET /fish', () => {
     expect(body.data.map((fish: Card) => fish.scientificName)).toContain('Pterophyllum scalare');
   });
 
+  it('finds plurals and names with a hyphen', async () => {
+    const [sharks, clownfishes] = await Promise.all(['tubarões', 'peixes-palhaço'].map((q) => get('/fish/search').query({ q, locale: 'pt-BR' }).expect(200)));
+    expect(sharks!.body.data[0].names.pt).toMatch(/tubarão/i);
+    expect(clownfishes!.body.data[0].names.pt).toMatch(/peixe-palhaço/i);
+  });
+
+  it('separates the kinds of animal', async () => {
+    const { body } = await get('/fish?group=MAMMAL,JELLYFISH&perPage=100').expect(200);
+    pageOf(fishCard).parse(body);
+    expect(new Set(body.data.map((animal: Card) => animal.group))).toEqual(new Set(['MAMMAL', 'JELLYFISH']));
+    const { body: whale } = await get('/fish/search').query({ q: 'baleia azul', locale: 'pt-BR' }).expect(200);
+    expect(whale.data[0].scientificName).toBe('Balaenoptera musculus');
+  });
+
+  it('lists extinct animals with the time they lived', async () => {
+    const { body } = await get('/fish?extinct=true&perPage=100').expect(200);
+    const megalodon = body.data.find((animal: Card) => animal.scientificName === 'Otodus megalodon');
+    expect(megalodon.lived).toEqual({ fromMa: 23, toMa: 3.6 });
+    for (const animal of body.data as Card[]) expect(animal.lived !== null || ['EX', 'EW'].includes(animal.iucn)).toBe(true);
+  });
+
   it('sorts by observed price', async () => {
     const { body } = await get('/fish?sort=price&maxPrice=20&perPage=5').expect(200);
     expect(body.data.length).toBe(5);
@@ -271,5 +292,22 @@ describe('species management', () => {
       expect.arrayContaining(['scientificName', 'depthMinM']),
     );
     await send('post', '/fish').set(ADMIN).send({ ...fish, tempMinC: 30, tempMaxC: 20 }).expect(400);
+  });
+});
+
+describe('GET /legends', () => {
+  it('finds a legend by any of its names and never lists it among the species', async () => {
+    const { body } = await get('/legends').query({ q: 'cobra gra', locale: 'pt-BR' }).expect(200);
+    expect(body.data.map((legend: { slug: string }) => legend.slug)).toEqual(['boiuna']);
+    const { body: species } = await get('/fish/search').query({ q: 'kraken' }).expect(200);
+    expect(species.data.map((animal: Card) => animal.names.en)).not.toContain('Kraken');
+  });
+
+  it('tells the story in the language of the reader, with real animals and sources', async () => {
+    const { body } = await get('/legends/kraken?locale=pt-BR').expect(200);
+    expect(body.data.story).toMatch(/Noruega/);
+    expect(body.data.animals.map((animal: Card) => animal.scientificName)).toContain('Architeuthis dux');
+    expect(body.data.sources.length).toBeGreaterThan(0);
+    await get('/legends/nessuno').expect(404);
   });
 });

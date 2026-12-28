@@ -22,6 +22,7 @@ const MESSAGES = {
   SPECIES_NOT_FOUND: { en: 'Species not found.', pt: 'Espécie não encontrada.' },
   FAMILY_NOT_FOUND: { en: 'Family not found.', pt: 'Família não encontrada.' },
   HABITAT_NOT_FOUND: { en: 'Habitat not found.', pt: 'Habitat não encontrado.' },
+  LEGEND_NOT_FOUND: { en: 'Legend not found.', pt: 'Lenda não encontrada.' },
   SPECIES_EXISTS: {
     en: 'A species with this scientific name already exists.',
     pt: 'Já existe uma espécie com este nome científico.',

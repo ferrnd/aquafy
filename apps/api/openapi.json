@@ -49,6 +49,47 @@
             }
           },
           {
+            "name": "group",
+            "required": false,
+            "in": "query",
+            "description": "Fishes, mammals, jellyfishes and so on",
+            "schema": {
+              "description": "Fishes, mammals, jellyfishes and so on",
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FISH",
+                  "MAMMAL",
+                  "REPTILE",
+                  "AMPHIBIAN",
+                  "BIRD",
+                  "JELLYFISH",
+                  "CORAL",
+                  "MOLLUSC",
+                  "CRUSTACEAN",
+                  "ECHINODERM",
+                  "OTHER"
+                ]
+              }
+            }
+          },
+          {
+            "name": "extinct",
+            "required": false,
+            "in": "query",
+            "description": "Only species that no longer exist, or no longer in the wild",
+            "schema": {
+              "description": "Only species that no longer exist, or no longer in the wild",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
             "name": "water",
             "required": false,
             "in": "query",
@@ -770,7 +811,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "minLength": 2,
+              "minLength": 1,
               "maxLength": 100
             }
           },
@@ -957,6 +998,47 @@
                 "exclusiveMinimum": true,
                 "maximum": 9007199254740991
               }
+            }
+          },
+          {
+            "name": "group",
+            "required": false,
+            "in": "query",
+            "description": "Fishes, mammals, jellyfishes and so on",
+            "schema": {
+              "description": "Fishes, mammals, jellyfishes and so on",
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FISH",
+                  "MAMMAL",
+                  "REPTILE",
+                  "AMPHIBIAN",
+                  "BIRD",
+                  "JELLYFISH",
+                  "CORAL",
+                  "MOLLUSC",
+                  "CRUSTACEAN",
+                  "ECHINODERM",
+                  "OTHER"
+                ]
+              }
+            }
+          },
+          {
+            "name": "extinct",
+            "required": false,
+            "in": "query",
+            "description": "Only species that no longer exist, or no longer in the wild",
+            "schema": {
+              "description": "Only species that no longer exist, or no longer in the wild",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
             }
           },
           {
@@ -1499,6 +1581,47 @@
             }
           },
           {
+            "name": "group",
+            "required": false,
+            "in": "query",
+            "description": "Fishes, mammals, jellyfishes and so on",
+            "schema": {
+              "description": "Fishes, mammals, jellyfishes and so on",
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FISH",
+                  "MAMMAL",
+                  "REPTILE",
+                  "AMPHIBIAN",
+                  "BIRD",
+                  "JELLYFISH",
+                  "CORAL",
+                  "MOLLUSC",
+                  "CRUSTACEAN",
+                  "ECHINODERM",
+                  "OTHER"
+                ]
+              }
+            }
+          },
+          {
+            "name": "extinct",
+            "required": false,
+            "in": "query",
+            "description": "Only species that no longer exist, or no longer in the wild",
+            "schema": {
+              "description": "Only species that no longer exist, or no longer in the wild",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
             "name": "water",
             "required": false,
             "in": "query",
@@ -2018,6 +2141,47 @@
                 "exclusiveMinimum": true,
                 "maximum": 9007199254740991
               }
+            }
+          },
+          {
+            "name": "group",
+            "required": false,
+            "in": "query",
+            "description": "Fishes, mammals, jellyfishes and so on",
+            "schema": {
+              "description": "Fishes, mammals, jellyfishes and so on",
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FISH",
+                  "MAMMAL",
+                  "REPTILE",
+                  "AMPHIBIAN",
+                  "BIRD",
+                  "JELLYFISH",
+                  "CORAL",
+                  "MOLLUSC",
+                  "CRUSTACEAN",
+                  "ECHINODERM",
+                  "OTHER"
+                ]
+              }
+            }
+          },
+          {
+            "name": "extinct",
+            "required": false,
+            "in": "query",
+            "description": "Only species that no longer exist, or no longer in the wild",
+            "schema": {
+              "description": "Only species that no longer exist, or no longer in the wild",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
             }
           },
           {
@@ -2543,6 +2707,47 @@
             }
           },
           {
+            "name": "group",
+            "required": false,
+            "in": "query",
+            "description": "Fishes, mammals, jellyfishes and so on",
+            "schema": {
+              "description": "Fishes, mammals, jellyfishes and so on",
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FISH",
+                  "MAMMAL",
+                  "REPTILE",
+                  "AMPHIBIAN",
+                  "BIRD",
+                  "JELLYFISH",
+                  "CORAL",
+                  "MOLLUSC",
+                  "CRUSTACEAN",
+                  "ECHINODERM",
+                  "OTHER"
+                ]
+              }
+            }
+          },
+          {
+            "name": "extinct",
+            "required": false,
+            "in": "query",
+            "description": "Only species that no longer exist, or no longer in the wild",
+            "schema": {
+              "description": "Only species that no longer exist, or no longer in the wild",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
             "name": "water",
             "required": false,
             "in": "query",
@@ -3065,6 +3270,47 @@
             }
           },
           {
+            "name": "group",
+            "required": false,
+            "in": "query",
+            "description": "Fishes, mammals, jellyfishes and so on",
+            "schema": {
+              "description": "Fishes, mammals, jellyfishes and so on",
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FISH",
+                  "MAMMAL",
+                  "REPTILE",
+                  "AMPHIBIAN",
+                  "BIRD",
+                  "JELLYFISH",
+                  "CORAL",
+                  "MOLLUSC",
+                  "CRUSTACEAN",
+                  "ECHINODERM",
+                  "OTHER"
+                ]
+              }
+            }
+          },
+          {
+            "name": "extinct",
+            "required": false,
+            "in": "query",
+            "description": "Only species that no longer exist, or no longer in the wild",
+            "schema": {
+              "description": "Only species that no longer exist, or no longer in the wild",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
             "name": "water",
             "required": false,
             "in": "query",
@@ -3584,6 +3830,47 @@
                 "exclusiveMinimum": true,
                 "maximum": 9007199254740991
               }
+            }
+          },
+          {
+            "name": "group",
+            "required": false,
+            "in": "query",
+            "description": "Fishes, mammals, jellyfishes and so on",
+            "schema": {
+              "description": "Fishes, mammals, jellyfishes and so on",
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FISH",
+                  "MAMMAL",
+                  "REPTILE",
+                  "AMPHIBIAN",
+                  "BIRD",
+                  "JELLYFISH",
+                  "CORAL",
+                  "MOLLUSC",
+                  "CRUSTACEAN",
+                  "ECHINODERM",
+                  "OTHER"
+                ]
+              }
+            }
+          },
+          {
+            "name": "extinct",
+            "required": false,
+            "in": "query",
+            "description": "Only species that no longer exist, or no longer in the wild",
+            "schema": {
+              "description": "Only species that no longer exist, or no longer in the wild",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
             }
           },
           {
@@ -5343,6 +5630,138 @@
         ]
       }
     },
+    "/api/v1/legends": {
+      "get": {
+        "operationId": "LegendsController_list_v1",
+        "parameters": [
+          {
+            "name": "locale",
+            "required": false,
+            "in": "query",
+            "description": "Overrides the Accept-Language header",
+            "schema": {
+              "description": "Overrides the Accept-Language header",
+              "type": "string",
+              "enum": [
+                "en",
+                "pt",
+                "pt-BR"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Part of any of its names",
+            "schema": {
+              "description": "Part of any of its names",
+              "type": "string",
+              "maxLength": 60
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Legend"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Creatures of folklore, which are never listed among the species",
+        "tags": [
+          "Legends"
+        ]
+      }
+    },
+    "/api/v1/legends/{slug}": {
+      "get": {
+        "operationId": "LegendsController_read_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/LegendDetail"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "One legend, its possible origin and the animals behind it",
+        "tags": [
+          "Legends"
+        ]
+      }
+    },
     "/api/v1/quiz": {
       "get": {
         "operationId": "QuizController_questions_v1",
@@ -5653,6 +6072,40 @@
             ],
             "additionalProperties": false
           },
+          "group": {
+            "type": "string",
+            "enum": [
+              "FISH",
+              "MAMMAL",
+              "REPTILE",
+              "AMPHIBIAN",
+              "BIRD",
+              "JELLYFISH",
+              "CORAL",
+              "MOLLUSC",
+              "CRUSTACEAN",
+              "ECHINODERM",
+              "OTHER"
+            ]
+          },
+          "lived": {
+            "nullable": true,
+            "description": "Prehistoric species only: first and last fossils, in millions of years ago",
+            "type": "object",
+            "properties": {
+              "fromMa": {
+                "type": "number"
+              },
+              "toMa": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "fromMa",
+              "toMa"
+            ],
+            "additionalProperties": false
+          },
           "waters": {
             "type": "array",
             "items": {
@@ -5770,7 +6223,16 @@
           },
           "cutout": {
             "nullable": true,
-            "description": "Transparent photo of the fish. Null when no reliable one exists",
+            "description": "Transparent picture of the animal: a photo, or a reconstruction of a prehistoric species. Null when no reliable one exists",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Image"
+              }
+            ]
+          },
+          "photo": {
+            "nullable": true,
+            "description": "Best photo of a species without a cutout",
             "allOf": [
               {
                 "$ref": "#/components/schemas/Image"
@@ -5785,6 +6247,8 @@
           "scientificName",
           "names",
           "family",
+          "group",
+          "lived",
           "waters",
           "bodyShape",
           "climate",
@@ -5795,7 +6259,8 @@
           "iucn",
           "suitability",
           "difficulty",
-          "cutout"
+          "cutout",
+          "photo"
         ],
         "additionalProperties": false
       },
@@ -5861,6 +6326,10 @@
             "nullable": true,
             "description": "Main color of a cutout, as #rrggbb. Null for photos",
             "type": "string"
+          },
+          "isDrawing": {
+            "type": "boolean",
+            "description": "True for drawings, such as the reconstruction of a prehistoric animal"
           }
         },
         "required": [
@@ -5877,7 +6346,8 @@
           "longitude",
           "takenAt",
           "lifeStage",
-          "color"
+          "color",
+          "isDrawing"
         ],
         "additionalProperties": false
       },
@@ -6056,6 +6526,40 @@
             ],
             "additionalProperties": false
           },
+          "group": {
+            "type": "string",
+            "enum": [
+              "FISH",
+              "MAMMAL",
+              "REPTILE",
+              "AMPHIBIAN",
+              "BIRD",
+              "JELLYFISH",
+              "CORAL",
+              "MOLLUSC",
+              "CRUSTACEAN",
+              "ECHINODERM",
+              "OTHER"
+            ]
+          },
+          "lived": {
+            "nullable": true,
+            "description": "Prehistoric species only: first and last fossils, in millions of years ago",
+            "type": "object",
+            "properties": {
+              "fromMa": {
+                "type": "number"
+              },
+              "toMa": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "fromMa",
+              "toMa"
+            ],
+            "additionalProperties": false
+          },
           "waters": {
             "type": "array",
             "items": {
@@ -6173,7 +6677,16 @@
           },
           "cutout": {
             "nullable": true,
-            "description": "Transparent photo of the fish. Null when no reliable one exists",
+            "description": "Transparent picture of the animal: a photo, or a reconstruction of a prehistoric species. Null when no reliable one exists",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Image"
+              }
+            ]
+          },
+          "photo": {
+            "nullable": true,
+            "description": "Best photo of a species without a cutout",
             "allOf": [
               {
                 "$ref": "#/components/schemas/Image"
@@ -6481,6 +6994,7 @@
                     "EDITORIAL",
                     "WIKIPEDIA",
                     "FISHBASE",
+                    "SEALIFEBASE",
                     "MACHINE_TRANSLATION"
                   ]
                 },
@@ -6494,6 +7008,39 @@
                 "license": {
                   "nullable": true,
                   "type": "string"
+                },
+                "original": {
+                  "nullable": true,
+                  "description": "The text that a machine translation was made from",
+                  "type": "object",
+                  "properties": {
+                    "provenance": {
+                      "type": "string",
+                      "enum": [
+                        "EDITORIAL",
+                        "WIKIPEDIA",
+                        "FISHBASE",
+                        "SEALIFEBASE",
+                        "MACHINE_TRANSLATION"
+                      ]
+                    },
+                    "locale": {
+                      "type": "string",
+                      "enum": [
+                        "en",
+                        "pt"
+                      ]
+                    },
+                    "body": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "provenance",
+                    "locale",
+                    "body"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [
@@ -6502,7 +7049,8 @@
                 "provenance",
                 "body",
                 "sourceUrl",
-                "license"
+                "license",
+                "original"
               ],
               "additionalProperties": false
             }
@@ -6921,6 +7469,7 @@
                   "EDITORIAL",
                   "WIKIPEDIA",
                   "FISHBASE",
+                  "SEALIFEBASE",
                   "MACHINE_TRANSLATION"
                 ]
               },
@@ -7142,6 +7691,39 @@
             ],
             "additionalProperties": false
           },
+          "legends": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "names": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string"
+                    },
+                    "pt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "en",
+                    "pt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "slug",
+                "names"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Legends this animal may have inspired"
+          },
           "prices": {
             "type": "array",
             "items": {
@@ -7257,6 +7839,12 @@
                 "minimum": -9007199254740991,
                 "maximum": 9007199254740991
               },
+              "sealifebase": {
+                "nullable": true,
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
               "gbif": {
                 "nullable": true,
                 "type": "integer",
@@ -7282,6 +7870,7 @@
             },
             "required": [
               "fishbase",
+              "sealifebase",
               "gbif",
               "inaturalist",
               "worms",
@@ -7300,6 +7889,8 @@
           "scientificName",
           "names",
           "family",
+          "group",
+          "lived",
           "waters",
           "bodyShape",
           "climate",
@@ -7311,6 +7902,7 @@
           "suitability",
           "difficulty",
           "cutout",
+          "photo",
           "authorship",
           "taxonomy",
           "commonNames",
@@ -7339,6 +7931,7 @@
           "reproduction",
           "conservation",
           "aquarium",
+          "legends",
           "prices",
           "notices",
           "images",
@@ -7776,6 +8369,234 @@
         ],
         "additionalProperties": false
       },
+      "Legend": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "names": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "nullable": true,
+                "type": "string"
+              },
+              "pt": {
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "en",
+              "pt"
+            ],
+            "additionalProperties": false
+          },
+          "place": {
+            "type": "string"
+          },
+          "continent": {
+            "nullable": true,
+            "description": "Null for legends of the open sea",
+            "type": "string",
+            "enum": [
+              "AFRICA",
+              "ANTARCTICA",
+              "ASIA",
+              "EUROPE",
+              "NORTH_AMERICA",
+              "OCEANIA",
+              "SOUTH_AMERICA"
+            ]
+          },
+          "lead": {
+            "type": "string"
+          },
+          "image": {
+            "nullable": true,
+            "description": "Artwork about the legend, or a photo of the animal or object that its title names",
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "title": {
+                "type": "string"
+              },
+              "author": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "licenseUrl": {
+                "nullable": true,
+                "type": "string"
+              },
+              "sourceUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "width",
+              "height",
+              "title",
+              "author",
+              "license",
+              "licenseUrl",
+              "sourceUrl"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "slug",
+          "names",
+          "place",
+          "continent",
+          "lead",
+          "image"
+        ],
+        "additionalProperties": false
+      },
+      "LegendDetail": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "names": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "nullable": true,
+                "type": "string"
+              },
+              "pt": {
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "en",
+              "pt"
+            ],
+            "additionalProperties": false
+          },
+          "place": {
+            "type": "string"
+          },
+          "continent": {
+            "nullable": true,
+            "description": "Null for legends of the open sea",
+            "type": "string",
+            "enum": [
+              "AFRICA",
+              "ANTARCTICA",
+              "ASIA",
+              "EUROPE",
+              "NORTH_AMERICA",
+              "OCEANIA",
+              "SOUTH_AMERICA"
+            ]
+          },
+          "lead": {
+            "type": "string"
+          },
+          "image": {
+            "nullable": true,
+            "description": "Artwork about the legend, or a photo of the animal or object that its title names",
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "title": {
+                "type": "string"
+              },
+              "author": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "licenseUrl": {
+                "nullable": true,
+                "type": "string"
+              },
+              "sourceUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "width",
+              "height",
+              "title",
+              "author",
+              "license",
+              "licenseUrl",
+              "sourceUrl"
+            ],
+            "additionalProperties": false
+          },
+          "story": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string",
+            "description": "What may have started the legend"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "animals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FishCard"
+            },
+            "description": "Real animals behind the legend"
+          }
+        },
+        "required": [
+          "slug",
+          "names",
+          "place",
+          "continent",
+          "lead",
+          "image",
+          "story",
+          "origin",
+          "sources",
+          "animals"
+        ],
+        "additionalProperties": false
+      },
       "QuizQuestion": {
         "type": "object",
         "properties": {
@@ -7872,6 +8693,11 @@
                 "minimum": -9007199254740991,
                 "maximum": 9007199254740991
               },
+              "prehistoric": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
               "cutouts": {
                 "type": "integer",
                 "minimum": -9007199254740991,
@@ -7905,6 +8731,7 @@
               "countries",
               "photos",
               "speciesWithPhotos",
+              "prehistoric",
               "cutouts",
               "threatened",
               "references",
@@ -7912,6 +8739,28 @@
               "brazilianEndemic"
             ],
             "additionalProperties": false
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "key",
+                "count"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Species by kind of animal"
           },
           "water": {
             "type": "array",
@@ -8126,6 +8975,7 @@
         },
         "required": [
           "totals",
+          "groups",
           "water",
           "iucn",
           "climate",

@@ -14,6 +14,7 @@ import { GlossaryController } from './glossary/glossary.controller.js';
 import { HabitatsController } from './habitats/habitats.controller.js';
 import { HabitatsService } from './habitats/habitats.service.js';
 import { HealthController } from './health/health.controller.js';
+import { LegendsController } from './legends/legends.controller.js';
 import { QuizController } from './quiz/quiz.controller.js';
 import { QuizService } from './quiz/quiz.service.js';
 import { SourcesController } from './sources/sources.controller.js';
@@ -39,6 +40,7 @@ import { TaxonomyController } from './taxonomy/taxonomy.controller.js';
     CountriesController,
     CompatibilityController,
     GlossaryController,
+    LegendsController,
     QuizController,
     StatisticsController,
     SourcesController,

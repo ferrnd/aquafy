@@ -3,7 +3,7 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { ApiError, notFound } from '../common/errors.js';
 import { InjectPrisma } from '../common/prisma.js';
 import { paginate } from '../common/schemas.js';
-import { searchWords, toOrderBy, toWhere } from './fish.filters.js';
+import { cleanQuery, searchWords, toOrderBy, toWhere } from './fish.filters.js';
 import { CARD, DETAIL, toCard, toDetail } from './fish.mapper.js';
 import { fishFilters, type FishFilters, type FishInput, type FishQuery } from './fish.schemas.js';
 
@@ -52,15 +52,18 @@ export class FishService {
   async search(query: string, limit: number) {
     const terms = searchWords(query);
     if (!terms.length) return [];
-    const q = terms.join(' ');
+    const q = cleanQuery(query);
+    const start = terms.join(' ');
+    // Every name is close to one or two letters.
+    const spelling = q.length > 2 ? Prisma.sql`OR ${q} <% "searchText"` : Prisma.empty;
     const words = terms.map((word) => `%${word}%`);
     const rows = await this.prisma.$queryRaw<{ id: number }[]>`
       SELECT id
       FROM "FishSpecies"
-      WHERE "searchText" LIKE ALL (${words}) OR ${q} <% "searchText"
+      WHERE "searchText" LIKE ALL (${words}) ${spelling}
       ORDER BY
-        ('| ' || "searchText" || ' |') LIKE ${`%| ${q} |%`} DESC,
-        ('| ' || "searchText") LIKE ${`%| ${q}%`} DESC,
+        ('| ' || replace("searchText", '-', ' ') || ' |') LIKE ${`%| ${q} |%`} DESC,
+        ('| ' || replace("searchText", '-', ' ')) LIKE ${`%| ${start}%`} DESC,
         "searchText" LIKE ALL (${words}) DESC,
         word_similarity(${q}, "searchText") + popularity / 400.0 DESC,
         id

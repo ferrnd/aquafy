@@ -81,7 +81,7 @@ export class QuizService {
 
   async questions(level: (typeof LEVELS)[number], count: number): Promise<Question[]> {
     const ids = await this.prisma.fishSpecies.findMany({
-      where: { images: { some: { kind: 'PHOTO' } }, maxLengthCm: { not: null } },
+      where: { group: 'FISH', images: { some: { kind: 'PHOTO' } }, maxLengthCm: { not: null } },
       select: { id: true },
       orderBy: [{ popularity: 'desc' }, { id: 'asc' }],
       take: POOL[level],
