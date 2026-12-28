@@ -1,19 +1,21 @@
 import Image from 'next/image';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import { DepthDescent } from '@/components/depth-descent';
-import { FishArt } from '@/components/fish-art';
+import { FishArt, tintOf } from '@/components/fish-art';
 import { FishGrid } from '@/components/fish-card';
 import { HabitatTile } from '@/components/habitat-tile';
+import { ArrowIcon } from '@/components/icons';
 import { IucnBadge } from '@/components/iucn-badge';
+import { OpenWater } from '@/components/open-water';
 import { SearchBox } from '@/components/search-box';
 import { SectionHeading } from '@/components/section';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { api, data, type FishCard, type Habitat, type Page, type Statistics } from '@/lib/api';
-import { formatLength } from '@/lib/measure';
+import { describeSize } from '@/lib/measure';
 import { pageMetadata } from '@/lib/metadata';
 import { commonName } from '@/lib/names';
-import { SITE_PHOTOS } from '@/lib/site-photos';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -51,46 +53,40 @@ export default async function HomePage({ params }: Props) {
     list('featured=true&withCutout=true&perPage=8'),
     list('country=BR&native=true&water=FRESH&withCutout=true&perPage=4'),
     list('iucn=CR&withCutout=true&perPage=4'),
-    list('sort=recent&perPage=4'),
-    list('withCutout=true&perPage=10'),
+    list('sort=recent&perPage=6'),
+    list('withCutout=true&perPage=6'),
   ]);
-  const hero = SITE_PHOTOS['hero/sharks-and-jacks']!;
   const { totals } = statistics;
   const countOf = new Map(statistics.water.map((row) => [row.key, row.count]));
   const todayName = commonName(today, locale);
 
   return (
     <>
-      <section className="on-dark relative isolate flex min-h-[34rem] items-end bg-deep text-white lg:min-h-[44rem]">
-        <Image src="/hero/sharks-and-jacks.jpg" alt={t('heroAlt')} fill priority sizes="100vw" className="-z-20 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(3_18_28/0.92),rgb(3_18_28/0.62)_45%,rgb(3_18_28/0.12)_85%)]" />
-        <div className="wrap pt-40 pb-10 lg:pb-14">
-          <h1 className="max-w-4xl text-[clamp(2.6rem,6.5vw,5.25rem)] leading-[1.02]">{t('title')}</h1>
-          <p className="mt-5 max-w-xl text-lg text-white/90 md:text-xl">{t('lead', { count: totals.species })}</p>
-          <div className="mt-8 max-w-xl">
-            <SearchBox id="home-search" />
-          </div>
-          <p className="mt-10 text-sm text-white/80">
-            <a href={hero.sourceUrl} className="hover:underline">
-              {t('photoBy', { author: hero.author, license: hero.license })}
-            </a>
-          </p>
+      <OpenWater locale={locale}>
+        <h1 className="giant max-w-6xl">{t('title')}</h1>
+        <div className="mt-7 grid items-end gap-6 lg:grid-cols-[1fr_1.1fr] lg:pr-20">
+          <p className="max-w-xl text-lg font-medium md:text-xl">{t('lead', { count: totals.species })}</p>
+          <SearchBox id="home-search" />
         </div>
-      </section>
+      </OpenWater>
 
-      <section className="wrap grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-        <div className="grid aspect-[16/10] min-h-0 grid-rows-[minmax(0,1fr)] place-items-center rounded-[3px] bg-plate p-8 md:p-14">
-          <FishArt fish={today} sizes="(min-width: 1024px) 700px, 90vw" className="max-h-full" />
-        </div>
-        <div>
-          <h2 className="font-sans text-base font-semibold tracking-normal text-teal">{t('today')}</h2>
-          <p className="mt-2 font-serif text-4xl leading-tight font-medium text-balance md:text-5xl">{todayName ?? <em>{today.scientificName}</em>}</p>
-          {todayName && <p className="binomial mt-1 text-xl text-muted">{today.scientificName}</p>}
-          <p className="mt-5 text-lg">
+      <section className="wrap grid gap-4 py-16 md:grid-cols-2 md:py-24 lg:grid-cols-[1.5fr_1fr_1fr] lg:grid-rows-2">
+        <article className="tint panel group relative flex min-h-[30rem] flex-col overflow-hidden p-7 md:col-span-2 md:p-10 lg:col-span-1 lg:row-span-2" style={tintOf(today)}>
+          <h2 className="font-sans text-base leading-normal font-semibold tracking-normal [font-stretch:100%]">{t('today')}</h2>
+          <div className="grid min-h-48 flex-1 grid-rows-[minmax(0,1fr)] place-items-center py-8">
+            <FishArt fish={today} sizes="(min-width: 1024px) 640px, 90vw" className="max-h-80 transition-transform duration-700 ease-glide group-hover:-translate-x-4 group-hover:-rotate-2" />
+          </div>
+          <p className="title text-[clamp(2.25rem,4.4vw,4rem)] text-balance">
+            <Link href={`/fish/${today.slug}`} className="after:absolute after:inset-0">
+              {todayName ?? <em>{today.scientificName}</em>}
+            </Link>
+          </p>
+          <p className="mt-3 text-lg">
+            {todayName && <span className="binomial">{today.scientificName}. </span>}
             {[
               today.waters.length ? water(today.waters.join('+') as 'FRESH') : null,
               today.zone && zone(today.zone).toLowerCase(),
-              today.maxLengthCm && card('upTo', { length: formatLength(today.maxLengthCm, format.number) }),
+              describeSize(today, card, format.number),
             ]
               .filter(Boolean)
               .join(', ')}
@@ -98,40 +94,38 @@ export default async function HomePage({ params }: Props) {
           <div className="mt-4">
             <IucnBadge code={today.iucn} />
           </div>
-          <Link href={`/fish/${today.slug}`} className="button mt-7">
-            {t('readMore')}
-          </Link>
-        </div>
+        </article>
+        <LearnTile href="/quiz" name="quiz" text={t('learnQuiz')} className="on-light bg-signal" />
+        <LearnTile href="/compare" name="compare" text={t('learnCompare')} className="on-dark bg-cobalt" />
+        <LearnTile href="/aquarium" name="aquarium" text={t('learnAquarium')} className="on-dark bg-night md:col-span-2" photo />
       </section>
 
       <section className="wrap pb-16 md:pb-24">
-        <SectionHeading title={t('featured')} text={t('featuredText')} action={<Link href="/fish" className="text-link">{t('seeAll')}</Link>} />
+        <SectionHeading title={t('featured')} text={t('featuredText')} action={<Link href="/fish" className="button-quiet">{t('seeAll')}</Link>} />
         <FishGrid fish={featured} />
       </section>
 
-      <section className="bg-foam py-16 md:py-24">
-        <div className="wrap">
-          <SectionHeading title={t('waters')} text={t('watersText')} />
-          <ul className="grid gap-4 md:grid-cols-3">
-            {WATERS.map(([key, photo]) => (
-              <li key={key} className="on-dark group relative isolate flex min-h-56 items-end overflow-hidden rounded-[3px] bg-deep p-5 text-white md:min-h-96">
-                <Image src={`/habitats/${photo}.jpg`} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="-z-20 object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(3_18_28/0.88),transparent_70%)]" />
-                <Link href={`/fish?water=${key}`} className="after:absolute after:inset-0">
-                  <span className="block font-serif text-3xl">{water(key)}</span>
-                  <span className="mt-1 block text-white/90">{card('species', { count: countOf.get(key) ?? 0 })}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="wrap pb-16 md:pb-24">
+        <SectionHeading title={t('waters')} text={t('watersText')} />
+        <ul className="shutters max-md:flex-col">
+          {WATERS.map(([key, photo]) => (
+            <li key={key} className="on-dark panel relative isolate flex min-h-52 items-end overflow-hidden bg-night p-6 text-ink md:min-h-[30rem]">
+              <Image src={`/habitats/${photo}.jpg`} alt="" fill sizes="(min-width: 768px) 60vw, 100vw" className="-z-20 object-cover" />
+              <div className="scrim" />
+              <Link href={`/fish?water=${key}`} className="after:absolute after:inset-0">
+                <span className="title block text-3xl lg:text-4xl">{water(key)}</span>
+                <span className="mt-1 block">{card('species', { count: countOf.get(key) ?? 0 })}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="wrap py-16 md:py-24">
-        <SectionHeading title={t('habitats')} action={<Link href="/habitats" className="text-link">{t('allHabitats')}</Link>} />
-        <ul className="grid gap-x-4 gap-y-8 xs:grid-cols-2 lg:grid-cols-3">
-          {HOME_HABITATS.flatMap((slug) => habitats.filter((habitat) => habitat.slug === slug)).map((habitat) => (
-            <li key={habitat.slug}>
+      <section className="wrap pb-16 md:pb-24">
+        <SectionHeading title={t('habitats')} action={<Link href="/habitats" className="button-quiet">{t('allHabitats')}</Link>} />
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {HOME_HABITATS.flatMap((slug) => habitats.filter((habitat) => habitat.slug === slug)).map((habitat, index) => (
+            <li key={habitat.slug} className={`rise ${index === 0 || index === 5 ? 'lg:col-span-2' : ''}`}>
               <HabitatTile habitat={habitat} />
             </li>
           ))}
@@ -144,90 +138,74 @@ export default async function HomePage({ params }: Props) {
         <SectionHeading
           title={t('brazil')}
           text={t('brazilText', { count: totals.brazilian, endemic: totals.brazilianEndemic })}
-          action={<Link href="/fish?country=BR&native=true" className="text-link">{t('brazilLink')}</Link>}
+          action={<Link href="/fish?country=BR&native=true" className="button-quiet">{t('brazilLink')}</Link>}
         />
         <FishGrid fish={brazilian} />
       </section>
 
-      <section className="border-t border-line">
-        <div className="wrap py-16 md:py-24">
-          <SectionHeading
-            title={t('conservation', { count: totals.threatened })}
-            text={t('conservationText')}
-            action={<Link href="/conservation" className="text-link">{t('conservationLink')}</Link>}
-          />
-          <h3 className="mb-6 text-2xl">{t('threatened')}</h3>
-          <FishGrid fish={threatened} heading="h4" />
-        </div>
+      <section className="wrap pb-16 md:pb-24">
+        <SectionHeading
+          title={t('conservation', { count: totals.threatened })}
+          text={t('conservationText')}
+          action={<Link href="/conservation" className="button-quiet">{t('conservationLink')}</Link>}
+        />
+        <h3 className="mb-6 text-2xl">{t('threatened')}</h3>
+        <FishGrid fish={threatened} heading="h4" />
       </section>
 
-      <section className="bg-foam py-16 md:py-24">
-        <div className="wrap grid gap-14 lg:grid-cols-[1.6fr_1fr]">
-          <div>
-            <SectionHeading title={t('recent')} action={<Link href="/fish?sort=recent" className="text-link">{t('seeAll')}</Link>} />
-            <ul className="divide-y divide-line border-y border-line">
-              {recent.map((fish) => (
-                <li key={fish.id} className="relative flex items-center gap-5 py-4 hover:bg-white">
-                  <span className="grid h-16 w-28 shrink-0 place-items-center">
-                    <FishArt fish={fish} sizes="112px" decorative className="max-h-16" />
-                  </span>
-                  <span className="min-w-0">
-                    <Link href={`/fish/${fish.slug}`} className="font-serif text-xl after:absolute after:inset-0">
-                      {commonName(fish, locale) ?? <em>{fish.scientificName}</em>}
-                    </Link>
-                    <span className="block text-muted">
-                      {commonName(fish, locale) && <span className="binomial">{fish.scientificName}, </span>}
-                      {fish.family.name}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <SectionHeading title={t('popular')} />
-            <ol className="space-y-1">
-              {popular.map((fish) => (
-                <li key={fish.id} className="relative flex items-center gap-4 py-1.5 hover:bg-white">
-                  <span className="grid h-9 w-16 shrink-0 place-items-center">
-                    <FishArt fish={fish} sizes="64px" decorative className="max-h-9" />
-                  </span>
-                  <Link href={`/fish/${fish.slug}`} className="after:absolute after:inset-0">
-                    {commonName(fish, locale) ?? fish.scientificName}
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section className="wrap py-16 md:py-24">
-        <h2 className="text-3xl md:text-4xl">{t('learn')}</h2>
-        <ul className="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-3">
-          {(
-            [
-              ['/quiz', 'quiz', 'learnQuiz'],
-              ['/compare', 'compare', 'learnCompare'],
-              ['/aquarium', 'aquarium', 'learnAquarium'],
-            ] as const
-          ).map(([href, name, text]) => (
-            <LearnLink key={href} href={href} name={name} text={t(text)} />
-          ))}
-        </ul>
+      <section className="wrap grid gap-4 pb-16 md:pb-24 lg:grid-cols-2">
+        <FishList title={t('popular')} fish={popular} locale={locale} />
+        <FishList title={t('recent')} fish={recent} locale={locale} action={<Link href="/fish?sort=recent" className="text-link">{t('seeAll')}</Link>} />
       </section>
     </>
   );
 }
 
-async function LearnLink({ href, name, text }: { href: string; name: 'quiz' | 'compare' | 'aquarium'; text: string }) {
+function FishList({ title, fish, locale, action }: { title: string; fish: FishCard[]; locale: AppLocale; action?: ReactNode }) {
+  return (
+    <div className="panel bg-plate p-6 md:p-8">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6">
+        <h2 className="text-3xl">{title}</h2>
+        {action}
+      </div>
+      <ol>
+        {fish.map((item) => (
+          <li key={item.id} className="relative -mx-3 flex items-center gap-4 rounded-2xl px-3 py-2 transition-colors hover:bg-foam">
+            <span className="tint grid h-14 w-24 shrink-0 place-items-center rounded-2xl p-2" style={tintOf(item)}>
+              <FishArt fish={item} sizes="96px" decorative className="max-h-10" />
+            </span>
+            <span className="min-w-0">
+              <Link href={`/fish/${item.slug}`} className="font-semibold after:absolute after:inset-0">
+                {commonName(item, locale) ?? <em>{item.scientificName}</em>}
+              </Link>
+              <span className="block text-[0.95rem] text-muted">{commonName(item, locale) ? <span className="binomial">{item.scientificName}</span> : item.family.name}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+async function LearnTile({ href, name, text, className, photo = false }: { href: string; name: 'quiz' | 'compare' | 'aquarium'; text: string; className: string; photo?: boolean }) {
   const nav = await getTranslations('nav');
   return (
-    <li className="group relative border-t-2 border-deep pt-4">
-      <Link href={href} className="font-serif text-2xl after:absolute after:inset-0 group-hover:text-teal">
-        {nav(name)}
-      </Link>
-      <p className="mt-2 text-muted">{text}</p>
-    </li>
+    <article className={`panel group relative isolate flex min-h-60 flex-col justify-between gap-10 overflow-hidden p-7 text-ink ${className}`}>
+      {photo && (
+        <>
+          <Image src="/hero/aquarium.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="-z-20 object-cover transition-transform duration-700 ease-glide group-hover:scale-105" />
+          <div className="scrim" />
+        </>
+      )}
+      <ArrowIcon className="ml-auto transition-transform duration-300 ease-glide group-hover:translate-x-1.5" width="32" height="32" />
+      <div>
+        <h2 className="text-3xl md:text-4xl">
+          <Link href={href} className="after:absolute after:inset-0">
+            {nav(name)}
+          </Link>
+        </h2>
+        <p className="mt-2 max-w-md leading-snug">{text}</p>
+      </div>
+    </article>
   );
 }

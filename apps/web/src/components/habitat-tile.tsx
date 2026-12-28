@@ -6,16 +6,17 @@ import type { Habitat } from '@/lib/api';
 export function HabitatTile({ habitat, heading: Heading = 'h3' }: { habitat: Habitat; heading?: 'h2' | 'h3' }) {
   const t = useTranslations('card');
   return (
-    <article className="group relative">
-      <div className="relative aspect-[3/2] overflow-hidden rounded-[3px] bg-foam">
-        <Image src={`/habitats/${habitat.slug}.jpg`} alt="" fill sizes="(min-width: 1024px) 400px, (min-width: 416px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-      </div>
-      <Heading className="mt-3 text-2xl">
-        <Link href={`/habitats/${habitat.slug}`} className="after:absolute after:inset-0 group-hover:text-teal">
+    <article className="on-dark panel group relative isolate flex h-full min-h-60 items-end overflow-hidden bg-night p-6 text-ink md:min-h-80">
+      <Image src={`/habitats/${habitat.slug}.jpg`} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="-z-20 object-cover transition-transform duration-700 ease-glide group-hover:scale-105" />
+      <div className="scrim" />
+      <div>
+      <Heading className="text-2xl md:text-3xl">
+        <Link href={`/habitats/${habitat.slug}`} className="after:absolute after:inset-0">
           {habitat.name}
         </Link>
       </Heading>
-      <p className="text-muted">{t('species', { count: habitat.speciesCount })}</p>
+      <p className="mt-1">{t('species', { count: habitat.speciesCount })}</p>
+      </div>
     </article>
   );
 }
