@@ -1,9 +1,15 @@
 # Proposes transparent cutouts from openly licensed photos. The result is an
-# artifact for a person to review, never a commit.
+# artifact to be reviewed, never a commit.
 name: Cutouts
 
 on:
   workflow_dispatch:
+    inputs:
+      list:
+        description: New candidates, or the approved picks again
+        type: choice
+        options: [candidates.json, picks.txt]
+        default: candidates.json
 
 permissions:
   contents: read
@@ -26,7 +32,7 @@ jobs:
           cache-dependency-path: apps/importer/cutouts/requirements.txt
       - run: pip install -r apps/importer/cutouts/requirements.txt
       - run: curl --fail --location --retry 3 --output model.onnx "$MODEL"
-      - run: python apps/importer/cutouts/segment.py apps/importer/cutouts/candidates.json model.onnx out ${{ matrix.shard }} 12
+      - run: python apps/importer/cutouts/segment.py apps/importer/cutouts/${{ inputs.list }} model.onnx out ${{ matrix.shard }} 12
       - uses: actions/upload-artifact@v5
         with:
           name: cutouts-${{ matrix.shard }}

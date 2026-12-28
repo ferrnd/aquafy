@@ -1,10 +1,10 @@
 """Separates fishes from the background of openly licensed photos.
 
-python segment.py <candidates.json> <model.onnx> <output folder> [shard] [shards]
+python segment.py <candidates.json or picks.txt> <model.onnx> <output folder> [shard] [shards]
 
-Writes one transparent PNG per usable photo, contact sheets with the best three
-of each species and scores.json. Nothing is published from here: a person picks
-the cutouts from the sheets and records them in editorial/cutouts.json.
+Writes one transparent WebP per usable photo, contact sheets with the best three
+of each species and scores.json. Nothing is published from here: the approved
+cutouts are recorded in picks.txt. Passing picks.txt redoes the approved ones.
 """
 
 import json
@@ -21,18 +21,27 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 SIDE = 1024
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 DEVIATION = np.array([0.229, 0.224, 0.225], np.float32)
-WIDTH = 640
+WIDTH = 1000
 CELL = (190, 120)
 
 
+def read_list(source):
+    if source.suffix == ".json":
+        return json.loads(source.read_text("utf8"))
+    lines = [line.split("|") for line in source.read_text("utf8").splitlines() if line.strip() and not line.startswith("#")]
+    return [{"scientificName": name, "photos": [url]} for name, url, *_ in lines]
+
+
 def download(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "species-data-importer/0.1"})
+    # iNaturalist keeps a larger file next to the one the site shows.
+    address = url.replace("/large.", "/original.") if "inaturalist" in url else url
+    request = urllib.request.Request(address, headers={"User-Agent": "species-data-importer/0.1"})
     for _ in range(3):
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 photo = Image.open(BytesIO(response.read()))
                 photo = ImageOps.exif_transpose(photo).convert("RGB")
-                photo.thumbnail((1280, 1280), Image.LANCZOS)
+                photo.thumbnail((2048, 2048), Image.LANCZOS)
                 return photo
         except Exception as error:
             failure = error
@@ -134,7 +143,7 @@ def main():
     shard, shards = (int(value) for value in (sys.argv[4:6] or (0, 1)))
     target.mkdir(parents=True, exist_ok=True)
     session = onnxruntime.InferenceSession(model, providers=["CPUExecutionProvider"])
-    species = json.loads(source.read_text("utf8"))[shard::shards]
+    species = read_list(source)[shard::shards]
     scores, rows = {}, []
     with ThreadPoolExecutor(8) as pool:
         downloads = pool.map(lambda item: [download(url) for url in item["photos"]], species, buffersize=6) \
@@ -146,9 +155,7 @@ def main():
                 if not result:
                     continue
                 image, quality = result
-                image.quantize(256, Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG).save(
-                    target / f"{name.lower().replace(' ', '-')}-{number}.png", optimize=True
-                )
+                image.save(target / f"{name.lower().replace(' ', '-')}-{number}.webp", quality=92)
                 scores[f"{name}|{number}"] = {**quality, "url": item["photos"][number]}
                 options.append((quality["score"], number, image))
             options.sort(key=lambda option: -option[0])
