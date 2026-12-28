@@ -14,7 +14,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://inaturalist-open-data.s3.amazonaws.com https://upload.wikimedia.org",
+  "img-src 'self' data: https://inaturalist-open-data.s3.amazonaws.com https://upload.wikimedia.org https://thumb.wikimedia.org",
   `connect-src 'self' ${apiUrl}${isDevelopment ? ' ws:' : ''}`,
   "object-src 'none'",
   "base-uri 'self'",
