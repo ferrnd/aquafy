@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- **692 aquatic animals other than fishes** from SeaLifeBase: whales, dolphins, turtles, jellyfishes, octopuses, crabs, corals and more, with a filter for each group and in-depth profiles of 20 of them
+- **25 prehistoric animals**, among them the megalodon, with the time they lived, estimated sizes and credited reconstructions
+- **Legends of the water**: 25 creatures of folklore, from the Kraken to Iara and the Boto, with the real animals that may be behind each one
+- **A size bar** on species pages. Dragging it makes the animal grow beside a person, from its usual size to the record
+- **Results while typing**, in the catalogue and in the header, from the first letter
+- **Portuguese version of the FishBase notes**, made by an open translation model, labelled as automatic and refused when a number or a scientific name is lost
+- `group`, `extinct` and `lived` in the API, `GET /legends`, and `isDrawing` for pictures that are not photos
 - **Dark theme.** The site follows the system until the reader picks a theme in the header, and remembers the choice
 - **A new visual identity** taken from the blue tang, *Paracanthurus hepatus*: cobalt, black and yellow, wide type, rounded panels, and plates tinted with the color of each fish
 - **A home page that opens as an aquarium**, with real cutouts swimming in CSS, a pause control, and a still version for people who prefer less motion
@@ -15,6 +22,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Species pages moved from `/fish` to `/species`. The old addresses redirect
+- Every page fits screens from 280 to 3,440 pixels wide
 - Fishes are drawn at their common length, or at the length at maturity, beside a person standing on squares of a known size. They used to be drawn at the record, which made most large species look twice their usual size. The record is still shown, and marked as such
 - Small fishes are compared with a bank card instead of a hand
 - 1,149 of the 1,180 cutouts were made again from larger photos, in full color, with more complete fins and cleaner edges. All of them moved from palette PNG to WebP with transparency

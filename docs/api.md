@@ -12,9 +12,10 @@ Base address: `http://localhost:4000/api/v1`. The interactive documentation is a
 | `GET /fish/{id}/related` | Closest relatives in the catalogue |
 | `GET /fish/predators/{id}` | Recorded predators and prey |
 | `GET /fish/compare?ids=1,2` | Full records of two to four species |
-| `GET /fish/random`, `/fish/today`, `/fish/featured` | One random species, the fish of the day, species with an in-depth profile |
+| `GET /fish/random`, `/fish/today`, `/fish/featured` | One random species, the animal of the day, species with an in-depth profile |
 | `GET /fish/endangered`, `/fish/freshwater`, `/fish/saltwater`, `/fish/aquarium` | Ready-made lists. They accept the same filters as `/fish` |
 | `GET /fish/habitats`, `GET /habitats`, `GET /habitats/{slug}` | Habitats with their number of species |
+| `GET /legends?q=`, `/legends/{slug}` | Creatures of folklore, with the real animals that may be behind them |
 | `GET /families`, `/families/{name}`, `/orders`, `/countries` | Taxonomy and places |
 | `GET /compatibility?ids=1,2&volume=200` | Whether two to eight species could share a tank, with reasons |
 | `GET /quiz?level=easy&count=10` | A new round of questions |

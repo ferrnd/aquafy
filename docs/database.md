@@ -31,17 +31,21 @@ erDiagram
   FishSpecies ||--o{ SpeciesImage : "is shown in"
   FishSpecies ||--o{ SpeciesReference : cites
   Reference ||--o{ SpeciesReference : ""
+  Legend ||--o{ LegendSpecies : "may come from"
+  FishSpecies ||--o{ LegendSpecies : ""
 ```
 
-`HabitatTranslation`, `GlossaryTerm`, `GlossaryTranslation` and `DataSource` complete the 30 tables.
+`HabitatTranslation`, `GlossaryTerm`, `GlossaryTranslation` and `DataSource` complete the 32 tables.
 
 ## Rules worth knowing
 
-- **Ids**: imported species keep their FishBase code. Species created through the API start at 10,000,000.
+- **Ids**: imported fishes keep their FishBase code. Animals of SeaLifeBase have its code plus 5,000,000, and prehistoric ones start at 9,000,000. Species created through the API start at 10,000,000.
+- **Every aquatic animal is a row of `FishSpecies`**, whose name dates from version 1.0. `group` tells fishes, mammals, jellyfishes and the others apart, and `livedFromMa` and `livedToMa` exist only for prehistoric species.
+- **Legends are not species.** They have a table of their own and never appear in lists or counts of species.
 - **No duplicates**: `scientificName` and `slug` are unique, and synonyms point to the accepted species.
 - **Unknown values are null.** `missingFields` lists what is missing, `completeness` goes from 0 to 100, and `confidence` is `LOW`, `MEDIUM` or `HIGH`, from the completeness and the number of cited works.
 - **Prices** always carry currency, region, date, shop and address. A check constraint keeps `min` at or below `max`.
-- **Images** always carry author, license and address of the original. A cutout has the kind `CUTOUT`, and a photo has the kind `PHOTO`.
+- **Images** always carry author, license and address of the original. A cutout has the kind `CUTOUT`, and a photo has the kind `PHOTO`. `isDrawing` marks drawings and reconstructions.
 - **Search** uses `searchText`, a lowercase column without accents that joins names, synonyms and family, with a trigram index.
 
 ## Migrations

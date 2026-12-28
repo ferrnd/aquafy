@@ -5,7 +5,7 @@ Aquafy is a monorepo with four npm workspaces. Data flows in one direction, from
 ```mermaid
 flowchart LR
   subgraph Sources
-    FB[FishBase]
+    FB[FishBase and SeaLifeBase]
     WD[Wikidata]
     WP[Wikipedia]
     IN[iNaturalist]
@@ -23,7 +23,7 @@ flowchart LR
 
 ## Parts
 
-**`apps/importer`** downloads the sources, joins them by FishBase id and scientific name, and writes a compressed snapshot. It runs on demand, never while someone is reading the site.
+**`apps/importer`** downloads the sources, joins them by species code and scientific name, and writes a compressed snapshot. It runs on demand, never while someone is reading the site.
 
 **`packages/database`** owns the Prisma schema, the migrations, the snapshot and the seed. The API and the importer share its types.
 
@@ -39,7 +39,7 @@ Cloning the repository is enough to run the whole product, tests always see the 
 
 ### Species ids come from FishBase
 
-`FishSpecies.id` is the FishBase species code, so repeated imports update the same row and two names of one species cannot create two records. Species created through the API start at 10,000,000. The scientific name and the slug are unique as well.
+`FishSpecies.id` is the FishBase species code, so repeated imports update the same row and two names of one species cannot create two records. SeaLifeBase counts from 1 as well, so its codes are moved up by 5,000,000. Species created through the API start at 10,000,000. The scientific name and the slug are unique as well.
 
 ### Unknown is a value
 
@@ -51,7 +51,7 @@ Names, synonyms and family are normalized into one text column with a trigram in
 
 ### Pages are built on the first visit
 
-Building 72,000 pages in advance would make every deployment slow. Species, family and habitat pages are rendered when first requested and cached for an hour. Catalogue, comparison and aquarium pages depend on the query, so they are rendered on each request while the API answers behind them are cached.
+Building 73,000 pages in advance would make every deployment slow. Species, family and habitat pages are rendered when first requested and cached for an hour. Catalogue, comparison and aquarium pages depend on the query, so they are rendered on each request while the API answers behind them are cached.
 
 ### Types come from the contract
 
@@ -61,9 +61,13 @@ The API schemas are written once in Zod. They validate requests, produce the Ope
 
 Every color token holds a light and a dark value with `light-dark()`, and `color-scheme` picks one, for the page or for a part of it. Pages are cached, so the server cannot know the theme of the reader: a small script in the head sets it before the first paint. Animations are CSS too, and stop for people who prefer less motion.
 
+### Translations are made once and stored
+
+The Portuguese version of 60,000 notes comes from a model that runs in GitHub Actions, not when a page opens. The result is a file in the repository, keyed by a hash of the English text: a note that changes loses its translation instead of keeping a wrong one.
+
 ### Cutouts are checked one by one
 
-A segmentation model proposes cutouts from openly licensed photos, and nothing is published without being looked at: cropped fins, hands, drawings, a second fish or false colors are rejected. The approved list is in the repository with author, license and address of the original photo.
+A segmentation model proposes cutouts from openly licensed photos, and nothing is published without being looked at: cropped fins, hands, a second animal or false colors are rejected. The approved list is in the repository with author, license and address of the original photo.
 
 ## Growth
 

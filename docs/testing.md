@@ -36,7 +36,7 @@ Set `INTERNAL_API_KEY` in `.env`, or the tests can reach the rate limit. `E2E_UR
 Each page is checked for:
 
 - status, language, a single main heading, title and `hreflang` links
-- no sideways scrolling and no errors in the console
+- no sideways scrolling and no errors in the console, in both themes
 - the WCAG 2.2 A and AA rules that axe can verify
 
 Automated rules find only part of the accessibility problems. Keyboard use and screen readers still need a person.
