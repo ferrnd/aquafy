@@ -33,12 +33,12 @@ def read_photos():
     names = {row["id"]: row["scientificName"] for row in read_table("FishSpecies")}
     drawings = json.loads((HERE.parent / "editorial/artwork.json").read_text(encoding="utf-8"))
     return {
-        work["url"]: {**work, "accepted": work["scientificName"], "sourceName": "Wikimedia Commons", "isDrawing": not work.get("isFossil")}
-        for work in drawings
-    } | {
-        row["url"]: {**row, "accepted": names[row["speciesId"]]}
+        row["url"]: {**row, "accepted": names[row["speciesId"]], "isDrawing": False}
         for row in read_table("SpeciesImage")
         if row["kind"] == "PHOTO"
+    } | {
+        work["url"]: {**work, "accepted": work["scientificName"], "sourceName": work.get("sourceName", "Wikimedia Commons"), "isDrawing": not work.get("isFossil")}
+        for work in drawings
     }
 
 
