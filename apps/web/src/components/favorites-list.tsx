@@ -52,7 +52,7 @@ export function FavoritesList() {
       <div className="max-w-md">
         <h2 className="text-2xl">{t('empty')}</h2>
         <p className="mt-2 text-muted">{t('emptyText')}</p>
-        <Link href="/fish" className="button mt-6">
+        <Link href="/species" className="button mt-6">
           {t('browse')}
         </Link>
       </div>

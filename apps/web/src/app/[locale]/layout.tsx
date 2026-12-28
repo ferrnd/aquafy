@@ -64,7 +64,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             glossary,
             statistics,
             errors,
-            fish: { gallery: fish.gallery, share: fish.share, copied: fish.copied, nav: fish.nav },
+            fish: { gallery: fish.gallery, share: fish.share, copied: fish.copied, nav: fish.nav, body: fish.body },
             enums: { iucn: enums.iucn, water: enums.water, bodyShape: enums.bodyShape },
           }}
         >

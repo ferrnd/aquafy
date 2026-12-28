@@ -91,7 +91,7 @@ export default async function AquariumPage({ params, searchParams }: Props) {
               title={t(title)}
               text={t(text)}
               action={
-                <Link href={`/fish?${filter}`} className="button-quiet">
+                <Link href={`/species?${filter}`} className="button-quiet">
                   {t('more')}
                 </Link>
               }

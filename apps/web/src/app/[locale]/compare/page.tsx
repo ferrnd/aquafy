@@ -104,7 +104,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
                     </th>
                     {fishes.map((fish) => (
                       <th key={fish.id} scope="col" className="px-3 pb-3 font-normal">
-                        <Link href={`/fish/${fish.slug}`} className="title text-xl leading-tight hover:text-accent">
+                        <Link href={`/species/${fish.slug}`} className="title text-xl leading-tight hover:text-accent">
                           {displayName(fish, locale)}
                         </Link>
                         {commonName(fish, locale) && <span className="binomial block text-muted">{fish.scientificName}</span>}

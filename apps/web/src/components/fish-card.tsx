@@ -1,13 +1,14 @@
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { FishCard as Fish } from '@/lib/client-api';
-import { describeSize, formatLength, isCurled, scaleBar, widthPerLength } from '@/lib/measure';
+import { describeSize, formatLength, isCurled, pictureKind, scaleBar, widthPerLength } from '@/lib/measure';
 import { commonName } from '@/lib/names';
 import { FavoriteButton } from './favorite-button';
 import { FishArt, tintOf } from './fish-art';
-import { IucnBadge } from './iucn-badge';
+import { StatusBadge } from './iucn-badge';
+import { Photo } from './photo';
 
-/** A plate in the color of the fish: cutout, scale bar with the real size, names and status. */
+/** A plate in the color of the animal: cutout with its real size, or a photo, then names and status. */
 export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { fish: Fish; priority?: boolean; heading?: 'h2' | 'h3' | 'h4' }) {
   const t = useTranslations('card');
   const water = useTranslations('enums.water');
@@ -16,9 +17,23 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
   const name = commonName(fish, locale);
   const ratio = (fish.cutout?.width ?? 0) / (fish.cutout?.height ?? 1);
   const bar = fish.typicalLength && ratio && !isCurled(fish) ? scaleBar(fish.typicalLength.cm) : null;
+  const picture = pictureKind(fish);
 
   return (
     <article className="group relative flex h-full flex-col">
+      {fish.photo ? (
+        <div className="on-dark panel relative isolate aspect-[4/3] overflow-hidden bg-night text-ink">
+          <Photo
+            src={fish.photo.url}
+            alt={t('photoAlt', { name: name ?? fish.scientificName, author: fish.photo.author })}
+            fill
+            priority={priority}
+            sizes="(min-width: 1280px) 320px, (min-width: 640px) 33vw, 90vw"
+            className="-z-20 object-cover transition-transform duration-700 ease-glide group-hover:scale-105"
+          />
+          <p className="absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-black/70 to-transparent px-4 pt-8 pb-2.5 text-[0.8rem]">{t('credit', { author: fish.photo.author, license: fish.photo.license })}</p>
+        </div>
+      ) : (
       <div className="tint panel relative grid aspect-[4/3] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden px-6 pt-11 pb-10" style={tintOf(fish)}>
         <div className="@container-size relative grid h-full min-h-0 w-full grid-rows-[minmax(0,1fr)] place-items-center">
           <FishArt
@@ -35,11 +50,13 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
             </div>
           )}
         </div>
-        {!fish.cutout && <p className="absolute right-3 bottom-3 left-3 text-center text-[0.8rem]">{t('illustration')}</p>}
+        {!fish.cutout && <p className="absolute right-3 bottom-3 left-3 text-center text-[0.8rem]">{t(fish.group === 'FISH' ? 'illustration' : 'noPicture')}</p>}
+        {picture && <p className="absolute right-4 bottom-3 text-[0.8rem]">{t(picture)}</p>}
       </div>
+      )}
       <div className="flex flex-1 flex-col px-1 pt-4">
         <Heading className="text-xl leading-tight">
-          <Link href={`/fish/${fish.slug}`} className="transition-colors after:absolute after:inset-0 group-hover:text-accent">
+          <Link href={`/species/${fish.slug}`} className="transition-colors after:absolute after:inset-0 group-hover:text-accent">
             {name ?? <em>{fish.scientificName}</em>}
           </Link>
         </Heading>
@@ -49,7 +66,7 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
           {describeSize(fish, t, format)}
         </p>
         <div className="mt-auto pt-3">
-          <IucnBadge code={fish.iucn} />
+          <StatusBadge fish={fish} />
         </div>
       </div>
       <FavoriteButton id={fish.id} name={name ?? fish.scientificName} className="absolute top-2 right-2" />

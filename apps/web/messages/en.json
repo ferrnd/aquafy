@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Aquafy, the encyclopedia of fishes",
-    "description": "Over 35,000 fish species with photos, distribution, diet, conservation status and aquarium care, in English and Portuguese."
+    "title": "Aquafy, the encyclopedia of aquatic life",
+    "description": "More than 36,000 species of fishes, whales, jellyfishes and other aquatic animals with photos, distribution, diet and conservation, in English and Portuguese."
   },
   "nav": {
     "dark": "Dark mode",
@@ -17,17 +17,18 @@
     "quiz": "Quiz",
     "statistics": "Statistics",
     "favorites": "Favorites",
-    "random": "Random fish",
+    "random": "Random species",
     "about": "About the data",
     "api": "API documentation",
     "menu": "Menu",
     "close": "Close",
     "skip": "Skip to content",
     "language": "Language",
-    "home": "Aquafy, home"
+    "home": "Aquafy, home",
+    "legends": "Legends"
   },
   "footer": {
-    "tagline": "An open encyclopedia of the fishes of the world, built on scientific databases and credited photos.",
+    "tagline": "An open encyclopedia of aquatic life, built on scientific databases and credited photos.",
     "explore": "Explore",
     "learn": "Learn",
     "project": "Project",
@@ -43,40 +44,50 @@
     "empty": "No species matches “{query}”.",
     "failed": "The search is unavailable right now.",
     "all": "See all results for “{query}”",
-    "results": "{count, plural, one {# suggestion} other {# suggestions}}"
+    "results": "{count, plural, one {# suggestion} other {# suggestions}}",
+    "legend": "Legend",
+    "short": "Search"
   },
   "home": {
-    "title": "Every fish we know, one record at a time",
-    "lead": "{count, number} species from rivers, reefs and the deep sea, with sources for every fact.",
-    "today": "Fish of the day",
+    "title": "Life in the water, species by species",
+    "lead": "{count, number} species from rivers, reefs and the deep sea, from fishes to whales, with a source for every fact.",
+    "today": "Animal of the day",
     "featured": "Start with these",
     "featuredText": "Species with an in-depth profile, checked photos and care notes.",
     "seeAll": "See all species",
     "waters": "Three kinds of water",
-    "watersText": "Salt sets the first great division between fishes. Some cross it during their lives.",
+    "watersText": "Salt is the first great divide among aquatic animals. Some cross it during their lives.",
     "habitats": "Where they live",
     "allHabitats": "All habitats",
     "brazil": "The country with the most freshwater fishes",
     "brazilText": "{count, number} native species are recorded in Brazil, and {endemic, number} of them live nowhere else.",
     "brazilLink": "Brazilian fishes",
     "descent": "How deep they go",
-    "descentText": "Each fish sits at the greatest depth recorded for its species.",
+    "descentText": "Each animal sits at the greatest depth recorded for its species.",
     "conservation": "{count, number} species are threatened with extinction",
     "conservationText": "The IUCN assessed them as Vulnerable, Endangered or Critically Endangered. Dams, overfishing and pollution are among the causes.",
-    "conservationLink": "Conservation of fishes",
+    "conservationLink": "Species conservation",
     "threatened": "Some of the most threatened",
     "recent": "Latest additions to the catalogue",
     "popular": "Most looked-up species",
     "learnQuiz": "Ten questions generated from the catalogue, at three levels.",
     "learnCompare": "Put up to four species side by side, drawn to the same scale.",
     "learnAquarium": "Check whether species can share a tank before you buy them.",
-    "pause": "Pause the fishes",
-    "photoBy": "Photo: {author}, {license}"
+    "pause": "Pause the animals",
+    "photoBy": "Photo: {author}, {license}",
+    "groups": "Far more than fishes",
+    "groupsText": "Whales, turtles, jellyfishes, octopuses and other animals that live in the water or depend on it.",
+    "extinct": "Giants that are gone",
+    "extinctText": "{count, plural, one {# prehistoric animal} other {# prehistoric animals}}, from the megalodon to the first hunters of the sea, in artistic reconstructions based on fossils.",
+    "extinctLink": "See extinct animals",
+    "legends": "Legends of the water",
+    "legendsText": "What sailors and river people told, and the real animals that may have inspired the stories.",
+    "legendsLink": "See all legends"
   },
   "catalogue": {
     "title": "Species",
     "titleFor": "Results for “{query}”",
-    "description": "Search and filter over 35,000 fish species by water, habitat, country, conservation status, size and aquarium care.",
+    "description": "Search and filter more than 36,000 aquatic species by kind of animal, water, habitat, country, conservation and size.",
     "count": "{count, plural, =0 {No species} one {# species} other {# species}}",
     "filters": "Filters",
     "apply": "Show results",
@@ -85,6 +96,7 @@
     "sort": "Sort by",
     "any": "Any",
     "text": "Name",
+    "textHint": "Type a name and see results at once",
     "water": "Water",
     "family": "Family",
     "familyHint": "Type a family, such as Cichlidae",
@@ -125,7 +137,11 @@
     },
     "familyAny": "Any family",
     "more": "More filters",
-    "native": "Native to the chosen place"
+    "native": "Native to the chosen place",
+    "group": "Kind of animal",
+    "allGroups": "All",
+    "extinct": "Extinct",
+    "legends": "Legends"
   },
   "card": {
     "upTo": "up to {length}",
@@ -137,7 +153,17 @@
     "credit": "Photo: {author}, {license}",
     "species": "{count, plural, one {# species} other {# species}}",
     "about": "about {length}, record {max}",
-    "adult": "adult from {length}, record {max}"
+    "adult": "adult from {length}, record {max}",
+    "noPicture": "No openly licensed picture",
+    "photoAlt": "{name}, photo by {author}",
+    "reconstructionAlt": "Artistic reconstruction of {name}, seen from the side",
+    "reconstruction": "Artistic reconstruction",
+    "extinct": "Extinct for about {value} million years",
+    "estimated": "estimated at {length} to {max}",
+    "drawing": "Illustration",
+    "drawingAlt": "Illustration of {name}, seen from the side",
+    "fossilAlt": "Fossil of {name}",
+    "fossil": "Fossil"
   },
   "fish": {
     "sections": {
@@ -151,7 +177,8 @@
       "aquarium": "In the aquarium",
       "gallery": "Photos",
       "related": "Related species",
-      "sources": "Sources and data quality"
+      "sources": "Sources and data quality",
+      "legends": "In legends"
     },
     "nav": "Sections of this page",
     "code": "Catalogue number",
@@ -163,14 +190,15 @@
       "EDITORIAL": "Aquafy editorial team",
       "WIKIPEDIA": "Wikipedia",
       "FISHBASE": "FishBase",
-      "MACHINE_TRANSLATION": "Machine translation"
+      "MACHINE_TRANSLATION": "Machine translation",
+      "SEALIFEBASE": "SeaLifeBase"
     },
     "addCompare": "Compare with another species",
     "checkTank": "Check aquarium compatibility",
     "share": "Copy link",
     "copied": "Link copied",
     "notices": {
-      "title": "Before you buy, keep or move this fish",
+      "title": "Before you buy, keep or transport this animal",
       "CITES": "International trade is regulated by CITES (Appendix {appendix}). It requires permits, and it may be prohibited.",
       "THREATENED": "The species is threatened with extinction. Never take one from the wild. Ask for proof of captive breeding.",
       "INVASIVE": "It is listed among the worst invasive species in the world. Never release it into rivers, lakes or the sea.",
@@ -187,7 +215,11 @@
       "subfamily": "Subfamily",
       "genus": "Genus",
       "synonyms": "Synonyms",
-      "more": "{count, plural, one {and # more} other {and # more}}"
+      "more": "{count, plural, one {and # more} other {and # more}}",
+      "group": "Kind of animal",
+      "lived": "When it lived",
+      "livedText": "{from} to {to} million years ago",
+      "livedOnce": "About {to} million years ago"
     },
     "body": {
       "shape": "Body shape",
@@ -206,14 +238,24 @@
         "SL": "standard length",
         "FL": "fork length",
         "WD": "disc width",
-        "DL": "disc length"
+        "DL": "disc length",
+        "CL": "carapace length",
+        "CW": "carapace width",
+        "ML": "mantle length",
+        "SHL": "shell length",
+        "SVL": "snout to vent",
+        "SHD": "shell diameter"
       },
       "scalePerson": "Next to a person of 1.75 m. Each square is {square}.",
       "scaleCard": "Next to a bank card, 8.6 cm wide. Each square is {square}.",
+      "drag": "Drag to change the size",
       "sizeCOMMON": "Common length: {length}",
       "sizeMATURITY": "Adult from {length}",
       "record": "Largest on record: {length}",
-      "onlyRecord": "Drawn at the largest size on record, {length}, the only one known. Most are smaller."
+      "onlyRecord": "Drawn at the largest size on record, {length}, the only one known. Most are smaller.",
+      "lowEstimate": "Lowest estimate: {length}",
+      "highEstimate": "Highest estimate: {length}",
+      "onlyEstimate": "Drawn at the size estimated from fossils: {length}."
     },
     "habitat": {
       "waters": "Water",
@@ -361,19 +403,24 @@
     "englishNote": "Note from {source}, available only in English",
     "heroAlt": "{name}, photographed by {author}",
     "metaDescription": "{name}: photos, distribution, diet, reproduction, conservation status and aquarium care, with sources.",
-    "basedOn": "Based on {host}"
+    "basedOn": "Based on {host}",
+    "translatedFrom": "Translated by computer. Original: {source}",
+    "showOriginal": "Show the original text",
+    "reconstruction": "Artistic reconstruction, not a photo",
+    "drawing": "Illustration, not a photo",
+    "fossil": "Photo of a fossil"
   },
   "habitats": {
     "title": "Habitats",
-    "description": "Rivers, reefs, caves and trenches: fifteen environments and the fishes that live in each one.",
-    "lead": "Fifteen environments and the number of species recorded in each one. Many fishes use more than one.",
+    "description": "Rivers, reefs, caves and trenches: fifteen environments and the animals that live in each.",
+    "lead": "Fifteen environments and the number of species recorded in each. Many animals use more than one.",
     "species": "{count, plural, one {# species} other {# species}}",
     "known": "Best known species of this habitat",
     "all": "See the {count, number} species"
   },
   "families": {
     "title": "Families",
-    "description": "Every fish family in the catalogue, with its order and number of species.",
+    "description": "Every animal family in the catalogue, with its order and number of species.",
     "lead": "Families group genera that share an ancestor. The largest ones hold thousands of species.",
     "search": "Find a family",
     "order": "Order",
@@ -386,7 +433,7 @@
   },
   "compare": {
     "title": "Compare species",
-    "description": "Compare two to four fish species side by side, at the same scale.",
+    "description": "Compare two to four aquatic species side by side, at the same scale.",
     "lead": "Choose from two to four species. They appear drawn to the same scale.",
     "add": "Add a species",
     "remove": "Remove {name}",
@@ -458,12 +505,12 @@
   },
   "conservation": {
     "title": "Conservation",
-    "description": "How threatened the world’s fishes are, according to the IUCN Red List.",
-    "lead": "The IUCN Red List ranks species by extinction risk. These are the numbers for the fishes in the catalogue.",
+    "description": "How threatened aquatic animals are, according to the IUCN Red List.",
+    "lead": "The IUCN Red List ranks species by extinction risk. These are the numbers for the catalogue.",
     "distribution": "Species in each category",
     "threatened": "Threatened species",
-    "countries": "Countries with most threatened native fishes",
-    "brazil": "Threatened fishes of Brazil",
+    "countries": "Countries with most threatened native species",
+    "brazil": "Threatened species of Brazil",
     "critical": "Critically endangered",
     "rare": "The rarest",
     "rareText": "{count, number} critically endangered species that live in a single country. Losing them there means losing them everywhere.",
@@ -557,7 +604,7 @@
   },
   "statistics": {
     "title": "Statistics",
-    "description": "The fishes of the world in numbers, computed from the Aquafy catalogue.",
+    "description": "Aquatic animals in numbers, computed from the Aquafy catalogue.",
     "lead": "Computed from the catalogue at this moment, not written by hand.",
     "species": "species",
     "families": "families in {orders, number} orders",
@@ -566,11 +613,11 @@
     "references": "scientific references",
     "water": "Fresh and salt water split the species almost in half",
     "waterNote": "A species may live in more than one type of water.",
-    "length": "Most fishes are smaller than a hand",
+    "length": "Most species are smaller than a hand",
     "lengthNote": "Species by maximum recorded length.",
     "lengthBucket": "{from} to {to} cm",
     "lengthLast": "over {from} cm",
-    "decades": "Fishes are still being discovered",
+    "decades": "We are still discovering new species",
     "decadesNote": "Valid species by the decade of their scientific description. The current decade is not over.",
     "decadeLabel": "The {decade}s",
     "familiesTitle": "Largest families",
@@ -582,7 +629,9 @@
     "group": "Group",
     "count": "Species",
     "brazil": "species native to Brazil",
-    "columnValue": "{count, plural, one {# species described} other {# species described}}"
+    "columnValue": "{count, plural, one {# species described} other {# species described}}",
+    "groups": "Fishes make up most of the catalogue",
+    "groupsNote": "Every known fish is here. The other groups have only their best known animals."
   },
   "about": {
     "title": "About the data",
@@ -595,12 +644,14 @@
     "source": "Source",
     "how": "How a record is built",
     "howItems": {
-      "taxonomy": "Species, names, sizes, water, diet, reproduction and distribution come from FishBase. Records are matched by scientific name and database id, so a species never appears twice.",
+      "taxonomy": "Species, names, sizes, water, diet, reproduction and distribution come from FishBase and SeaLifeBase. Records are linked by scientific name and database identifier, so no species appears twice. The catalogue has every fish and, from the other groups, the animals people write most about.",
       "photos": "Photos come from iNaturalist and Wikimedia Commons, under licenses that allow reuse. A photo is used only when the scientific name of the photo matches the species.",
-      "cutouts": "Cutouts on the cards are made from those photos and checked one by one. Species without a good one show an outline of the body shape, marked as an illustration.",
-      "texts": "Summaries come from Wikipedia or were written for Aquafy from the pages cited, without review by a biologist. FishBase notes exist only in English and are labelled in the Portuguese version.",
+      "cutouts": "The cutouts on the cards are made from these photos and checked one by one. Species without a good cutout show their best photo, and those without photos show a drawing, labelled as an illustration.",
+      "texts": "Summaries come from Wikipedia or were written by artificial intelligence for Aquafy from the pages they cite, without review by a biologist. Notes from FishBase and SeaLifeBase exist only in English. The Portuguese version was translated by computer, says so and shows the original.",
       "aquarium": "Care advice for profiled species cites a specialised source. Other species show only what FishBase states.",
-      "prices": "Prices were read in Brazilian shops on the date shown. When none was found, the record says that the price is not available."
+      "prices": "Prices were read in Brazilian shops on the date shown. When none was found, the record says that the price is not available.",
+      "extinct": "Pages of prehistoric animals cite their sources. Their pictures are openly licensed artistic reconstructions, not photos. Dates and sizes are estimates based on fossils.",
+      "legends": "Legends have a section of their own and never appear as species. The art is historical or openly licensed, with its author named."
     },
     "limits": "Known limits",
     "limitsItems": {
@@ -882,6 +933,33 @@
       "EQUIPMENT": "Filter and heater",
       "FOOD_MONTHLY": "Food, per month",
       "MAINTENANCE_MONTHLY": "Maintenance, per month"
+    },
+    "group": {
+      "FISH": "Fishes",
+      "MAMMAL": "Mammals",
+      "REPTILE": "Reptiles",
+      "AMPHIBIAN": "Amphibians",
+      "BIRD": "Birds",
+      "JELLYFISH": "Jellyfishes",
+      "CORAL": "Corals and anemones",
+      "MOLLUSC": "Molluscs",
+      "CRUSTACEAN": "Crustaceans",
+      "ECHINODERM": "Sea stars and urchins",
+      "OTHER": "Others"
     }
+  },
+  "legends": {
+    "title": "Legends of the water",
+    "description": "The Kraken, Iara, Leviathan and other creatures of aquatic folklore, with the origin of each story and the real animals behind it.",
+    "lead": "Creatures of folklore, never confirmed by science. Each story comes with its origin and the real animals that may have inspired it.",
+    "badge": "Legend",
+    "notReal": "Legend: not a real species",
+    "story": "The story",
+    "origin": "What may lie behind it",
+    "animals": "The real animals",
+    "sources": "Sources",
+    "all": "See all legends",
+    "viewArt": "See the original work",
+    "artAlt": "{title}, by {author}"
   }
 }

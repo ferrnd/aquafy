@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Aquafy, a enciclopédia dos peixes",
-    "description": "Mais de 35 mil espécies de peixes com fotos, distribuição, alimentação, conservação e cuidados em aquário, em português e inglês."
+    "title": "Aquafy, a enciclopédia da vida aquática",
+    "description": "Mais de 36 mil espécies de peixes, baleias, águas-vivas e outros animais aquáticos, com fotos, distribuição, alimentação e conservação, em português e inglês."
   },
   "nav": {
     "dark": "Modo escuro",
@@ -17,17 +17,18 @@
     "quiz": "Quiz",
     "statistics": "Estatísticas",
     "favorites": "Favoritos",
-    "random": "Peixe aleatório",
+    "random": "Espécie aleatória",
     "about": "Sobre os dados",
     "api": "Documentação da API",
     "menu": "Menu",
     "close": "Fechar",
     "skip": "Ir para o conteúdo",
     "language": "Idioma",
-    "home": "Aquafy, página inicial"
+    "home": "Aquafy, página inicial",
+    "legends": "Lendas"
   },
   "footer": {
-    "tagline": "Uma enciclopédia aberta dos peixes do mundo, feita com bases científicas e fotos creditadas.",
+    "tagline": "Uma enciclopédia aberta da vida aquática, feita com bases científicas e fotos creditadas.",
     "explore": "Explorar",
     "learn": "Aprender",
     "project": "Projeto",
@@ -43,40 +44,50 @@
     "empty": "Nenhuma espécie corresponde a “{query}”.",
     "failed": "A busca está indisponível no momento.",
     "all": "Ver todos os resultados para “{query}”",
-    "results": "{count, plural, one {# sugestão} other {# sugestões}}"
+    "results": "{count, plural, one {# sugestão} other {# sugestões}}",
+    "legend": "Lenda",
+    "short": "Buscar"
   },
   "home": {
-    "title": "Todos os peixes que conhecemos, ficha por ficha",
-    "lead": "{count, number} espécies de rios, recifes e mar profundo, com a fonte de cada informação.",
-    "today": "Peixe do dia",
+    "title": "A vida na água, espécie por espécie",
+    "lead": "{count, number} espécies de rios, recifes e mar profundo, dos peixes às baleias, com a fonte de cada informação.",
+    "today": "Animal do dia",
     "featured": "Comece por estes",
     "featuredText": "Espécies com perfil aprofundado, fotos conferidas e orientações de cuidado.",
     "seeAll": "Ver todas as espécies",
     "waters": "Três tipos de água",
-    "watersText": "O sal é a primeira grande divisão entre os peixes. Alguns a atravessam durante a vida.",
+    "watersText": "O sal é a primeira grande divisão entre os animais aquáticos. Alguns a atravessam durante a vida.",
     "habitats": "Onde eles vivem",
     "allHabitats": "Todos os habitats",
     "brazil": "O país com mais peixes de água doce",
     "brazilText": "O Brasil tem {count, number} espécies nativas registradas, e {endemic, number} delas não vivem em nenhum outro lugar.",
     "brazilLink": "Peixes brasileiros",
     "descent": "Até onde eles descem",
-    "descentText": "Cada peixe aparece na maior profundidade registrada para a espécie.",
+    "descentText": "Cada animal aparece na maior profundidade registrada para a espécie.",
     "conservation": "{count, number} espécies estão ameaçadas de extinção",
     "conservationText": "A IUCN as classificou como Vulneráveis, Em perigo ou Criticamente em perigo. Barragens, sobrepesca e poluição estão entre as causas.",
-    "conservationLink": "Conservação dos peixes",
+    "conservationLink": "Conservação das espécies",
     "threatened": "Algumas das mais ameaçadas",
     "recent": "Últimas entradas no catálogo",
     "popular": "Espécies mais procuradas",
     "learnQuiz": "Dez perguntas geradas a partir do catálogo, em três níveis.",
     "learnCompare": "Coloque até quatro espécies lado a lado, desenhadas na mesma escala.",
     "learnAquarium": "Confira se as espécies podem dividir um aquário antes de comprá-las.",
-    "pause": "Pausar os peixes",
-    "photoBy": "Foto: {author}, {license}"
+    "pause": "Pausar os animais",
+    "photoBy": "Foto: {author}, {license}",
+    "groups": "Muito além dos peixes",
+    "groupsText": "Baleias, tartarugas, águas-vivas, polvos e outros animais que vivem na água ou dependem dela.",
+    "extinct": "Gigantes que já não existem",
+    "extinctText": "{count, plural, one {# animal pré-histórico} other {# animais pré-históricos}}, do megalodonte aos primeiros caçadores do mar, em reconstruções artísticas feitas a partir de fósseis.",
+    "extinctLink": "Ver os extintos",
+    "legends": "Lendas da água",
+    "legendsText": "O que marinheiros e ribeirinhos contavam, e os animais reais que podem ter inspirado as histórias.",
+    "legendsLink": "Ver todas as lendas"
   },
   "catalogue": {
     "title": "Espécies",
     "titleFor": "Resultados para “{query}”",
-    "description": "Busque e filtre mais de 35 mil espécies de peixes por água, habitat, país, conservação, tamanho e cuidados em aquário.",
+    "description": "Busque e filtre mais de 36 mil espécies aquáticas por tipo de animal, água, habitat, país, conservação e tamanho.",
     "count": "{count, plural, =0 {Nenhuma espécie} one {# espécie} other {# espécies}}",
     "filters": "Filtros",
     "apply": "Mostrar resultados",
@@ -85,6 +96,7 @@
     "sort": "Ordenar por",
     "any": "Qualquer",
     "text": "Nome",
+    "textHint": "Digite o nome e veja os resultados na hora",
     "water": "Água",
     "family": "Família",
     "familyHint": "Digite uma família, como Cichlidae",
@@ -125,7 +137,11 @@
     },
     "familyAny": "Qualquer família",
     "more": "Mais filtros",
-    "native": "Nativas do lugar escolhido"
+    "native": "Nativas do lugar escolhido",
+    "group": "Tipo de animal",
+    "allGroups": "Todos",
+    "extinct": "Extintos",
+    "legends": "Lendas"
   },
   "card": {
     "upTo": "até {length}",
@@ -137,7 +153,17 @@
     "credit": "Foto: {author}, {license}",
     "species": "{count, plural, one {# espécie} other {# espécies}}",
     "about": "cerca de {length}, recorde de {max}",
-    "adult": "adulto a partir de {length}, recorde de {max}"
+    "adult": "adulto a partir de {length}, recorde de {max}",
+    "noPicture": "Sem imagem com licença aberta",
+    "photoAlt": "{name}, em foto de {author}",
+    "reconstructionAlt": "Reconstrução artística de {name}, visto de lado",
+    "reconstruction": "Reconstrução artística",
+    "extinct": "Extinto há cerca de {value} milhões de anos",
+    "estimated": "estimativa de {length} a {max}",
+    "drawing": "Ilustração",
+    "drawingAlt": "Ilustração de {name}, visto de lado",
+    "fossilAlt": "Fóssil de {name}",
+    "fossil": "Fóssil"
   },
   "fish": {
     "sections": {
@@ -151,7 +177,8 @@
       "aquarium": "No aquário",
       "gallery": "Fotos",
       "related": "Espécies relacionadas",
-      "sources": "Fontes e qualidade dos dados"
+      "sources": "Fontes e qualidade dos dados",
+      "legends": "Nas lendas"
     },
     "nav": "Seções desta página",
     "code": "Número no catálogo",
@@ -163,14 +190,15 @@
       "EDITORIAL": "equipe editorial do Aquafy",
       "WIKIPEDIA": "Wikipédia",
       "FISHBASE": "FishBase",
-      "MACHINE_TRANSLATION": "tradução automática"
+      "MACHINE_TRANSLATION": "tradução automática",
+      "SEALIFEBASE": "SeaLifeBase"
     },
     "addCompare": "Comparar com outra espécie",
     "checkTank": "Conferir compatibilidade no aquário",
     "share": "Copiar link",
     "copied": "Link copiado",
     "notices": {
-      "title": "Antes de comprar, manter ou transportar este peixe",
+      "title": "Antes de comprar, manter ou transportar este animal",
       "CITES": "O comércio internacional é regulado pela CITES (Apêndice {appendix}). Exige licenças e pode ser proibido.",
       "THREATENED": "A espécie está ameaçada de extinção. Nunca retire um exemplar da natureza. Peça comprovação de origem em cativeiro.",
       "INVASIVE": "Está na lista das piores espécies invasoras do mundo. Nunca solte em rios, lagos ou no mar.",
@@ -187,7 +215,11 @@
       "subfamily": "Subfamília",
       "genus": "Gênero",
       "synonyms": "Sinônimos",
-      "more": "{count, plural, one {e mais #} other {e mais #}}"
+      "more": "{count, plural, one {e mais #} other {e mais #}}",
+      "group": "Tipo de animal",
+      "lived": "Quando viveu",
+      "livedText": "De {from} a {to} milhões de anos atrás",
+      "livedOnce": "Há cerca de {to} milhões de anos"
     },
     "body": {
       "shape": "Formato do corpo",
@@ -206,14 +238,24 @@
         "SL": "comprimento padrão",
         "FL": "comprimento furcal",
         "WD": "largura do disco",
-        "DL": "comprimento do disco"
+        "DL": "comprimento do disco",
+        "CL": "comprimento da carapaça",
+        "CW": "largura da carapaça",
+        "ML": "comprimento do manto",
+        "SHL": "comprimento da concha",
+        "SVL": "do focinho à cloaca",
+        "SHD": "diâmetro da concha"
       },
       "scalePerson": "Ao lado de uma pessoa de 1,75 m. Cada quadrado tem {square}.",
       "scaleCard": "Ao lado de um cartão de banco, de 8,6 cm. Cada quadrado tem {square}.",
+      "drag": "Arraste para mudar o tamanho",
       "sizeCOMMON": "Tamanho comum: {length}",
       "sizeMATURITY": "Adulto a partir de {length}",
       "record": "Maior já registrado: {length}",
-      "onlyRecord": "Desenhado no maior tamanho já registrado, {length}, o único conhecido. A maioria é menor."
+      "onlyRecord": "Desenhado no maior tamanho já registrado, {length}, o único conhecido. A maioria é menor.",
+      "lowEstimate": "Menor estimativa: {length}",
+      "highEstimate": "Maior estimativa: {length}",
+      "onlyEstimate": "Desenhado no tamanho estimado a partir dos fósseis: {length}."
     },
     "habitat": {
       "waters": "Água",
@@ -361,19 +403,24 @@
     "englishNote": "Nota de {source}, disponível apenas em inglês",
     "heroAlt": "{name}, em foto de {author}",
     "metaDescription": "{name}: fotos, distribuição, dieta, reprodução, estado de conservação e cuidados em aquário, com fontes.",
-    "basedOn": "Com base em {host}"
+    "basedOn": "Com base em {host}",
+    "translatedFrom": "Traduzido do inglês por computador. Original: {source}",
+    "showOriginal": "Ver o texto original em inglês",
+    "reconstruction": "Reconstrução artística, não uma foto",
+    "drawing": "Ilustração, não uma foto",
+    "fossil": "Foto de um fóssil"
   },
   "habitats": {
     "title": "Habitats",
-    "description": "Rios, recifes, cavernas e fossas: quinze ambientes e os peixes que vivem em cada um.",
-    "lead": "Quinze ambientes e o número de espécies registradas em cada um. Muitos peixes usam mais de um.",
+    "description": "Rios, recifes, cavernas e fossas: quinze ambientes e os animais que vivem em cada um.",
+    "lead": "Quinze ambientes e o número de espécies registradas em cada um. Muitos animais usam mais de um.",
     "species": "{count, plural, one {# espécie} other {# espécies}}",
     "known": "Espécies mais conhecidas deste habitat",
     "all": "Ver as {count, number} espécies"
   },
   "families": {
     "title": "Famílias",
-    "description": "Todas as famílias de peixes do catálogo, com a ordem e o número de espécies.",
+    "description": "Todas as famílias de animais do catálogo, com a ordem e o número de espécies.",
     "lead": "As famílias reúnem gêneros com um ancestral em comum. As maiores têm milhares de espécies.",
     "search": "Buscar família",
     "order": "Ordem",
@@ -386,7 +433,7 @@
   },
   "compare": {
     "title": "Comparar espécies",
-    "description": "Compare de duas a quatro espécies de peixes lado a lado, na mesma escala.",
+    "description": "Compare de duas a quatro espécies aquáticas lado a lado, na mesma escala.",
     "lead": "Escolha de duas a quatro espécies. Elas aparecem desenhadas na mesma escala.",
     "add": "Adicionar espécie",
     "remove": "Remover {name}",
@@ -458,12 +505,12 @@
   },
   "conservation": {
     "title": "Conservação",
-    "description": "O grau de ameaça dos peixes do mundo, segundo a Lista Vermelha da IUCN.",
-    "lead": "A Lista Vermelha da IUCN classifica as espécies pelo risco de extinção. Estes são os números dos peixes do catálogo.",
+    "description": "O grau de ameaça dos animais aquáticos, segundo a Lista Vermelha da IUCN.",
+    "lead": "A Lista Vermelha da IUCN classifica as espécies pelo risco de extinção. Estes são os números do catálogo.",
     "distribution": "Espécies em cada categoria",
     "threatened": "Espécies ameaçadas",
-    "countries": "Países com mais peixes nativos ameaçados",
-    "brazil": "Peixes ameaçados do Brasil",
+    "countries": "Países com mais espécies nativas ameaçadas",
+    "brazil": "Espécies ameaçadas do Brasil",
     "critical": "Criticamente em perigo",
     "rare": "As mais raras",
     "rareText": "{count, number} espécies criticamente em perigo que vivem em um único país. Se sumirem dali, somem do mundo.",
@@ -557,7 +604,7 @@
   },
   "statistics": {
     "title": "Estatísticas",
-    "description": "Os peixes do mundo em números, calculados a partir do catálogo do Aquafy.",
+    "description": "Os animais aquáticos em números, calculados a partir do catálogo do Aquafy.",
     "lead": "Calculadas a partir do catálogo neste momento, e não escritas à mão.",
     "species": "espécies",
     "families": "famílias em {orders, number} ordens",
@@ -566,11 +613,11 @@
     "references": "referências científicas",
     "water": "Água doce e salgada dividem as espécies quase ao meio",
     "waterNote": "Uma espécie pode viver em mais de um tipo de água.",
-    "length": "A maioria dos peixes é menor que uma mão",
+    "length": "A maioria das espécies é menor que uma mão",
     "lengthNote": "Espécies por comprimento máximo registrado.",
     "lengthBucket": "{from} a {to} cm",
     "lengthLast": "mais de {from} cm",
-    "decades": "Ainda descobrimos peixes novos",
+    "decades": "Ainda descobrimos espécies novas",
     "decadesNote": "Espécies válidas por década da descrição científica. A década atual ainda não terminou.",
     "decadeLabel": "Década de {decade}",
     "familiesTitle": "Maiores famílias",
@@ -582,7 +629,9 @@
     "group": "Grupo",
     "count": "Espécies",
     "brazil": "espécies nativas do Brasil",
-    "columnValue": "{count, plural, one {# espécie descrita} other {# espécies descritas}}"
+    "columnValue": "{count, plural, one {# espécie descrita} other {# espécies descritas}}",
+    "groups": "Os peixes são a maior parte do catálogo",
+    "groupsNote": "Todos os peixes conhecidos estão aqui. Dos outros grupos, só os animais mais conhecidos."
   },
   "about": {
     "title": "Sobre os dados",
@@ -595,12 +644,14 @@
     "source": "Fonte",
     "how": "Como uma ficha é feita",
     "howItems": {
-      "taxonomy": "Espécies, nomes, tamanhos, água, alimentação, reprodução e distribuição vêm do FishBase. Os registros são ligados pelo nome científico e pelo identificador da base, para que uma espécie nunca apareça duas vezes.",
+      "taxonomy": "Espécies, nomes, tamanhos, água, alimentação, reprodução e distribuição vêm do FishBase e do SeaLifeBase. Os registros são ligados pelo nome científico e pelo identificador da base, para que uma espécie nunca apareça duas vezes. O catálogo tem todos os peixes e, dos outros grupos, os animais sobre os quais mais se escreve.",
       "photos": "As fotos vêm do iNaturalist e do Wikimedia Commons, com licenças que permitem o reuso. Uma foto só é usada quando o nome científico dela coincide com o da espécie.",
-      "cutouts": "Os recortes dos cartões são feitos a partir dessas fotos e conferidos um a um. Espécies sem um bom recorte mostram o contorno do formato do corpo, identificado como ilustração.",
-      "texts": "Os resumos vêm da Wikipédia ou foram escritos para o Aquafy a partir das páginas citadas, sem revisão de um biólogo. As notas do FishBase existem só em inglês e são identificadas na versão em português.",
+      "cutouts": "Os recortes dos cartões são feitos a partir dessas fotos e conferidos um a um. Espécies sem um bom recorte mostram a melhor foto, e as sem foto mostram um desenho, identificado como ilustração.",
+      "texts": "Os resumos vêm da Wikipédia ou foram escritos por inteligência artificial para o Aquafy a partir das páginas citadas, sem revisão de um biólogo. As notas do FishBase e do SeaLifeBase existem só em inglês. A versão em português foi traduzida por computador, é identificada e mostra o original.",
       "aquarium": "As orientações de cuidado das espécies com perfil citam uma fonte especializada. As demais mostram só o que o FishBase informa.",
-      "prices": "Os preços foram lidos em lojas brasileiras na data indicada. Quando nenhum foi encontrado, a ficha informa que o preço não está disponível."
+      "prices": "Os preços foram lidos em lojas brasileiras na data indicada. Quando nenhum foi encontrado, a ficha informa que o preço não está disponível.",
+      "extinct": "As fichas de animais pré-históricos citam suas fontes. As figuras são reconstruções artísticas com licença aberta, e não fotos. As datas e os tamanhos são estimativas feitas a partir de fósseis.",
+      "legends": "As lendas ficam em uma seção própria e nunca aparecem como espécies. A arte é histórica ou tem licença aberta, com o autor indicado."
     },
     "limits": "Limites conhecidos",
     "limitsItems": {
@@ -882,6 +933,33 @@
       "EQUIPMENT": "Filtro e aquecedor",
       "FOOD_MONTHLY": "Alimentação, por mês",
       "MAINTENANCE_MONTHLY": "Manutenção, por mês"
+    },
+    "group": {
+      "FISH": "Peixes",
+      "MAMMAL": "Mamíferos",
+      "REPTILE": "Répteis",
+      "AMPHIBIAN": "Anfíbios",
+      "BIRD": "Aves",
+      "JELLYFISH": "Águas-vivas",
+      "CORAL": "Corais e anêmonas",
+      "MOLLUSC": "Moluscos",
+      "CRUSTACEAN": "Crustáceos",
+      "ECHINODERM": "Estrelas e ouriços",
+      "OTHER": "Outros"
     }
+  },
+  "legends": {
+    "title": "Lendas da água",
+    "description": "Kraken, Iara, Leviatã e outras criaturas do folclore aquático, com a origem de cada história e os animais reais por trás dela.",
+    "lead": "Criaturas do folclore, nunca comprovadas pela ciência. Cada história vem com a sua origem e com os animais reais que podem tê-la inspirado.",
+    "badge": "Lenda",
+    "notReal": "Lenda: não é uma espécie real",
+    "story": "A história",
+    "origin": "O que pode estar por trás",
+    "animals": "Os animais reais",
+    "sources": "Fontes",
+    "all": "Ver todas as lendas",
+    "viewArt": "Ver a obra original",
+    "artAlt": "{title}, obra de {author}"
   }
 }

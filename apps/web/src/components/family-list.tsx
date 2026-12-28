@@ -42,13 +42,13 @@ export function FamilyList({ families }: { families: FamilyRow[] }) {
           <tbody>
             {found.map((family) => (
               <tr key={family.name} className="relative border-t border-line transition-colors hover:bg-plate">
-                <td className="py-2.5 pr-4">
+                <td className="py-2.5 pr-4 wrap-anywhere">
                   <Link href={`/families/${family.name.toLowerCase()}`} prefetch={false} className="title text-xl after:absolute after:inset-0">
                     {family.name}
                   </Link>
                   {family.names[lang] && <span className="text-muted max-sm:block sm:ml-3">{family.names[lang]}</span>}
                 </td>
-                <td className="py-2.5 pr-4 text-muted max-sm:hidden">{family.order}</td>
+                <td className="py-2.5 pr-4 wrap-anywhere text-muted max-sm:hidden">{family.order}</td>
                 <td className="py-2.5 text-right tabular-nums">{format.number(family.speciesCount)}</td>
               </tr>
             ))}

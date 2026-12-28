@@ -37,7 +37,7 @@ export async function OpenWater({ locale, children }: { locale: AppLocale; child
             return (
               <Link
                 key={slug}
-                href={`/fish/${slug}`}
+                href={`/species/${slug}`}
                 tabIndex={-1}
                 prefetch={false}
                 title={displayName(fish, locale)}

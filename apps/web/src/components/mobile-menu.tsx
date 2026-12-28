@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { CloseIcon, MenuIcon } from './icons';
 import { SearchBox } from './search-box';
 
-type NavKey = 'catalogue' | 'habitats' | 'families' | 'aquarium' | 'compare' | 'conservation' | 'quiz' | 'favorites' | 'random' | 'glossary' | 'statistics' | 'about';
+type NavKey = 'catalogue' | 'legends' | 'habitats' | 'families' | 'aquarium' | 'compare' | 'conservation' | 'quiz' | 'favorites' | 'random' | 'glossary' | 'statistics' | 'about';
 
 export function MobileMenu({ items }: { items: (readonly [NavKey, string])[] }) {
   const t = useTranslations('nav');

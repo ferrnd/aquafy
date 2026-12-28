@@ -53,7 +53,7 @@ export default async function HabitatPage({ params }: Props) {
       <section className="wrap py-14 md:py-20">
         <h2 className="mb-8 text-3xl md:text-4xl">{t('known')}</h2>
         <FishGrid fish={fish.data} />
-        <Link href={`/fish?habitat=${habitat.slug}`} className="button mt-12">
+        <Link href={`/species?habitat=${habitat.slug}`} className="button mt-12">
           {t('all', { count: habitat.speciesCount })}
         </Link>
       </section>

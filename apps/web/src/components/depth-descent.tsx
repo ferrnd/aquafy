@@ -48,7 +48,7 @@ export async function DepthDescent({ locale }: { locale: AppLocale }) {
               >
                 <FishArt fish={fish} sizes="290px" decorative className="mx-auto max-h-28 drop-shadow-[0_0_18px_oklch(0.8_0.12_240/0.45)] transition-transform duration-500 group-hover:-translate-x-3" />
                 <p className="mt-2 text-center leading-snug">
-                  <Link href={`/fish/${fish.slug}`} className="font-semibold after:absolute after:inset-0 group-hover:underline">
+                  <Link href={`/species/${fish.slug}`} className="font-semibold after:absolute after:inset-0 group-hover:underline">
                     {displayName(fish, locale)}
                   </Link>
                   <span className="block">{formatDepth(fish.depthM.max!, format.number)}</span>

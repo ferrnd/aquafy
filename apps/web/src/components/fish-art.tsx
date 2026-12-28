@@ -2,7 +2,9 @@ import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import type { CSSProperties } from 'react';
 import type { FishCard } from '@/lib/client-api';
+import { pictureKind } from '@/lib/measure';
 import { displayName } from '@/lib/names';
+import { Photo } from './photo';
 
 // One outline per FishBase body shape, facing left, on a 200 by 90 canvas.
 const SHAPES = {
@@ -17,8 +19,9 @@ const SHAPES = {
 export const tintOf = (fish: FishCard) => (fish.cutout?.color ? ({ '--fish': fish.cutout.color } as CSSProperties) : undefined);
 
 /**
- * The reviewed cutout of the species, or an outline of its body shape. The
- * outline is labelled as an illustration and never shows another species.
+ * The reviewed cutout of the species, or its best photo. A fish without both
+ * gets an outline of its body shape, labelled as an illustration. No picture
+ * ever shows another species.
  */
 export function FishArt({
   fish,
@@ -43,21 +46,46 @@ export function FishArt({
         height={fish.cutout.height ?? 320}
         sizes={sizes}
         priority={priority}
-        alt={decorative ? '' : t('cutoutAlt', { name: displayName(fish, locale) })}
+        alt={decorative ? '' : t(`${pictureKind(fish) ?? 'cutout'}Alt`, { name: displayName(fish, locale) })}
         className={`h-auto w-auto max-w-full object-contain ${className}`}
       />
     );
   }
+  if (fish.photo) {
+    return (
+      <Photo
+        src={fish.photo.url}
+        width={300}
+        height={200}
+        sizes={sizes}
+        priority={priority}
+        alt={decorative ? '' : t('photoAlt', { name: displayName(fish, locale), author: fish.photo.author })}
+        className={`aspect-[3/2] h-auto w-auto max-w-full rounded-xl object-cover ${className}`}
+      />
+    );
+  }
+  // The outlines are of fishes. Bubbles stand in for the other animals.
+  const isFish = fish.group === 'FISH';
   return (
     <svg
       viewBox="0 0 200 92"
       role={decorative ? undefined : 'img'}
       aria-hidden={decorative || undefined}
-      aria-label={decorative ? undefined : t('illustration')}
+      aria-label={decorative ? undefined : t(isFish ? 'illustration' : 'noPicture')}
       className={`h-auto w-full text-rule ${className}`}
     >
-      <path d={SHAPES[fish.bodyShape ?? 'OTHER']} fill="currentColor" />
-      <circle cx={fish.bodyShape === 'EEL_LIKE' ? 18 : 30} cy={fish.bodyShape === 'EEL_LIKE' ? 40 : 42} r="2.4" className="fill-plate" />
+      {isFish ? (
+        <>
+          <path d={SHAPES[fish.bodyShape ?? 'OTHER']} fill="currentColor" />
+          <circle cx={fish.bodyShape === 'EEL_LIKE' ? 18 : 30} cy={fish.bodyShape === 'EEL_LIKE' ? 40 : 42} r="2.4" className="fill-plate" />
+        </>
+      ) : (
+        <g fill="none" stroke="currentColor" strokeWidth="4">
+          <circle cx="82" cy="58" r="22" />
+          <circle cx="122" cy="40" r="14" />
+          <circle cx="104" cy="16" r="8" />
+        </g>
+      )}
     </svg>
   );
 }

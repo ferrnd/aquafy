@@ -41,7 +41,7 @@ export function GlossaryList({ terms }: { terms: { slug: string; topic: string; 
       <dl className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {found.map((term) => (
           <div key={term.slug} id={term.slug} className="panel scroll-mt-28 bg-plate p-6">
-            <dt className="title text-2xl">{term.name}</dt>
+            <dt className="title text-2xl wrap-anywhere hyphens-auto">{term.name}</dt>
             <dd className="mt-2 text-muted">{term.definition}</dd>
           </div>
         ))}

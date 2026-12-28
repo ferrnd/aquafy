@@ -195,7 +195,7 @@ export function Quiz() {
               <button type="button" onClick={next} className="button">
                 {t(index + 1 < questions.length ? 'next' : 'finish')}
               </button>
-              <Link href={`/fish/${question.subject.slug}`} target="_blank" className="text-link">
+              <Link href={`/species/${question.subject.slug}`} target="_blank" className="text-link">
                 {t('about', { name })}
               </Link>
             </div>

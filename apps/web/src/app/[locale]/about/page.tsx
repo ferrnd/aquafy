@@ -7,7 +7,7 @@ import { SITE_PHOTOS } from '@/lib/site-photos';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
-const HOW = ['taxonomy', 'photos', 'cutouts', 'texts', 'aquarium', 'prices'] as const;
+const HOW = ['taxonomy', 'photos', 'cutouts', 'texts', 'extinct', 'legends', 'aquarium', 'prices'] as const;
 const LIMITS = ['threats', 'prices', 'photos'] as const;
 
 /** Rendered on the first visit, then cached, so the build does not need the API. */
@@ -33,7 +33,7 @@ export default async function AboutPage({ params }: Props) {
     key === 'hero/aquarium' ? nav('aquarium') : (habitats.find((habitat) => key === `habitats/${habitat.slug}`)?.name ?? t('homePhoto'));
   const link = (href: string | null, text: string) =>
     href ? (
-      <a href={href} rel="noreferrer" className="text-link">
+      <a href={href} rel="noreferrer" className="text-link inline-block py-0.5">
         {text}
       </a>
     ) : (

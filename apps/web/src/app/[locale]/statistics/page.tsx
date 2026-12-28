@@ -70,6 +70,9 @@ export default async function StatisticsPage({ params }: Props) {
           <Chart title={t('length')} note={t('lengthNote')}>
             <BarTable caption={t('length')} {...table} rows={buckets(statistics.length, 'lengthBucket', 'lengthLast')} />
           </Chart>
+          <Chart title={t('groups')} note={t('groupsNote')}>
+            <BarTable caption={t('groups')} {...table} rows={statistics.groups.map((row) => ({ key: row.key, count: row.count, label: e(`group.${row.key as 'FISH'}`) }))} />
+          </Chart>
           <Chart title={t('familiesTitle')}>
             <BarTable
               caption={t('familiesTitle')}
@@ -78,7 +81,7 @@ export default async function StatisticsPage({ params }: Props) {
                 key: family.name,
                 count: family.count,
                 label: (
-                  <Link href={`/families/${family.name.toLowerCase()}`} className="hover:text-accent hover:underline">
+                  <Link href={`/families/${family.name.toLowerCase()}`} className="inline-block py-0.5 hover:text-accent hover:underline">
                     {family.names[lang] ?? family.name}
                   </Link>
                 ),

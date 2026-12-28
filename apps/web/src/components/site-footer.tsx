@@ -4,7 +4,7 @@ import { REPOSITORY } from '@/lib/metadata';
 import { Logo } from './site-header';
 
 const COLUMNS = [
-  ['explore', [['catalogue', '/fish'], ['habitats', '/habitats'], ['families', '/families'], ['compare', '/compare'], ['random', '/random']]],
+  ['explore', [['catalogue', '/species'], ['legends', '/legends'], ['habitats', '/habitats'], ['families', '/families'], ['compare', '/compare'], ['random', '/random']]],
   ['learn', [['aquarium', '/aquarium'], ['conservation', '/conservation'], ['glossary', '/glossary'], ['quiz', '/quiz'], ['statistics', '/statistics']]],
 ] as const;
 

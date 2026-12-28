@@ -55,7 +55,7 @@ export default async function ConservationPage({ params }: Props) {
               count: row.count,
               colour: IUCN_COLOURS[row.key as Category],
               label: (
-                <Link href={`/fish?iucn=${row.key}`} className="block hover:text-accent">
+                <Link href={`/species?iucn=${row.key}`} className="block hover:text-accent">
                   <IucnBadge code={row.key as Category} />
                   <span className="block text-sm text-muted sm:pl-9">{t(`definitions.${row.key as Category}`)}</span>
                 </Link>
@@ -66,21 +66,21 @@ export default async function ConservationPage({ params }: Props) {
       </section>
       <section className="panel mx-[clamp(0.5rem,2.5vw,2rem)] bg-plate py-16 md:py-24">
         <div className="wrap">
-          <SectionHeading title={t('critical')} action={more('/fish?iucn=CR')} />
+          <SectionHeading title={t('critical')} action={more('/species?iucn=CR')} />
           <FishGrid fish={critical.data} />
         </div>
       </section>
       <section className="wrap py-16 md:py-24">
-        <SectionHeading title={t('rare')} text={t('rareText', { count: rare.meta.total })} action={more('/fish?iucn=CR&endemic=true')} />
+        <SectionHeading title={t('rare')} text={t('rareText', { count: rare.meta.total })} action={more('/species?iucn=CR&endemic=true')} />
         <FishGrid fish={rare.data} />
       </section>
       <section className="panel mx-[clamp(0.5rem,2.5vw,2rem)] bg-plate py-16 md:py-24">
         <div className="wrap">
-          <SectionHeading title={t('brazil')} action={more('/fish?country=BR&native=true&threatened=true')} />
+          <SectionHeading title={t('brazil')} action={more('/species?country=BR&native=true&threatened=true')} />
           <FishGrid fish={brazilian.data} />
         </div>
       </section>
-      <section className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-2">
+      <section className="wrap grid grid-cols-1 gap-14 py-16 md:py-24 lg:grid-cols-2">
         <div>
           <h2 className="mb-6 text-3xl md:text-4xl">{t('countries')}</h2>
           <BarTable
@@ -91,7 +91,7 @@ export default async function ConservationPage({ params }: Props) {
               key: row.iso2,
               count: row.count,
                             label: (
-                <Link href={`/fish?country=${row.iso2}&native=true&threatened=true`} className="hover:text-accent hover:underline">
+                <Link href={`/species?country=${row.iso2}&native=true&threatened=true`} className="inline-block py-0.5 hover:text-accent hover:underline">
                   {row.names[lang]}
                 </Link>
               ),

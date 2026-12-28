@@ -7,7 +7,8 @@ import { SearchBox } from './search-box';
 import { ThemeToggle } from './theme-toggle';
 
 export const NAVIGATION = [
-  ['catalogue', '/fish'],
+  ['catalogue', '/species'],
+  ['legends', '/legends'],
   ['habitats', '/habitats'],
   ['families', '/families'],
   ['aquarium', '/aquarium'],
@@ -17,7 +18,7 @@ export const NAVIGATION = [
 ] as const;
 
 /** A blue tang, the fish that gives the site its colors. */
-export function Logo() {
+export function Logo({ wordClassName }: { wordClassName?: string }) {
   return (
     <span className="title flex items-center gap-2 text-[1.35rem] leading-none font-extrabold" aria-hidden="true">
       <svg viewBox="0 0 42 28" className="h-6 w-auto">
@@ -26,7 +27,7 @@ export function Logo() {
         <path d="M13 6.500c7-1.500 13 1 16.500 6.200-4-2.400-7.600-2.600-9.800-.6-2.300 2.200-1.200 5.400 2.600 6.200-6.200 1.600-10.800-1-10.300-5.500.2-2.400.4-4.300 1-6.300Z" className="fill-carbon" />
         <circle cx="8.600" cy="12.200" r="1.700" fill="white" />
       </svg>
-      Aquafy
+      <span className={wordClassName}>Aquafy</span>
     </span>
   );
 }
@@ -37,7 +38,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 px-[clamp(0.5rem,2.5vw,2rem)] pt-3">
       <div className="float mx-auto flex h-16 max-w-[86rem] items-center gap-1 rounded-full pr-2 pl-5 shadow-[0_12px_40px_-18px_rgb(4_8_40/0.45)]">
         <Link href="/" aria-label={t('home')} className="mr-1 shrink-0 rounded-full py-2 lg:mr-3">
-          <Logo />
+          <Logo wordClassName="max-[22rem]:hidden" />
         </Link>
         <nav aria-label={t('main')} className="hidden xl:block">
           <ul className="flex text-[0.95rem] font-medium">

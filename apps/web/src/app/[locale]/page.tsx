@@ -7,12 +7,13 @@ import { FishGrid } from '@/components/fish-card';
 import { HabitatTile } from '@/components/habitat-tile';
 import { ArrowIcon } from '@/components/icons';
 import { IucnBadge } from '@/components/iucn-badge';
+import { LegendGrid } from '@/components/legend-tile';
 import { OpenWater } from '@/components/open-water';
 import { SearchBox } from '@/components/search-box';
 import { SectionHeading } from '@/components/section';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
-import { api, data, type FishCard, type Habitat, type Page, type Statistics } from '@/lib/api';
+import { api, data, type FishCard, type Habitat, type Legend, type Page, type Statistics } from '@/lib/api';
 import { describeSize } from '@/lib/measure';
 import { pageMetadata } from '@/lib/metadata';
 import { commonName } from '@/lib/names';
@@ -29,6 +30,16 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const HOME_HABITATS = ['reefs', 'rivers-and-streams', 'open-ocean', 'swamps-and-floodplains', 'mangroves', 'deep-sea'];
+/** The animal that stands for each group. */
+const GROUPS = [
+  ['MAMMAL', 'balaenoptera-musculus'],
+  ['REPTILE', 'chelonia-mydas'],
+  ['JELLYFISH', 'cyanea-capillata'],
+  ['MOLLUSC', 'octopus-vulgaris'],
+  ['CRUSTACEAN', 'homarus-gammarus'],
+  ['ECHINODERM', 'asterias-rubens'],
+] as const;
+const HOME_LEGENDS = ['kraken', 'iara', 'leviathan', 'loch-ness-monster'];
 const WATERS = [
   ['FRESH', 'rivers-and-streams'],
   ['BRACKISH', 'estuaries'],
@@ -38,17 +49,21 @@ const WATERS = [
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, water, card, zone, format] = await Promise.all([
+  const [t, group, water, card, zone, format] = await Promise.all([
     getTranslations('home'),
+    getTranslations('enums.group'),
     getTranslations('enums.water'),
     getTranslations('card'),
     getTranslations('enums.zone'),
     getFormatter(),
   ]);
   const list = async (query: string) => (await api<Page<FishCard>>(`/fish?${query}`, { locale })).data;
-  const [statistics, habitats, today, featured, brazilian, threatened, recent, popular] = await Promise.all([
+  const [statistics, habitats, legends, prehistoric, groups, today, featured, brazilian, threatened, recent, popular] = await Promise.all([
     data<Statistics>('/statistics'),
     data<Habitat[]>('/habitats', { locale }),
+    data<Legend[]>('/legends', { locale }),
+    list('extinct=true&withCutout=true&perPage=4'),
+    Promise.all(GROUPS.map(([, slug]) => data<FishCard>(`/fish/slug/${slug}`, { locale }))),
     data<FishCard>('/fish/today', { locale }),
     list('featured=true&withCutout=true&perPage=8'),
     list('country=BR&native=true&water=FRESH&withCutout=true&perPage=4'),
@@ -57,7 +72,7 @@ export default async function HomePage({ params }: Props) {
     list('withCutout=true&perPage=6'),
   ]);
   const { totals } = statistics;
-  const countOf = new Map(statistics.water.map((row) => [row.key, row.count]));
+  const countOf = new Map([...statistics.water, ...statistics.groups].map((row) => [row.key, row.count]));
   const todayName = commonName(today, locale);
 
   return (
@@ -77,7 +92,7 @@ export default async function HomePage({ params }: Props) {
             <FishArt fish={today} sizes="(min-width: 1024px) 640px, 90vw" className="max-h-80 transition-transform duration-700 ease-glide group-hover:-translate-x-4 group-hover:-rotate-2" />
           </div>
           <p className="title text-[clamp(2.25rem,4.4vw,4rem)] text-balance">
-            <Link href={`/fish/${today.slug}`} className="after:absolute after:inset-0">
+            <Link href={`/species/${today.slug}`} className="after:absolute after:inset-0">
               {todayName ?? <em>{today.scientificName}</em>}
             </Link>
           </p>
@@ -101,8 +116,43 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <section className="wrap pb-16 md:pb-24">
-        <SectionHeading title={t('featured')} text={t('featuredText')} action={<Link href="/fish" className="button-quiet">{t('seeAll')}</Link>} />
+        <SectionHeading title={t('featured')} text={t('featuredText')} action={<Link href="/species" className="button-quiet">{t('seeAll')}</Link>} />
         <FishGrid fish={featured} />
+      </section>
+
+      <section className="wrap pb-16 md:pb-24">
+        <SectionHeading title={t('groups')} text={t('groupsText')} />
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          {GROUPS.map(([key], index) => (
+            <li key={key} className="rise tint panel group relative flex min-h-56 flex-col justify-between overflow-hidden p-4 sm:min-h-72 sm:p-6" style={tintOf(groups[index]!)}>
+              <div className="@container-size grid min-h-28 flex-1 grid-rows-[minmax(0,1fr)] place-items-center">
+                <FishArt fish={groups[index]!} sizes="(min-width: 1024px) 400px, 45vw" decorative className="max-h-full transition-transform duration-700 ease-glide group-hover:-translate-x-2 group-hover:-rotate-2" />
+              </div>
+              <div className="pt-4">
+                <h3 className="text-xl leading-tight sm:text-3xl">
+                  <Link href={`/species?group=${key}`} className="after:absolute after:inset-0">
+                    {group(key)}
+                  </Link>
+                </h3>
+                <p className="mt-1">{card('species', { count: countOf.get(key) ?? 0 })}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="wrap pb-16 md:pb-24">
+        <SectionHeading
+          title={t('extinct')}
+          text={t('extinctText', { count: totals.prehistoric })}
+          action={<Link href="/species?extinct=true" className="button-quiet">{t('extinctLink')}</Link>}
+        />
+        <FishGrid fish={prehistoric} />
+      </section>
+
+      <section className="wrap pb-16 md:pb-24">
+        <SectionHeading title={t('legends')} text={t('legendsText')} action={<Link href="/legends" className="button-quiet">{t('legendsLink')}</Link>} />
+        <LegendGrid legends={HOME_LEGENDS.flatMap((slug) => legends.filter((legend) => legend.slug === slug))} />
       </section>
 
       <section className="wrap pb-16 md:pb-24">
@@ -112,7 +162,7 @@ export default async function HomePage({ params }: Props) {
             <li key={key} className="on-dark panel relative isolate flex min-h-52 items-end overflow-hidden bg-night p-6 text-ink md:min-h-[30rem]">
               <Image src={`/habitats/${photo}.jpg`} alt="" fill sizes="(min-width: 768px) 60vw, 100vw" className="-z-20 object-cover" />
               <div className="scrim" />
-              <Link href={`/fish?water=${key}`} className="after:absolute after:inset-0">
+              <Link href={`/species?water=${key}`} className="after:absolute after:inset-0">
                 <span className="title block text-3xl lg:text-4xl">{water(key)}</span>
                 <span className="mt-1 block">{card('species', { count: countOf.get(key) ?? 0 })}</span>
               </Link>
@@ -138,7 +188,7 @@ export default async function HomePage({ params }: Props) {
         <SectionHeading
           title={t('brazil')}
           text={t('brazilText', { count: totals.brazilian, endemic: totals.brazilianEndemic })}
-          action={<Link href="/fish?country=BR&native=true" className="button-quiet">{t('brazilLink')}</Link>}
+          action={<Link href="/species?country=BR&native=true" className="button-quiet">{t('brazilLink')}</Link>}
         />
         <FishGrid fish={brazilian} />
       </section>
@@ -153,9 +203,9 @@ export default async function HomePage({ params }: Props) {
         <FishGrid fish={threatened} heading="h4" />
       </section>
 
-      <section className="wrap grid gap-4 pb-16 md:pb-24 lg:grid-cols-2">
+      <section className="wrap grid grid-cols-1 gap-4 pb-16 md:pb-24 lg:grid-cols-2">
         <FishList title={t('popular')} fish={popular} locale={locale} />
-        <FishList title={t('recent')} fish={recent} locale={locale} action={<Link href="/fish?sort=recent" className="text-link">{t('seeAll')}</Link>} />
+        <FishList title={t('recent')} fish={recent} locale={locale} action={<Link href="/species?sort=recent" className="text-link">{t('seeAll')}</Link>} />
       </section>
     </>
   );
@@ -175,7 +225,7 @@ function FishList({ title, fish, locale, action }: { title: string; fish: FishCa
               <FishArt fish={item} sizes="96px" decorative className="max-h-10" />
             </span>
             <span className="min-w-0">
-              <Link href={`/fish/${item.slug}`} className="font-semibold after:absolute after:inset-0">
+              <Link href={`/species/${item.slug}`} className="font-semibold after:absolute after:inset-0">
                 {commonName(item, locale) ?? <em>{item.scientificName}</em>}
               </Link>
               <span className="block text-[0.95rem] text-muted">{commonName(item, locale) ? <span className="binomial">{item.scientificName}</span> : item.family.name}</span>

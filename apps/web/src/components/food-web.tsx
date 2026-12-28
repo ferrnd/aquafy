@@ -43,7 +43,7 @@ function Side({ title, links, total }: { title: string; links: FoodLink[]; total
             )}
             <span>
               {link.fish ? (
-                <Link href={`/fish/${link.fish.slug}`} className="font-medium after:absolute after:inset-0 hover:text-accent">
+                <Link href={`/species/${link.fish.slug}`} className="font-medium after:absolute after:inset-0 hover:text-accent">
                   {commonName(link.fish, locale) ?? <span className="binomial">{link.scientificName}</span>}
                 </Link>
               ) : (

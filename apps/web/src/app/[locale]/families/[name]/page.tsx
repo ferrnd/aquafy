@@ -47,7 +47,7 @@ export default async function FamilyPage({ params }: Props) {
         <h2 className="mb-8 text-3xl md:text-4xl">{t('known')}</h2>
         <FishGrid fish={fish.data} />
         {fish.meta.total > fish.data.length && (
-          <Link href={`/fish?family=${slug}`} className="button mt-12">
+          <Link href={`/species?family=${slug}`} className="button mt-12">
             {t('all', { count: family.speciesCount })}
           </Link>
         )}
