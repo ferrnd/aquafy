@@ -70,5 +70,7 @@ describe('photoLoader', () => {
     expect(photoLoader({ src: commons, width: 640 })).toMatch(/\/960px-Fish\.jpg$/);
     const original = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Fish.jpg';
     expect(photoLoader({ src: original, width: 640 })).toBe(original);
+    expect(photoLoader({ src: '/fish/betta-splendens.webp', width: 384 })).toBe('/fish/small/betta-splendens.webp');
+    expect(photoLoader({ src: '/fish/betta-splendens.webp', width: 640 })).toBe('/fish/betta-splendens.webp');
   });
 });

@@ -5,6 +5,7 @@
 **/playwright-report
 **/test-results
 packages/database/src/generated
+apps/web/public/fish/small
 .cache
 .claude
 .git

@@ -38,6 +38,7 @@ const config: NextConfig = {
   // The catalogue held only fishes until version 1.1.
   redirects: async () => [{ source: '/:locale(en|pt-BR)/fish/:path*', destination: '/:locale/species/:path*', permanent: true }],
   headers: async () => [
+    { source: '/fish/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
     {
       source: '/:path*',
       headers: [

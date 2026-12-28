@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import type { CSSProperties } from 'react';
 import type { FishCard } from '@/lib/client-api';
@@ -40,7 +39,7 @@ export function FishArt({
   const locale = useLocale();
   if (fish.cutout) {
     return (
-      <Image
+      <Photo
         src={fish.cutout.url}
         width={fish.cutout.width ?? 640}
         height={fish.cutout.height ?? 320}

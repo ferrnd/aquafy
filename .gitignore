@@ -8,6 +8,9 @@ test-results/
 *.tsbuildinfo
 next-env.d.ts
 
+# small copies of the cutouts, written before each build
+apps/web/public/fish/small/
+
 # generated Prisma client
 packages/database/src/generated/
 
