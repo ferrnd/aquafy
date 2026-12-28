@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Hanken_Grotesk, Newsreader } from 'next/font/google';
+import { Mona_Sans } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
@@ -8,18 +8,19 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/metadata';
+import { THEME_SCRIPT } from '@/lib/theme-script';
 import '../globals.css';
 
 // `subsets` only picks what is preloaded. Browsers fetch latin-ext when a name needs it.
-const display = Newsreader({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--font-display',
-});
-const ui = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-ui' });
+const upright = Mona_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-ui' });
+const slanted = Mona_Sans({ subsets: ['latin'], style: 'italic', variable: '--font-slanted', preload: false });
 
-export const viewport: Viewport = { themeColor: '#072a40' };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8faff' },
+    { media: '(prefers-color-scheme: dark)', color: '#060d1f' },
+  ],
+};
 
 export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
@@ -41,7 +42,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     await getMessages();
 
   return (
-    <html lang={locale} className={`${display.variable} ${ui.variable}`}>
+    <html lang={locale} className={`${upright.variable} ${slanted.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a href="#content" className="button fixed top-2 left-2 z-50 not-focus:sr-only">
           {t('skip')}

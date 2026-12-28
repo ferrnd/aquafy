@@ -4,6 +4,7 @@
     "description": "Mais de 35 mil espécies de peixes com fotos, distribuição, alimentação, conservação e cuidados em aquário, em português e inglês."
   },
   "nav": {
+    "dark": "Modo escuro",
     "main": "Principal",
     "catalogue": "Espécies",
     "habitats": "Habitats",
@@ -47,10 +48,7 @@
   "home": {
     "title": "Todos os peixes que conhecemos, ficha por ficha",
     "lead": "{count, number} espécies de rios, recifes e mar profundo, com a fonte de cada informação.",
-    "heroAlt": "Três tubarões-de-recife nadam sob um cardume denso de xaréus, vistos de baixo",
-    "photoBy": "Foto: {author}, {license}",
     "today": "Peixe do dia",
-    "readMore": "Ler a ficha completa",
     "featured": "Comece por estes",
     "featuredText": "Espécies com perfil aprofundado, fotos conferidas e orientações de cuidado.",
     "seeAll": "Ver todas as espécies",
@@ -69,10 +67,11 @@
     "threatened": "Algumas das mais ameaçadas",
     "recent": "Últimas entradas no catálogo",
     "popular": "Espécies mais procuradas",
-    "learn": "Teste o que você aprendeu",
     "learnQuiz": "Dez perguntas geradas a partir do catálogo, em três níveis.",
     "learnCompare": "Coloque até quatro espécies lado a lado, desenhadas na mesma escala.",
-    "learnAquarium": "Confira se as espécies podem dividir um aquário antes de comprá-las."
+    "learnAquarium": "Confira se as espécies podem dividir um aquário antes de comprá-las.",
+    "pause": "Pausar os peixes",
+    "photoBy": "Foto: {author}, {license}"
   },
   "catalogue": {
     "title": "Espécies",
@@ -136,7 +135,9 @@
     "favorite": "Salvar {name} nos favoritos",
     "unfavorite": "Remover {name} dos favoritos",
     "credit": "Foto: {author}, {license}",
-    "species": "{count, plural, one {# espécie} other {# espécies}}"
+    "species": "{count, plural, one {# espécie} other {# espécies}}",
+    "about": "cerca de {length}, recorde de {max}",
+    "adult": "adulto a partir de {length}, recorde de {max}"
   },
   "fish": {
     "sections": {
@@ -200,15 +201,19 @@
       "colourDimorphism": "Diferença de cor entre os sexos",
       "danger": "Risco para pessoas",
       "electric": "Órgãos elétricos",
-      "scale": "Tamanho ao lado de um adulto de 1,75 m",
-      "scaleHand": "Tamanho ao lado de uma mão de 18 cm",
       "lengthTypes": {
         "TL": "comprimento total",
         "SL": "comprimento padrão",
         "FL": "comprimento furcal",
         "WD": "largura do disco",
         "DL": "comprimento do disco"
-      }
+      },
+      "scalePerson": "Ao lado de uma pessoa de 1,75 m. Cada quadrado tem {square}.",
+      "scaleCard": "Ao lado de um cartão de banco, de 8,6 cm. Cada quadrado tem {square}.",
+      "sizeCOMMON": "Tamanho comum: {length}",
+      "sizeMATURITY": "Adulto a partir de {length}",
+      "record": "Maior já registrado: {length}",
+      "onlyRecord": "Desenhado no maior tamanho já registrado, {length}, o único conhecido. A maioria é menor."
     },
     "habitat": {
       "waters": "Água",
@@ -356,7 +361,6 @@
     "englishNote": "Nota de {source}, disponível apenas em inglês",
     "heroAlt": "{name}, em foto de {author}",
     "metaDescription": "{name}: fotos, distribuição, dieta, reprodução, estado de conservação e cuidados em aquário, com fontes.",
-    "upTo": "até {length}",
     "basedOn": "Com base em {host}"
   },
   "habitats": {
@@ -389,7 +393,6 @@
     "needTwo": "Escolha pelo menos duas espécies para ver a comparação.",
     "suggestions": "Experimente uma destas",
     "scale": "Na mesma escala",
-    "diver": "Mergulhador, 1,75 m",
     "length": "Comprimento máximo",
     "weight": "Peso máximo",
     "lifespan": "Longevidade",

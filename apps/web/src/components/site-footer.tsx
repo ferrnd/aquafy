@@ -11,13 +11,13 @@ const COLUMNS = [
 export function SiteFooter() {
   const t = useTranslations('footer');
   const nav = useTranslations('nav');
-  const link = 'inline-block py-1.5 text-white/80 hover:text-white hover:underline';
+  const link = 'inline-block py-1.5 text-muted transition-colors hover:text-ink';
   return (
-    <footer className="on-dark bg-abyss text-white">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+    <footer className="on-dark overflow-hidden bg-night text-ink">
+      <div className="wrap grid gap-10 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="max-w-sm">
           <Logo />
-          <p className="mt-4 text-white/80">{t('tagline')}</p>
+          <p className="mt-5 text-muted">{t('tagline')}</p>
         </div>
         {COLUMNS.map(([title, items]) => (
           <nav key={title} aria-label={t(title)}>
@@ -59,7 +59,9 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
-      <p className="wrap border-t border-white/15 py-6 text-sm text-white/70">{t('license')}</p>
+      <p className="wrap pb-8 text-sm text-muted">{t('license')}</p>
+      {/* Decoration. The name is already in the logo above. */}
+      <div aria-hidden="true" className="water-word pb-[0.04em] text-center text-[23vw] leading-none font-black tracking-[-0.045em] select-none" data-text="Aquafy" />
     </footer>
   );
 }

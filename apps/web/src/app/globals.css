@@ -1,46 +1,83 @@
 @import 'tailwindcss';
 
+/*
+ * The palette is the blue tang, Paracanthurus hepatus: cobalt body, black
+ * markings, yellow tail. Light is the surface and dark is the deep. Each token
+ * holds both values, and `color-scheme` picks one, for the page or for a part.
+ */
 @theme {
-  --color-abyss: #03121c;
-  --color-deep: #072a40;
-  --color-ocean: #0b4f78;
-  --color-current: #0c6f8a;
-  --color-teal: #0a736e;
-  --color-lagoon: #7fd6cd;
-  --color-foam: #eaf4f3;
-  --color-plate: #f3f8f7;
-  --color-line: #d5e0e2;
-  --color-ink: #0a1c28;
-  --color-muted: #4a606d;
-  --color-coral: #c8412b;
+  --color-ground: light-dark(oklch(0.985 0.006 255), oklch(0.155 0.035 262));
+  --color-surface: light-dark(oklch(1 0 0), oklch(0.21 0.045 262));
+  --color-plate: light-dark(oklch(0.955 0.014 255), oklch(0.215 0.045 262));
+  --color-foam: light-dark(oklch(0.92 0.03 255), oklch(0.285 0.06 262));
+  --color-line: light-dark(oklch(0.89 0.018 257), oklch(0.32 0.05 262));
+  --color-rule: light-dark(oklch(0.6 0.035 258), oklch(0.6 0.05 260));
+  --color-ink: light-dark(oklch(0.19 0.045 264), oklch(0.965 0.01 255));
+  --color-muted: light-dark(oklch(0.45 0.04 260), oklch(0.77 0.035 257));
+  --color-accent: light-dark(oklch(0.48 0.225 261), oklch(0.775 0.125 250));
+  --color-danger: light-dark(oklch(0.53 0.2 27), oklch(0.71 0.175 24));
+  --color-danger-soft: light-dark(oklch(0.955 0.025 27), oklch(0.27 0.065 25));
+  --color-caution: light-dark(oklch(0.72 0.15 75), oklch(0.775 0.155 80));
+  --color-caution-soft: light-dark(oklch(0.965 0.045 90), oklch(0.28 0.05 80));
+  /* Chart marks. The dark steps are chosen on their own, against the dark ground. */
+  --color-chart: light-dark(oklch(0.48 0.225 261), oklch(0.65 0.16 253));
+  --color-chart-warm: light-dark(oklch(0.72 0.15 75), oklch(0.67 0.135 75));
+  --color-chart-point: light-dark(oklch(0.53 0.2 27), oklch(0.6 0.21 22));
+  --color-cobalt: oklch(0.47 0.235 262);
+  --color-night: oklch(0.155 0.035 262);
+  --color-signal: oklch(0.89 0.18 98);
+  --color-carbon: oklch(0.19 0.045 264);
   --font-sans: var(--font-ui), system-ui, sans-serif;
-  --font-serif: var(--font-display), Georgia, serif;
   --breakpoint-xs: 26rem;
+  --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Reads the depth of the water column while the page scrolls. */
+@property --depth {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
 }
 
 @layer base {
-  html {
-    scroll-padding-top: 6rem;
+  :root {
+    color-scheme: light dark;
+    /* Species set their own color, and the tints follow it. */
+    --fish: oklch(0.55 0.16 255);
+    scroll-padding-top: 7rem;
     -webkit-text-size-adjust: 100%;
   }
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+  [data-theme='dark'],
+  .on-dark {
+    color-scheme: dark;
+  }
+  .on-light {
+    color-scheme: light;
+  }
   body {
-    @apply bg-white font-sans text-base leading-relaxed text-ink antialiased;
+    @apply bg-ground font-sans text-base leading-relaxed text-ink antialiased;
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-serif font-medium text-balance;
-    line-height: 1.12;
-    letter-spacing: -0.012em;
+    @apply title text-balance;
+  }
+  em,
+  i {
+    font-family: var(--font-slanted), system-ui, sans-serif;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-carbon);
   }
   :focus-visible {
-    outline: 3px solid var(--color-teal);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-  .on-dark :focus-visible {
-    outline-color: var(--color-lagoon);
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
   button,
   summary,
@@ -48,7 +85,8 @@
     cursor: pointer;
   }
   dialog::backdrop {
-    background: rgb(3 18 28 / 0.94);
+    background: rgb(4 8 24 / 0.7);
+    backdrop-filter: blur(6px);
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -56,7 +94,10 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    * {
+    *,
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
       transition: none !important;
       animation: none !important;
     }
@@ -65,67 +106,414 @@
 
 @utility wrap {
   width: 100%;
-  max-width: 82rem;
+  max-width: 90rem;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
+  padding-inline: clamp(1rem, 3.5vw, 3rem);
+}
+
+/* Wide and heavy cut of the same variable font. */
+@utility title {
+  font-stretch: 114%;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+}
+
+@utility giant {
+  font-size: clamp(2.5rem, 6.6vw, 6.25rem);
+  font-stretch: 122%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
 }
 
 @utility binomial {
-  font-family: var(--font-serif);
+  font-family: var(--font-slanted), system-ui, sans-serif;
   font-style: italic;
+}
+
+@utility panel {
+  border-radius: 1.5rem;
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+    border-radius: 2.75rem;
+  }
+}
+
+/* A panel lit from above in the color of the fish it holds. */
+@utility tint {
+  background: var(--color-plate);
+  background: radial-gradient(
+    85% 80% at var(--glow, 50% 45%),
+    light-dark(oklch(from var(--fish) 0.985 min(c * 0.2, 0.02) h), oklch(from var(--fish) 0.52 min(c * 0.5, 0.07) h)),
+    light-dark(oklch(from var(--fish) 0.905 min(c * 0.6, 0.075) h), oklch(from var(--fish) 0.27 min(c * 0.5, 0.055) h))
+  );
+}
+
+/* Keeps black and dark marks visible on the dark theme. */
+@utility hairline {
+  box-shadow: 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 0.38));
+}
+
+@utility glass {
+  border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+  background: color-mix(in oklab, var(--color-surface) 80%, transparent);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+
+/* Darkens the foot of a photo, for the words on it. */
+@utility scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  background: linear-gradient(to top, oklch(0.155 0.035 262 / 0.92), oklch(0.155 0.035 262 / 0.55) 40%, transparent 80%);
+}
+
+/* Squares of a round size, so that a drawing can be measured by eye. */
+@utility grid-paper {
+  background-color: var(--color-plate);
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px), linear-gradient(to top, var(--color-line) 1px, transparent 1px);
 }
 
 @utility field {
   width: 100%;
   min-height: 2.75rem;
-  border: 1px solid #8fa3ad;
-  border-radius: 3px;
-  background: white;
-  padding-inline: 0.75rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+  padding-inline: 0.9rem;
   color: var(--color-ink);
+  transition: border-color 150ms;
+  &:hover {
+    border-color: var(--color-accent);
+  }
 }
 
 @utility button {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 3rem;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: 3px;
-  background: var(--color-deep);
-  padding-inline: 1.25rem;
-  font-weight: 600;
+  gap: 0.6rem;
+  border-radius: 99rem;
+  background: var(--color-cobalt);
+  padding-inline: 1.5rem;
+  font-weight: 650;
   color: white;
-  transition: background-color 150ms;
+  transition:
+    background-color 200ms,
+    scale 200ms var(--ease-glide);
   &:hover {
-    background: var(--color-ocean);
+    background: oklch(from var(--color-cobalt) calc(l - 0.07) c h);
+  }
+  &:active {
+    scale: 0.97;
   }
 }
 
 @utility button-quiet {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 3rem;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid #8fa3ad;
-  border-radius: 3px;
-  background: white;
-  padding-inline: 1rem;
-  font-weight: 500;
+  gap: 0.6rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 99rem;
+  background: var(--color-surface);
+  padding-inline: 1.1rem;
+  font-weight: 600;
   color: var(--color-ink);
+  transition:
+    border-color 200ms,
+    scale 200ms var(--ease-glide);
   &:hover {
-    border-color: var(--color-teal);
-    color: var(--color-teal);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  &:active {
+    scale: 0.97;
+  }
+}
+
+@utility icon-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 99rem;
+  color: var(--color-muted);
+  transition:
+    color 150ms,
+    background-color 150ms;
+  &:hover {
+    background: var(--color-foam);
+    color: var(--color-ink);
+  }
+}
+
+@utility chip {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 99rem;
+  background: var(--color-foam);
+  padding-inline: 1rem;
+  font-weight: 550;
+  transition: background-color 150ms;
+  &:hover {
+    background: var(--color-line);
+  }
+  &[aria-pressed='true'],
+  &[aria-current='page'] {
+    background: var(--color-ink);
+    color: var(--color-ground);
   }
 }
 
 @utility text-link {
-  color: var(--color-teal);
+  color: var(--color-accent);
+  font-weight: 550;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
   &:hover {
-    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ------------------------------------------------------------ drawn to scale */
+
+/* --cm is one real centimetre: the widest and the tallest thing must both fit. */
+.scene {
+  --cm: min((100cqw - 5rem) / var(--across), 21rem / var(--down));
+  background-size: calc(var(--cm) * var(--square)) calc(var(--cm) * var(--square));
+  /* The person stands on a line of the grid. */
+  background-position: 1.5rem calc(100% - 1.5rem);
+}
+
+/* ------------------------------------------------------------- open water */
+
+.water {
+  background:
+    radial-gradient(70% 55% at 72% -8%, light-dark(oklch(1 0 0 / 0.95), oklch(0.62 0.15 245 / 0.5)), transparent),
+    linear-gradient(
+      light-dark(oklch(0.95 0.045 225), oklch(0.29 0.095 258)),
+      light-dark(oklch(0.84 0.105 236), oklch(0.2 0.07 262)) 55%,
+      light-dark(oklch(0.72 0.15 246), var(--color-ground))
+    );
+}
+
+.swimmer {
+  position: absolute;
+  top: var(--y);
+  left: 0;
+  width: var(--w);
+  translate: var(--x) 0;
+  animation: swim var(--t) linear infinite;
+  animation-delay: var(--d);
+  > * {
+    transform-origin: 15% 50%;
+    animation: tail var(--beat, 1.6s) ease-in-out infinite alternate;
+  }
+  &:hover,
+  &:hover > * {
+    animation-play-state: paused;
+  }
+}
+.rays {
+  position: absolute;
+  inset: -20% -10% 0;
+  background: repeating-conic-gradient(
+    from 150deg at 72% -12%,
+    transparent 0deg,
+    light-dark(oklch(1 0 0 / 0.42), oklch(0.8 0.12 235 / 0.16)) 3deg,
+    transparent 7deg,
+    transparent 11deg
+  );
+  mask-image: radial-gradient(90% 85% at 72% 0%, black, transparent 80%);
+  filter: blur(10px);
+  transform-origin: 72% 0;
+  animation: rays 16s ease-in-out infinite alternate;
+}
+@keyframes rays {
+  from {
+    rotate: -5deg;
+    opacity: 0.55;
+  }
+  to {
+    rotate: 6deg;
+    opacity: 1;
+  }
+}
+.water:has(.pause:checked) :is(.swimmer, .swimmer > *, .rays) {
+  animation-play-state: paused;
+}
+
+@keyframes swim {
+  from {
+    translate: 100vw 0;
+  }
+  to {
+    translate: -100% 0;
+  }
+}
+
+/* The head leads and the tail swings, as in most fishes. */
+@keyframes tail {
+  from {
+    transform: perspective(46rem) rotateY(-13deg) translateY(-3%);
+  }
+  to {
+    transform: perspective(46rem) rotateY(15deg) translateY(3%);
+  }
+}
+
+/* The name of the site, filled with light that moves through the letters. */
+.water-word {
+  font-stretch: 125%;
+  background: linear-gradient(100deg, var(--color-cobalt) 20%, oklch(0.72 0.15 235) 42%, var(--color-signal) 50%, oklch(0.72 0.15 235) 58%, var(--color-cobalt) 80%) 0 0 / 300% 100%;
+  background-clip: text;
+  color: transparent;
+  &::before {
+    content: attr(data-text);
+  }
+}
+@supports (animation-timeline: view()) {
+  .water-word {
+    animation: shine linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Panels in a row that open under the pointer or the keyboard. */
+.shutters {
+  display: flex;
+  gap: 1rem;
+  > * {
+    flex: 1 1 0;
+    transition: flex-grow 600ms var(--ease-glide);
+  }
+  > :is(:hover, :focus-within) {
+    flex-grow: 1.9;
+  }
+}
+
+/* The fish of a species page holds its place against the current. */
+.drift {
+  animation: drift 7s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    transform: translate(1.2%, 1.5%) rotate(0.6deg);
+  }
+  to {
+    transform: translate(-1.2%, -1.5%) rotate(-0.8deg);
+  }
+}
+
+/* ------------------------------------------------------------ water column */
+
+.column {
+  view-timeline: --column block 50% 50%;
+}
+.depth-meter {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .depth-meter {
+      display: block;
+      animation: descend linear both;
+      animation-timeline: --column;
+      counter-reset: depth var(--depth);
+      &::after {
+        content: counter(depth) ' m';
+      }
+    }
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+/* Same logarithmic scale as depthPosition in lib/measure.ts. */
+@keyframes descend {
+  0% {
+    --depth: 0;
+  }
+  9.9% {
+    --depth: 10;
+  }
+  25.6% {
+    --depth: 50;
+  }
+  43.5% {
+    --depth: 200;
+  }
+  65.9% {
+    --depth: 1000;
+  }
+  85.6% {
+    --depth: 4000;
+  }
+  91.4% {
+    --depth: 6000;
+  }
+  100% {
+    --depth: 11000;
+  }
+}
+
+/* Moves without fading, so that text keeps its contrast at every moment. */
+@keyframes rise {
+  from {
+    translate: 0 3.5rem;
+    scale: 0.965;
+  }
+}
+
+/* ----------------------------------------------------------- change of theme */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Dark comes up from the deep, and light comes down from the surface. */
+[data-theme='dark']::view-transition-new(root) {
+  animation: from-below 700ms var(--ease-glide);
+}
+[data-theme='light']::view-transition-new(root) {
+  animation: from-above 700ms var(--ease-glide);
+}
+@keyframes from-below {
+  from {
+    clip-path: ellipse(120% 0% at 50% 100%);
+  }
+  to {
+    clip-path: ellipse(160% 160% at 50% 100%);
+  }
+}
+@keyframes from-above {
+  from {
+    clip-path: ellipse(120% 0% at 50% 0%);
+  }
+  to {
+    clip-path: ellipse(160% 160% at 50% 0%);
   }
 }

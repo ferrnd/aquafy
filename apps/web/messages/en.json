@@ -4,6 +4,7 @@
     "description": "Over 35,000 fish species with photos, distribution, diet, conservation status and aquarium care, in English and Portuguese."
   },
   "nav": {
+    "dark": "Dark mode",
     "main": "Main",
     "catalogue": "Species",
     "habitats": "Habitats",
@@ -47,10 +48,7 @@
   "home": {
     "title": "Every fish we know, one record at a time",
     "lead": "{count, number} species from rivers, reefs and the deep sea, with sources for every fact.",
-    "heroAlt": "Three reef sharks swim below a dense school of jacks, seen from below",
-    "photoBy": "Photo: {author}, {license}",
     "today": "Fish of the day",
-    "readMore": "Read the full record",
     "featured": "Start with these",
     "featuredText": "Species with an in-depth profile, checked photos and care notes.",
     "seeAll": "See all species",
@@ -69,10 +67,11 @@
     "threatened": "Some of the most threatened",
     "recent": "Latest additions to the catalogue",
     "popular": "Most looked-up species",
-    "learn": "Test what you learned",
     "learnQuiz": "Ten questions generated from the catalogue, at three levels.",
     "learnCompare": "Put up to four species side by side, drawn to the same scale.",
-    "learnAquarium": "Check whether species can share a tank before you buy them."
+    "learnAquarium": "Check whether species can share a tank before you buy them.",
+    "pause": "Pause the fishes",
+    "photoBy": "Photo: {author}, {license}"
   },
   "catalogue": {
     "title": "Species",
@@ -136,7 +135,9 @@
     "favorite": "Save {name} to favorites",
     "unfavorite": "Remove {name} from favorites",
     "credit": "Photo: {author}, {license}",
-    "species": "{count, plural, one {# species} other {# species}}"
+    "species": "{count, plural, one {# species} other {# species}}",
+    "about": "about {length}, record {max}",
+    "adult": "adult from {length}, record {max}"
   },
   "fish": {
     "sections": {
@@ -200,15 +201,19 @@
       "colourDimorphism": "Difference in colour between the sexes",
       "danger": "Risk to people",
       "electric": "Electric organs",
-      "scale": "Size next to an adult of 1.75 m",
-      "scaleHand": "Size next to an 18 cm hand",
       "lengthTypes": {
         "TL": "total length",
         "SL": "standard length",
         "FL": "fork length",
         "WD": "disc width",
         "DL": "disc length"
-      }
+      },
+      "scalePerson": "Next to a person of 1.75 m. Each square is {square}.",
+      "scaleCard": "Next to a bank card, 8.6 cm wide. Each square is {square}.",
+      "sizeCOMMON": "Common length: {length}",
+      "sizeMATURITY": "Adult from {length}",
+      "record": "Largest on record: {length}",
+      "onlyRecord": "Drawn at the largest size on record, {length}, the only one known. Most are smaller."
     },
     "habitat": {
       "waters": "Water",
@@ -356,7 +361,6 @@
     "englishNote": "Note from {source}, available only in English",
     "heroAlt": "{name}, photographed by {author}",
     "metaDescription": "{name}: photos, distribution, diet, reproduction, conservation status and aquarium care, with sources.",
-    "upTo": "up to {length}",
     "basedOn": "Based on {host}"
   },
   "habitats": {
@@ -389,7 +393,6 @@
     "needTwo": "Choose at least two species to see the comparison.",
     "suggestions": "Try one of these",
     "scale": "At the same scale",
-    "diver": "Diver, 1.75 m",
     "length": "Maximum length",
     "weight": "Maximum weight",
     "lifespan": "Lifespan",

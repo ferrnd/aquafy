@@ -34,5 +34,11 @@
     "openapi-typescript": "7.13",
     "tailwindcss": "4.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "browserslist": [
+    "chrome >= 123",
+    "edge >= 123",
+    "firefox >= 128",
+    "safari >= 18"
+  ]
 }

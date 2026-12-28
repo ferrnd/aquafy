@@ -19,7 +19,7 @@ function Links({ query }: { query: string }) {
       hrefLang={locale}
       lang={locale}
       aria-current={locale === active ? 'true' : undefined}
-      className="grid h-11 min-w-9 place-items-center text-sm font-semibold text-white/70 hover:text-white aria-[current]:text-white aria-[current]:underline aria-[current]:decoration-lagoon aria-[current]:decoration-2 aria-[current]:underline-offset-8"
+      className="grid h-9 min-w-9 place-items-center rounded-full text-sm font-semibold text-muted transition-colors hover:text-ink aria-[current]:bg-ink aria-[current]:text-ground"
     >
       <span>
         {LABELS[locale][0]}
@@ -37,7 +37,7 @@ function LinksWithQuery() {
 export function LanguageSwitch() {
   const t = useTranslations('nav');
   return (
-    <div role="group" aria-label={t('language')} className="flex">
+    <div role="group" aria-label={t('language')} className="ml-1 flex rounded-full bg-foam">
       <Suspense fallback={<Links query="" />}>
         <LinksWithQuery />
       </Suspense>
