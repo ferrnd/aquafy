@@ -109,7 +109,7 @@ export default async function CataloguePage({ params, searchParams }: Props) {
   const q = query.get('q');
 
   const fields = (
-    <div className="space-y-6 pt-5 lg:pt-0">
+    <div className="space-y-6 pt-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[2rem] lg:bg-plate lg:p-6">
       <Field label={t('text')} id="filter-q">
         <input id="filter-q" name="q" type="search" maxLength={100} defaultValue={q ?? ''} className="field" />
       </Field>
@@ -160,15 +160,15 @@ export default async function CataloguePage({ params, searchParams }: Props) {
   );
 
   return (
-    <div className="wrap pt-10 pb-24 md:pt-14">
-      <h1 className="text-4xl md:text-5xl">{q ? t('titleFor', { query: q }) : t('title')}</h1>
+    <div className="wrap pt-14 pb-24 md:pt-20">
+      <h1 className="giant max-w-5xl">{q ? t('titleFor', { query: q }) : t('title')}</h1>
       <div className="mt-8 grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-12">
         <FilterForm id="filters" label={t('filters')}>
           {fields}
         </FilterForm>
         <section aria-labelledby="count">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <p id="count" role="status" className="text-lg">
+            <p id="count" role="status" className="title text-2xl">
               {t('count', { count: result.meta.total })}
             </p>
             <label className="flex items-center gap-3">
@@ -192,7 +192,7 @@ export default async function CataloguePage({ params, searchParams }: Props) {
                       href={`/fish${next.size ? `?${next}` : ''}`}
                       scroll={false}
                       aria-label={t('remove', { name: chip.label })}
-                      className="flex min-h-9 items-center gap-1.5 rounded-full bg-foam pr-2 pl-3.5 hover:bg-line"
+                      className="chip pr-3"
                     >
                       {chip.label}
                       <CloseIcon width="16" height="16" />
@@ -201,7 +201,7 @@ export default async function CataloguePage({ params, searchParams }: Props) {
                 );
               })}
               <li>
-                <Link href="/fish" scroll={false} className="text-link flex min-h-9 items-center px-2">
+                <Link href="/fish" scroll={false} className="text-link flex min-h-11 items-center px-2">
                   {t('clear')}
                 </Link>
               </li>
@@ -238,7 +238,7 @@ function Field({ label, id, children }: { label: string; id: string; children: R
 function Check({ name, value, label, checked }: { name: string; value: string; label: string; checked: boolean }) {
   return (
     <label className="flex min-h-9 cursor-pointer items-center gap-3">
-      <input type="checkbox" name={name} value={value} defaultChecked={checked} className="size-5 accent-teal" />
+      <input type="checkbox" name={name} value={value} defaultChecked={checked} className="size-5 accent-accent" />
       {label}
     </label>
   );
@@ -247,7 +247,7 @@ function Check({ name, value, label, checked }: { name: string; value: string; l
 function Group({ title, open, children }: { title: string; open: boolean; children: ReactNode }) {
   return (
     <details open={open} className="border-t border-line pt-3">
-      <summary className="min-h-9 py-1 font-serif text-lg">{title}</summary>
+      <summary className="min-h-9 py-1 title text-xl">{title}</summary>
       <div className="space-y-5 pt-3">{children}</div>
     </details>
   );

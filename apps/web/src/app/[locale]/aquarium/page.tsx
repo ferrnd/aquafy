@@ -22,10 +22,10 @@ const SHELVES = [
 ] as const;
 
 const VERDICT_STYLES = {
-  COMPATIBLE: 'border-teal bg-foam',
-  CAUTION: 'border-[#c98a16] bg-[#fdf6e7]',
-  INCOMPATIBLE: 'border-coral bg-[#fdf1ee]',
-  INSUFFICIENT_DATA: 'border-[#8fa3ad] bg-plate',
+  COMPATIBLE: 'bg-foam',
+  CAUTION: 'bg-caution-soft',
+  INCOMPATIBLE: 'bg-danger-soft',
+  INSUFFICIENT_DATA: 'bg-plate',
 };
 
 export async function generateMetadata({ params, searchParams }: Props) {
@@ -52,20 +52,17 @@ export default async function AquariumPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <section className="on-dark bg-abyss text-white">
-        <div className="wrap grid items-center gap-8 py-12 md:grid-cols-[1.2fr_1fr] md:py-16">
-          <div>
-            <h1 className="text-4xl md:text-6xl">{t('title')}</h1>
-            <p className="mt-4 max-w-xl text-lg text-white/90">{t('lead')}</p>
-          </div>
-          <figure>
-            <Image src="/hero/aquarium.jpg" alt="" width={photo.width} height={photo.height} sizes="(min-width: 768px) 45vw, 100vw" priority className="max-h-80 w-full rounded-[3px] object-cover" />
-            <figcaption className="mt-2 text-sm text-white/75">
-              <a href={photo.sourceUrl} className="hover:underline">
-                {home('photoBy', { author: photo.author, license: photo.license })}
-              </a>
-            </figcaption>
-          </figure>
+      <section className="on-dark panel relative isolate mx-[clamp(0.5rem,2.5vw,2rem)] mt-3 flex min-h-[30rem] items-end overflow-hidden bg-night text-ink md:min-h-[38rem]">
+        <Image src="/hero/aquarium.jpg" alt="" fill sizes="100vw" priority className="-z-20 object-cover" />
+        <div className="scrim" />
+        <div className="wrap pt-40 pb-10">
+          <h1 className="giant">{t('title')}</h1>
+          <p className="mt-5 max-w-2xl text-xl">{t('lead')}</p>
+          <p className="mt-6 text-sm">
+            <a href={photo.sourceUrl} className="hover:underline">
+              {home('photoBy', { author: photo.author, license: photo.license })}
+            </a>
+          </p>
         </div>
       </section>
 
@@ -88,13 +85,13 @@ export default async function AquariumPage({ params, searchParams }: Props) {
       </section>
 
       {SHELVES.map(([title, text, filter], index) => (
-        <section key={title} className={index % 2 ? '' : 'bg-foam'}>
+        <section key={title} className={index % 2 ? '' : 'panel mx-[clamp(0.5rem,2.5vw,2rem)] bg-plate'}>
           <div className="wrap py-14 md:py-20">
             <SectionHeading
               title={t(title)}
               text={t(text)}
               action={
-                <Link href={`/fish?${filter}`} className="text-link">
+                <Link href={`/fish?${filter}`} className="button-quiet">
                   {t('more')}
                 </Link>
               }
@@ -129,8 +126,8 @@ async function Result({ result, locale }: { result: Compatibility; locale: AppLo
   // The species may get along and only the tank be wrong, which is a different answer.
   const onlyVolume = result.verdict === 'INCOMPATIBLE' && result.findings.every((finding) => finding.level !== 'CONFLICT' || finding.rule === 'VOLUME');
   return (
-    <div role="status" className={`mt-10 border-l-4 p-6 md:p-8 ${VERDICT_STYLES[result.verdict]}`}>
-      <p className="font-serif text-3xl font-medium">{t(`verdicts.${onlyVolume ? 'TANK_TOO_SMALL' : result.verdict}`)}</p>
+    <div role="status" className={`panel mt-10 p-7 md:p-10 ${VERDICT_STYLES[result.verdict]}`}>
+      <p className="title text-[clamp(1.9rem,4vw,3.25rem)]">{t(`verdicts.${onlyVolume ? 'TANK_TOO_SMALL' : result.verdict}`)}</p>
       <dl className="mt-5 space-y-5">
         {ORDER.map((level) => {
           const findings = result.findings.filter((finding) => finding.level === level);

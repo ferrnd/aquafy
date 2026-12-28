@@ -41,9 +41,9 @@ export function FamilyList({ families }: { families: FamilyRow[] }) {
           </thead>
           <tbody>
             {found.map((family) => (
-              <tr key={family.name} className="relative border-t border-line hover:bg-plate">
+              <tr key={family.name} className="relative border-t border-line transition-colors hover:bg-plate">
                 <td className="py-2.5 pr-4">
-                  <Link href={`/families/${family.name.toLowerCase()}`} prefetch={false} className="font-serif text-xl after:absolute after:inset-0">
+                  <Link href={`/families/${family.name.toLowerCase()}`} prefetch={false} className="title text-xl after:absolute after:inset-0">
                     {family.name}
                   </Link>
                   {family.names[lang] && <span className="text-muted max-sm:block sm:ml-3">{family.names[lang]}</span>}

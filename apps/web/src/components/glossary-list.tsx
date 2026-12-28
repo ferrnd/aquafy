@@ -26,7 +26,7 @@ export function GlossaryList({ terms }: { terms: { slug: string; topic: string; 
               type="button"
               aria-pressed={topic === value}
               onClick={() => setTopic(value)}
-              className="min-h-11 rounded-full bg-foam px-4 hover:bg-line aria-pressed:bg-deep aria-pressed:text-white"
+              className="chip"
             >
               {value ? t(`topics.${value as (typeof TOPICS)[number]}`) : t('all')}
             </button>
@@ -38,11 +38,11 @@ export function GlossaryList({ terms }: { terms: { slug: string; topic: string; 
           {t('empty')}
         </p>
       )}
-      <dl className="mt-10 grid gap-x-14 md:grid-cols-2">
+      <dl className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {found.map((term) => (
-          <div key={term.slug} id={term.slug} className="border-t border-line py-5">
-            <dt className="font-serif text-2xl">{term.name}</dt>
-            <dd className="mt-1 max-w-[60ch]">{term.definition}</dd>
+          <div key={term.slug} id={term.slug} className="panel scroll-mt-28 bg-plate p-6">
+            <dt className="title text-2xl">{term.name}</dt>
+            <dd className="mt-2 text-muted">{term.definition}</dd>
           </div>
         ))}
       </dl>

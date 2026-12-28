@@ -26,12 +26,12 @@ export function ColumnChart({ caption, columns, labelEvery }: { caption: string;
         <strong className="font-semibold">{current.label}</strong>: {t('columnValue', { count: current.count })}
       </p>
       <div aria-hidden="true" onPointerMove={pointAt} onPointerDown={pointAt}>
-        <div className="flex h-[260px] items-end gap-0.5 border-b border-[#8fa3ad]">
+        <div className="flex h-[260px] items-end gap-0.5 border-b border-rule">
           {columns.map((column, index) => (
             <span
               key={column.key}
-              className="min-w-0 flex-1 rounded-t-[4px]"
-              style={{ height: `${Math.max(1, (column.count / largest) * 100)}%`, backgroundColor: index === active ? '#072a40' : '#0c6f8a' }}
+              className={`min-w-0 flex-1 rounded-t-[4px] ${index === active ? 'bg-ink' : 'bg-chart'}`}
+              style={{ height: `${Math.max(1, (column.count / largest) * 100)}%` }}
             />
           ))}
         </div>
@@ -51,10 +51,10 @@ export function ColumnChart({ caption, columns, labelEvery }: { caption: string;
         onChange={(event) => setActive(Number(event.target.value))}
         aria-label={caption}
         aria-valuetext={`${current.label}: ${t('columnValue', { count: current.count })}`}
-        className="mt-3 h-6 w-full accent-teal"
+        className="mt-3 h-6 w-full accent-accent"
       />
       <details className="mt-4">
-        <summary className="font-medium text-teal">{t('table')}</summary>
+        <summary className="font-medium text-accent">{t('table')}</summary>
         <table className="mt-3 text-left">
           <thead>
             <tr className="text-muted">

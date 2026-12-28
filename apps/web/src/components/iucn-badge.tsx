@@ -20,7 +20,7 @@ export function IucnBadge({ code, large = false }: { code: FishCard['iucn']; lar
     <span className={`inline-flex items-center gap-2 ${large ? 'text-lg font-medium' : 'text-[0.9rem]'}`}>
       <span
         aria-hidden="true"
-        className={`grid shrink-0 place-items-center rounded-full font-semibold text-white ${large ? 'size-11 text-base' : 'size-7 text-[0.72rem]'}`}
+        className={`hairline grid shrink-0 place-items-center rounded-full font-semibold text-white ${large ? 'size-11 text-base' : 'size-7 text-[0.72rem]'}`}
         style={{ backgroundColor: IUCN_COLOURS[code] }}
       >
         {code}

@@ -44,7 +44,7 @@ export default async function FamilyPage({ params }: Props) {
         </p>
       </PageHeader>
       <section className="wrap pt-4 pb-24">
-        <h2 className="mb-8 text-2xl md:text-3xl">{t('known')}</h2>
+        <h2 className="mb-8 text-3xl md:text-4xl">{t('known')}</h2>
         <FishGrid fish={fish.data} />
         {fish.meta.total > fish.data.length && (
           <Link href={`/fish?family=${slug}`} className="button mt-12">

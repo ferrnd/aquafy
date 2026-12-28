@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { clientApi, type QuizQuestion } from '@/lib/client-api';
 import { displayName } from '@/lib/names';
-import { FishArt } from './fish-art';
+import { FishArt, tintOf } from './fish-art';
 import { PhotoCredit } from './gallery';
 import { Photo } from './photo';
 
@@ -64,9 +64,9 @@ export function Quiz() {
           <legend className="mb-3 text-lg font-medium">{t('level')}</legend>
           <div className="grid gap-3 md:grid-cols-3">
             {LEVELS.map((value) => (
-              <label key={value} className="cursor-pointer rounded-[3px] border border-line p-5 has-checked:border-teal has-checked:bg-foam has-focus-visible:outline-3 has-focus-visible:outline-teal">
+              <label key={value} className="panel cursor-pointer border-2 border-transparent bg-plate p-6 transition-colors hover:bg-foam has-checked:border-accent has-checked:bg-foam has-focus-visible:outline-3 has-focus-visible:outline-accent">
                 <input type="radio" name="level" value={value} checked={level === value} onChange={() => setLevel(value)} className="sr-only" />
-                <span className="block font-serif text-2xl">{t(`levels.${value}`)}</span>
+                <span className="title block text-3xl">{t(`levels.${value}`)}</span>
                 <span className="mt-1 block text-muted">{t(`levelText.${value}`)}</span>
               </label>
             ))}
@@ -96,7 +96,7 @@ export function Quiz() {
     const share = state.score / state.total;
     return (
       <div>
-        <h2 ref={heading} tabIndex={-1} className="text-4xl outline-none md:text-5xl">
+        <h2 ref={heading} tabIndex={-1} className="giant outline-none">
           {t('result', { score: state.score, total: state.total })}
         </h2>
         <p className="mt-3 text-lg">{t(`resultText.${share < 0.5 ? 'low' : share < 0.8 ? 'mid' : 'high'}`)}</p>
@@ -137,7 +137,7 @@ export function Quiz() {
         <p>{t('score', { count: score })}</p>
       </div>
       <div aria-hidden="true" className="mt-2 h-1.5 rounded-full bg-line">
-        <div className="h-full rounded-full bg-teal transition-[width]" style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
+        <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
       </div>
       <h2 ref={heading} tabIndex={-1} className="mt-8 text-3xl outline-none md:text-4xl">
         {t(`questions.${question.kind}`, { name })}
@@ -145,7 +145,7 @@ export function Quiz() {
       <div className={question.kind === 'LARGEST' ? '' : 'mt-6 grid gap-8 md:grid-cols-2'}>
         {question.photo && question.kind !== 'LARGEST' ? (
           <figure>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-foam">
+            <div className="relative aspect-[4/3] panel overflow-hidden bg-foam">
               <Photo key={question.photo.url} src={question.photo.url} alt={question.kind === 'PHOTO' ? t('photoAlt') : name} fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover" />
             </div>
             {/* The credit may name the species in its link, so it waits for the answer. */}
@@ -153,7 +153,7 @@ export function Quiz() {
           </figure>
         ) : (
           question.kind !== 'LARGEST' && (
-            <div className="grid aspect-[4/3] min-h-0 grid-rows-[minmax(0,1fr)] place-items-center rounded-[3px] bg-plate p-8">
+            <div className="grid aspect-[4/3] min-h-0 grid-rows-[minmax(0,1fr)] tint panel place-items-center p-8" style={tintOf(question.subject)}>
               <FishArt fish={question.subject} sizes="500px" className="max-h-full" />
             </div>
           )
@@ -170,8 +170,8 @@ export function Quiz() {
                     type="button"
                     disabled={chosen !== null}
                     onClick={() => answer(position)}
-                    className={`flex min-h-14 w-full items-center gap-4 rounded-[3px] border px-4 py-2 text-left text-lg disabled:cursor-default ${
-                      isRight ? 'border-teal bg-foam font-semibold' : isWrong ? 'border-coral bg-[#fdf1ee]' : 'border-[#8fa3ad] enabled:hover:border-teal enabled:hover:bg-plate'
+                    className={`flex min-h-14 w-full items-center gap-4 rounded-3xl border-2 px-5 py-3 text-left text-lg transition-colors disabled:cursor-default ${
+                      isRight ? 'border-accent bg-foam font-semibold' : isWrong ? 'border-danger bg-danger-soft' : 'border-line enabled:hover:border-accent enabled:hover:bg-plate'
                     }`}
                   >
                     {fish && (

@@ -29,7 +29,7 @@ export function BarTable({ caption, group, value, rows }: { caption: string; gro
             </th>
             <td className="py-1.5">
               <span className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-4 min-w-0.5 rounded-r-[4px]" style={{ width: `${(row.count / largest) * 78}%`, backgroundColor: row.colour ?? '#0c6f8a' }} />
+                <span aria-hidden="true" className="hairline h-4 min-w-0.5 rounded-r-[4px]" style={{ width: `${(row.count / largest) * 78}%`, backgroundColor: row.colour ?? 'var(--color-chart)' }} />
                 <span className="shrink-0 tabular-nums">{format.number(row.count)}</span>
               </span>
             </td>

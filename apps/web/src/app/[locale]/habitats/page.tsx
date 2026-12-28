@@ -23,9 +23,9 @@ export default async function HabitatsPage({ params }: Props) {
   return (
     <>
       <PageHeader title={t('title')} lead={t('lead')} />
-      <ul className="wrap grid gap-x-4 gap-y-10 pb-24 xs:grid-cols-2 lg:grid-cols-3">
+      <ul className="wrap grid gap-4 pb-24 sm:grid-cols-2 lg:grid-cols-3">
         {habitats.map((habitat) => (
-          <li key={habitat.slug}>
+          <li key={habitat.slug} className="rise">
             <HabitatTile habitat={habitat} heading="h2" />
           </li>
         ))}

@@ -44,7 +44,7 @@ export default async function AboutPage({ params }: Props) {
       <PageHeader title={t('title')} lead={t('lead')} />
       <div className="wrap space-y-16 pb-24">
         <section aria-labelledby="sources">
-          <h2 id="sources" className="text-3xl">
+          <h2 id="sources" className="text-3xl md:text-4xl">
             {t('sources')}
           </h2>
           <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-labelledby="sources">
@@ -72,25 +72,25 @@ export default async function AboutPage({ params }: Props) {
           </div>
         </section>
         <section>
-          <h2 className="text-3xl">{t('how')}</h2>
-          <ul className="mt-5 grid gap-x-14 text-lg md:grid-cols-2">
+          <h2 className="text-3xl md:text-4xl">{t('how')}</h2>
+          <ul className="mt-6 grid gap-3 text-lg md:grid-cols-2">
             {HOW.map((key) => (
-              <li key={key} className="border-t border-line py-5">
+              <li key={key} className="panel bg-plate p-6">
                 {t(`howItems.${key}`)}
               </li>
             ))}
           </ul>
         </section>
         <section>
-          <h2 className="text-3xl">{t('limits')}</h2>
+          <h2 className="text-3xl md:text-4xl">{t('limits')}</h2>
           <ul className="mt-4 max-w-[68ch] list-disc space-y-3 pl-5 text-lg">
             {LIMITS.map((key) => (
               <li key={key}>{t(`limitsItems.${key}`)}</li>
             ))}
           </ul>
         </section>
-        <section className="rounded-[3px] bg-foam p-6 md:p-10">
-          <h2 className="text-3xl">{t('contribute')}</h2>
+        <section className="panel bg-plate p-7 md:p-12">
+          <h2 className="text-3xl md:text-4xl">{t('contribute')}</h2>
           <p className="mt-3 max-w-[60ch] text-lg">{t('contributeText')}</p>
           <a href={`${REPOSITORY}/issues/new/choose`} className="button mt-5">
             {t('contributeLink')}

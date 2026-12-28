@@ -41,7 +41,7 @@ export default async function StatisticsPage({ params }: Props) {
     <>
       <PageHeader title={t('title')} lead={t('lead')} />
       <div className="wrap pb-24">
-        <dl className="grid gap-x-8 gap-y-6 border-y border-line py-8 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {(
             [
               [totals.species, t('species')],
@@ -52,9 +52,9 @@ export default async function StatisticsPage({ params }: Props) {
               [totals.references, t('references')],
             ] as const
           ).map(([value, label]) => (
-            <div key={label} className="flex flex-col-reverse justify-end">
+            <div key={label} className="panel flex flex-col-reverse justify-between gap-6 bg-plate p-6">
               <dt className="text-muted">{label}</dt>
-              <dd className="font-serif text-4xl md:text-5xl">{format.number(value)}</dd>
+              <dd className="title text-[clamp(2.75rem,5vw,4.5rem)] tabular-nums">{format.number(value)}</dd>
             </div>
           ))}
         </dl>
@@ -78,7 +78,7 @@ export default async function StatisticsPage({ params }: Props) {
                 key: family.name,
                 count: family.count,
                 label: (
-                  <Link href={`/families/${family.name.toLowerCase()}`} className="hover:text-teal hover:underline">
+                  <Link href={`/families/${family.name.toLowerCase()}`} className="hover:text-accent hover:underline">
                     {family.names[lang] ?? family.name}
                   </Link>
                 ),
@@ -103,7 +103,7 @@ export default async function StatisticsPage({ params }: Props) {
 function Chart({ title, note, wide = false, children }: { title: string; note?: string; wide?: boolean; children: ReactNode }) {
   return (
     <section className={wide ? 'lg:col-span-2' : ''}>
-      <h2 className="text-2xl md:text-3xl">{title}</h2>
+      <h2 className="text-3xl">{title}</h2>
       {note && <p className="mt-2 max-w-[60ch] text-muted">{note}</p>}
       <div className="mt-6">{children}</div>
     </section>

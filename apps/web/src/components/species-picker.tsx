@@ -32,7 +32,7 @@ export function SpeciesPicker({ fish, max, label }: { fish: FishCard[]; max: num
       {fish.length > 0 && (
         <ul className="mb-5 flex flex-wrap gap-3">
           {fish.map((item) => (
-            <li key={item.id} className="flex items-center gap-3 rounded-[3px] bg-plate py-2 pr-1 pl-3">
+            <li key={item.id} className="flex items-center gap-3 rounded-full bg-plate py-1.5 pr-1.5 pl-5">
               <span className="grid h-10 w-16 place-items-center">
                 <FishArt fish={item} sizes="64px" decorative className="max-h-10" />
               </span>
@@ -41,7 +41,7 @@ export function SpeciesPicker({ fish, max, label }: { fish: FishCard[]; max: num
                 type="button"
                 aria-label={t('remove', { name: displayName(item, locale) })}
                 onClick={() => show(ids.filter((id) => id !== item.id))}
-                className="grid size-11 place-items-center text-muted hover:text-coral"
+                className="icon-button hover:text-danger"
               >
                 <CloseIcon />
               </button>

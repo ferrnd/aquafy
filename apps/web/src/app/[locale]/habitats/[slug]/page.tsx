@@ -35,14 +35,14 @@ export default async function HabitatPage({ params }: Props) {
   const photo = habitatPhoto(habitat.slug);
   return (
     <>
-      <section className="on-dark relative isolate flex min-h-[26rem] items-end bg-deep text-white md:min-h-[34rem]">
+      <section className="on-dark panel relative isolate mx-[clamp(0.5rem,2.5vw,2rem)] mt-3 flex min-h-[30rem] items-end overflow-hidden bg-night text-ink md:min-h-[42rem]">
         {photo && <Image src={`/habitats/${habitat.slug}.jpg`} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />}
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(3_18_28/0.92),rgb(3_18_28/0.5)_50%,rgb(3_18_28/0.1))]" />
-        <div className="wrap pt-32 pb-8">
-          <h1 className="text-4xl md:text-6xl">{habitat.name}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/95">{habitat.description}</p>
+        <div className="scrim" />
+        <div className="wrap pt-40 pb-10">
+          <h1 className="giant">{habitat.name}</h1>
+          <p className="mt-5 max-w-2xl text-xl">{habitat.description}</p>
           {photo && (
-            <p className="mt-6 text-sm text-white/80">
+            <p className="mt-6 text-sm">
               <a href={photo.sourceUrl} className="hover:underline">
                 {home('photoBy', { author: photo.author, license: photo.license })}
               </a>

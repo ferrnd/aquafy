@@ -28,7 +28,7 @@ export function Pagination({ page, total, path, query }: { page: number; total: 
               <Link
                 href={href(item)}
                 aria-current={item === page ? 'page' : undefined}
-                className="grid min-h-11 min-w-11 place-items-center rounded-[3px] px-2 hover:bg-foam aria-[current]:bg-deep aria-[current]:font-semibold aria-[current]:text-white"
+                className="grid min-h-11 min-w-11 place-items-center rounded-full px-2 transition-colors hover:bg-foam aria-[current]:bg-ink aria-[current]:font-semibold aria-[current]:text-ground"
               >
                 {format.number(item)}
               </Link>
