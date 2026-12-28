@@ -31,8 +31,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
-- A search typed before the page finished loading now gets suggestions
+- A search typed or a filter chosen before the page finished loading is no longer lost
 - 82 species no longer show a length that is ten times wrong in the source, such as gobies of 1 cm listed with 10 cm
+- Cutouts are no longer converted on request, which slowed the first visits and would exceed the image quota of hosts
 - Suggestions take milliseconds instead of one to four seconds, because the search can now use its index
 - Adult lengths that do not fit the record are left out, such as an alligator adult at 1.8 cm
 - Old plates and drawings uploaded to iNaturalist no longer appear as photos
