@@ -10,7 +10,7 @@ import { fetchWikipedia } from './sources/wikipedia.js';
 import { buildCountries, isoCode } from './transform/countries.js';
 import { HABITATS, habitatsOf } from './transform/habitats.js';
 import { photosOf } from './transform/images.js';
-import { assess } from './transform/quality.js';
+import { assess, credibleLength } from './transform/quality.js';
 import { aquariumNote, capitalise, cleanExtract, cleanNote, truncateSentences } from './transform/text.js';
 import * as vocabulary from './transform/vocabulary.js';
 
@@ -300,9 +300,7 @@ export async function build() {
     const [longest, longestType] = (lengths[1][0] ?? 0) > (lengths[0][0] ?? 0) ? lengths[1] : lengths[0];
     const maxLengthCm = profile?.size?.maxLengthCm ?? longest;
     const lengthType = profile?.size?.lengthType ?? longestType;
-    // SeaLifeBase gives the leatherback turtle a usual length of 9 km.
-    const common = wrongLength ? null : positive(row.CommonLength);
-    const commonLengthCm = common && maxLengthCm && common > maxLengthCm ? null : common;
+    const commonLengthCm = wrongLength ? null : credibleLength(positive(row.CommonLength), maxLengthCm);
     const saltwater = Boolean(row.Saltwater);
     const zone = vocabulary.waterZone(row.DemersPelag);
     const climate = vocabulary.climate(stock.EnvTemp);
@@ -428,7 +426,7 @@ export async function build() {
       ),
       fecundityMin: fecundity.length ? Math.round(Math.min(...fecundity)) : null,
       fecundityMax: fecundity.length ? Math.round(Math.max(...fecundity)) : null,
-      maturityLengthCm: round(median(maturityRows.map((m) => positive(m.Lm) ?? positive(m.LengthMatMin))), 1),
+      maturityLengthCm: round(credibleLength(median(maturityRows.map((m) => positive(m.Lm) ?? positive(m.LengthMatMin))), maxLengthCm), 1),
       maturityAgeY: round(median(maturityRows.map((m) => positive(m.tm) ?? positive(m.AgeMatMin))), 1),
     };
     const hasBreeding = Object.entries(breeding).some(

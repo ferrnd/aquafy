@@ -5,10 +5,20 @@ import { extinctSpecies, legends } from '../src/editorial.js';
 import { shiftIds } from '../src/sources/fishbase.js';
 import { habitatsOf } from '../src/transform/habitats.js';
 import { isCommonsPhoto, photosOf } from '../src/transform/images.js';
-import { assess } from '../src/transform/quality.js';
+import { assess, credibleLength } from '../src/transform/quality.js';
 import { isoCode } from '../src/transform/countries.js';
 import { aquariumNote, cleanExtract, cleanNote, truncateSentences } from '../src/transform/text.js';
 import { dietCategory, iucnCategory, occurrenceStatus } from '../src/transform/vocabulary.js';
+
+describe('lengths', () => {
+  it('leaves out adult lengths that do not fit the record', () => {
+    expect(credibleLength(200, 450)).toBe(200);
+    expect(credibleLength(1.8, 427)).toBeNull(); // Alligator mississippiensis, in metres
+    expect(credibleLength(11_280, 1800)).toBeNull(); // Balaenoptera borealis, in millimetres
+    expect(credibleLength(30, null)).toBe(30);
+    expect(credibleLength(null, 100)).toBeNull();
+  });
+});
 
 describe('animals other than fishes', () => {
   it('moves SeaLifeBase identifiers away from those of FishBase', () => {
