@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
+### Added
+
+- **Dark theme.** The site follows the system until the reader picks a theme in the header, and remembers the choice
+- **A new visual identity** taken from the blue tang, *Paracanthurus hepatus*: cobalt, black and yellow, wide type, rounded panels, and plates tinted with the color of each fish
+- **A home page that opens as an aquarium**, with real cutouts swimming in CSS, a pause control, and a still version for people who prefer less motion
+- `typicalLength` for each species and `color` for each cutout in the API
+
+### Changed
+
+- Fishes are drawn at their common length, or at the length at maturity, beside a person standing on squares of a known size. They used to be drawn at the record, which made most large species look twice their usual size. The record is still shown, and marked as such
+- Small fishes are compared with a bank card instead of a hand
+- 1,149 of the 1,180 cutouts were made again from larger photos, in full color, with more complete fins and cleaner edges. All of them moved from palette PNG to WebP with transparency
+
+### Fixed
+
+- A search typed before the page finished loading now gets suggestions
+
 ## [1.0.0] - 2026-12-27
 
 First release.
@@ -18,5 +37,6 @@ First release.
 - **Importer** that downloads, joins and checks the sources, and a snapshot that loads into PostgreSQL in one command
 - Docker images, continuous integration, and unit, API, end-to-end and accessibility tests
 
-[Unreleased]: https://github.com/ferrnd/aquafy/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ferrnd/aquafy/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ferrnd/aquafy/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ferrnd/aquafy/releases/tag/v1.0.0

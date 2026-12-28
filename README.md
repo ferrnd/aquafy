@@ -20,7 +20,8 @@ Aquafy covers fishes of rivers, lakes, estuaries, reefs, the open ocean and the 
 - **Species pages**: identification, physical traits, distribution map, diet, food web, reproduction, conservation status, aquarium care, photos of living animals, sources and the list of facts still missing
 - **Catalogue** with combined filters for water, habitat, country, family, conservation status, size, diet, aquarium care and price
 - **Search** that tolerates typos and missing accents, over common names, scientific names and synonyms
-- **Comparison** of two to four species, drawn to the same scale
+- **Comparison** of two to four species, drawn to the same scale and at the size they usually reach, not at the record
+- **Light and dark themes**, with each species page in the color of its fish
 - **Aquarium compatibility check** for two to eight species, with the reason for each conflict
 - **Habitats, families, conservation, statistics and glossary** computed from the database
 - **Quiz** with three levels, generated from the catalogue

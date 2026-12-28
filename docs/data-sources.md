@@ -29,6 +29,10 @@ Aquarium parameters come from FishBase and, for the in-depth profiles, from the 
 - Photos stay on the servers of the source. The site shows author, license, place and a link to the original.
 - **Cutouts are derived works.** The background of a credited photo was removed by a segmentation model, the result was checked visually, and the fish may have been mirrored or rotated to face left. Each one keeps the license of its photo, listed in `apps/importer/editorial/cutouts.json`.
 
+## Sizes
+
+FishBase gives the largest individual on record, and for some species also the common length and the length at maturity. Records are often twice the usual size, so drawings and scale bars use the typical length: the larger of the common length and the length at maturity. The second one matters because some common lengths come from samples of young fishes. When only the record is known, the drawing uses it and the page says so.
+
 ## What is missing, and why
 
 | Missing | Reason |
@@ -53,7 +57,8 @@ The importer waits between requests to respect the limits of each source. A comp
 1. `npm run cutouts -w @aquafy/importer` lists candidate photos in `apps/importer/cutouts/candidates.json`. Species with an approved cutout are skipped.
 2. Commit the list and run the **Cutouts** workflow. It produces transparent images and contact sheets as artifacts.
 3. Look at the sheets. Approve only whole fishes, alone, with intact fins and the right species. Add each one to `apps/importer/cutouts/picks.txt`.
-4. `python apps/importer/cutouts/publish.py <folder with the artifacts>`, then build the snapshot and load it.
+4. To redo approved cutouts instead, for example at another size, run the workflow with the list `picks.txt`, and look at the results again. Some come back with a second animal: keep the earlier cutout of those.
+5. `python apps/importer/cutouts/publish.py <folder with the artifacts>`, then build the snapshot and load it.
 
 ## Reporting a mistake
 
