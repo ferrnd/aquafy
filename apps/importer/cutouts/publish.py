@@ -80,7 +80,7 @@ def main(source: Path):
             image = image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         image = image.crop(image.getchannel("A").point(lambda alpha: 255 * (alpha > 12)).getbbox())
         image.thumbnail(SIZE, Image.Resampling.LANCZOS)
-        image.save(TARGET / f"{slug}.webp", quality=80, method=6)
+        image.save(TARGET / f"{slug}.webp", quality=82)
         published.append(
             {
                 "scientificName": photo["accepted"],
