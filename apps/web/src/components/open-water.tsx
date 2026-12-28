@@ -9,10 +9,10 @@ import { PauseIcon, PlayIcon } from './icons';
 
 /** Far fishes first: slug, height in the water, width, seconds to cross, head start, place when still. */
 const SWIMMERS = [
-  ['carcharodon-carcharias', '7%', 'clamp(13rem, 27vw, 27rem)', 64, 0.42, '58vw'],
+  ['carcharodon-carcharias', '13%', 'clamp(13rem, 27vw, 27rem)', 64, 0.42, '58vw'],
   ['coryphaena-hippurus', '40%', 'clamp(7rem, 12vw, 12rem)', 47, 0.8, '4vw'],
   ['pseudanthias-squamipinnis', '26%', 'clamp(4rem, 7vw, 7rem)', 40, 0.12, '78vw'],
-  ['zanclus-cornutus', '9%', 'clamp(6rem, 11vw, 11rem)', 43, 0.76, '9vw'],
+  ['zanclus-cornutus', '13%', 'clamp(6rem, 11vw, 11rem)', 43, 0.76, '9vw'],
   ['balistoides-conspicillum', '45%', 'clamp(7rem, 13vw, 13rem)', 38, 0.3, '66vw'],
   ['zebrasoma-flavescens', '19%', 'clamp(8rem, 14vw, 14rem)', 34, 0.6, '30vw'],
   ['gramma-loreto', '50%', 'clamp(5rem, 8vw, 8rem)', 31, 0.55, '45vw'],
@@ -51,7 +51,7 @@ export async function OpenWater({ locale, children }: { locale: AppLocale; child
         </div>
       </div>
       <div className="wrap pointer-events-none pb-10 *:pointer-events-auto lg:pb-14">{children}</div>
-      <label className="glass absolute right-[clamp(1rem,3.5vw,3rem)] bottom-6 grid size-12 cursor-pointer place-items-center rounded-full has-focus-visible:outline-3 has-focus-visible:outline-accent motion-reduce:hidden max-lg:top-24 max-lg:bottom-auto">
+      <label className="absolute right-[clamp(1rem,3.5vw,3rem)] bottom-6 grid size-12 cursor-pointer place-items-center rounded-full border border-line bg-surface has-focus-visible:outline-3 has-focus-visible:outline-accent motion-reduce:hidden max-lg:top-24 max-lg:bottom-auto">
         <input type="checkbox" className="pause peer sr-only" aria-label={t('pause')} />
         <PauseIcon className="peer-checked:hidden" />
         <PlayIcon className="hidden peer-checked:block" />

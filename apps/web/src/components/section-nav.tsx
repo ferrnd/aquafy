@@ -26,7 +26,7 @@ export function SectionNav({ label, items }: { label: string; items: { id: strin
     if (link) nav.current!.scrollTo({ left: link.offsetLeft - nav.current!.clientWidth / 2 + link.offsetWidth / 2 });
   }, [active]);
   return (
-    <nav ref={nav} aria-label={label} className="max-lg:glass sticky top-21 z-20 mt-4 overflow-x-auto max-lg:rounded-full max-lg:p-1.5 lg:top-26 lg:mt-0">
+    <nav ref={nav} aria-label={label} className="max-lg:float sticky top-21 z-20 mt-4 overflow-x-auto max-lg:rounded-full max-lg:p-1.5 lg:top-26 lg:mt-0">
       <ul className="flex gap-1 lg:flex-col">
         {items.map((item) => (
           <li key={item.id} className="shrink-0">

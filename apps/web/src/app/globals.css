@@ -156,10 +156,9 @@
   box-shadow: 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 0.38));
 }
 
-@utility glass {
+@utility float {
   border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
-  background: color-mix(in oklab, var(--color-surface) 80%, transparent);
-  backdrop-filter: blur(20px) saturate(1.8);
+  background: color-mix(in oklab, var(--color-surface) 94%, transparent);
 }
 
 /* Darkens the foot of a photo, for the words on it. */
@@ -297,6 +296,7 @@
 }
 
 /* ------------------------------------------------------------- open water */
+/* Only the fishes move: turning the light too halves the frame rate without a GPU. */
 
 .water {
   background:
@@ -336,21 +336,8 @@
     transparent 11deg
   );
   mask-image: radial-gradient(90% 85% at 72% 0%, black, transparent 80%);
-  filter: blur(10px);
-  transform-origin: 72% 0;
-  animation: rays 16s ease-in-out infinite alternate;
 }
-@keyframes rays {
-  from {
-    rotate: -5deg;
-    opacity: 0.55;
-  }
-  to {
-    rotate: 6deg;
-    opacity: 1;
-  }
-}
-.water:has(.pause:checked) :is(.swimmer, .swimmer > *, .rays) {
+.water:has(.pause:checked) :is(.swimmer, .swimmer > *) {
   animation-play-state: paused;
 }
 

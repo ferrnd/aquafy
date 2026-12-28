@@ -35,7 +35,7 @@ export function SiteHeader() {
   const t = useTranslations('nav');
   return (
     <header className="sticky top-0 z-40 px-[clamp(0.5rem,2.5vw,2rem)] pt-3">
-      <div className="glass mx-auto flex h-16 max-w-[86rem] items-center gap-1 rounded-full pr-2 pl-5 shadow-[0_12px_40px_-18px_rgb(4_8_40/0.45)]">
+      <div className="float mx-auto flex h-16 max-w-[86rem] items-center gap-1 rounded-full pr-2 pl-5 shadow-[0_12px_40px_-18px_rgb(4_8_40/0.45)]">
         <Link href="/" aria-label={t('home')} className="mr-1 shrink-0 rounded-full py-2 lg:mr-3">
           <Logo />
         </Link>
