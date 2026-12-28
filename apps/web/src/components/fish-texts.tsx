@@ -19,7 +19,7 @@ export function FishTexts({ fish, sections, lead = false }: { fish: FishDetail; 
     return (
       <p className="mt-2 text-[0.9rem] text-muted">
         {text.sourceUrl ? (
-          <a href={text.sourceUrl} rel="noreferrer" className="underline underline-offset-2 hover:text-teal">
+          <a href={text.sourceUrl} rel="noreferrer" className="underline underline-offset-2 hover:text-accent">
             {t('textFrom', { source })}
           </a>
         ) : (
@@ -35,13 +35,13 @@ export function FishTexts({ fish, sections, lead = false }: { fish: FishDetail; 
     <div className="max-w-[68ch] space-y-5">
       {local.map((text, index) => (
         <div key={text.section + text.provenance}>
-          <p className={`whitespace-pre-line ${lead && index === 0 ? 'font-serif text-xl leading-relaxed md:text-2xl md:leading-relaxed' : 'text-lg'}`}>{text.body}</p>
+          <p className={`whitespace-pre-line ${lead && index === 0 ? 'text-xl leading-snug font-medium text-pretty md:text-[1.75rem]' : 'text-lg'}`}>{text.body}</p>
           {credit(text)}
         </div>
       ))}
       {foreign.map((text) => (
         <details key={text.section + text.provenance} open={!local.length}>
-          <summary className="text-[0.95rem] font-medium text-teal">{t('englishNote', { source: t(`provenance.${text.provenance}`) })}</summary>
+          <summary className="text-[0.95rem] font-medium text-accent">{t('englishNote', { source: t(`provenance.${text.provenance}`) })}</summary>
           <p lang="en" className="mt-2 text-lg whitespace-pre-line">
             {text.body}
           </p>

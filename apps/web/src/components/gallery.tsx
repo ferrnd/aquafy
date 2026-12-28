@@ -22,16 +22,16 @@ export function Gallery({ images, name }: { images: Image[]; name: string }) {
 
   return (
     <>
-      <div ref={strip} className="grid auto-rows-[11rem] grid-cols-2 gap-2 md:auto-rows-[15rem] md:grid-cols-4">
+      <div ref={strip} className="grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[16rem] md:grid-cols-4">
         {images.map((image, position) => (
           <button
             key={image.url}
             type="button"
             onClick={() => setIndex(position)}
             aria-label={t('open', { number: position + 1, total: images.length })}
-            className={`relative overflow-hidden rounded-[3px] bg-foam ${position === 0 ? 'col-span-2 row-span-2' : ''}`}
+            className={`panel relative overflow-hidden bg-foam ${position === 0 ? 'col-span-2 row-span-2' : ''}`}
           >
-            <Photo src={image.url} alt={alt(image)} fill sizes={position === 0 ? '(min-width: 768px) 640px, 100vw' : '(min-width: 768px) 320px, 50vw'} className="object-cover transition-transform duration-300 hover:scale-[1.03]" />
+            <Photo src={image.url} alt={alt(image)} fill sizes={position === 0 ? '(min-width: 768px) 640px, 100vw' : '(min-width: 768px) 320px, 50vw'} className="object-cover transition-transform duration-700 ease-glide hover:scale-105" />
           </button>
         ))}
       </div>
@@ -47,7 +47,7 @@ export function Gallery({ images, name }: { images: Image[]; name: string }) {
           if (event.key === 'ArrowRight') move(1);
           if (event.key === 'ArrowLeft') move(-1);
         }}
-        className="on-dark m-0 h-dvh max-h-none w-screen max-w-none bg-abyss text-white"
+        className="on-dark m-0 h-dvh max-h-none w-screen max-w-none bg-night text-ink"
       >
         {current && (
           <div className="flex h-full flex-col">
@@ -61,10 +61,10 @@ export function Gallery({ images, name }: { images: Image[]; name: string }) {
               <Photo key={current.url} src={current.url} alt={alt(current)} fill sizes="100vw" className="object-contain" />
               {images.length > 1 && (
                 <>
-                  <button type="button" aria-label={t('previous')} onClick={() => move(-1)} className="absolute top-1/2 left-2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-abyss/75">
+                  <button type="button" aria-label={t('previous')} onClick={() => move(-1)} className="absolute top-1/2 left-2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-night/80">
                     <PreviousIcon />
                   </button>
-                  <button type="button" aria-label={t('next')} onClick={() => move(1)} className="absolute top-1/2 right-2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-abyss/75">
+                  <button type="button" aria-label={t('next')} onClick={() => move(1)} className="absolute top-1/2 right-2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-night/80">
                     <NextIcon />
                   </button>
                 </>

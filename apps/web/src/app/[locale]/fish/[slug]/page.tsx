@@ -7,7 +7,7 @@ import { CopyLink } from '@/components/copy-link';
 import { DepthGauge } from '@/components/depth-gauge';
 import { Facts } from '@/components/facts';
 import { FavoriteButton } from '@/components/favorite-button';
-import { FishArt } from '@/components/fish-art';
+import { FishArt, tintOf } from '@/components/fish-art';
 import { FishGrid } from '@/components/fish-card';
 import { FishTexts } from '@/components/fish-texts';
 import { FoodWebView } from '@/components/food-web';
@@ -20,7 +20,7 @@ import { WorldMap } from '@/components/world-map';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { apiOrNull, data, type FishCard, type FishDetail, type FoodWeb } from '@/lib/api';
-import { formatLength, formatRange, formatWeight } from '@/lib/measure';
+import { describeSize, formatDepth, formatLength, formatRange, formatWeight } from '@/lib/measure';
 import { pageMetadata, SITE_URL } from '@/lib/metadata';
 import { commonName, displayName, language } from '@/lib/names';
 
@@ -59,8 +59,9 @@ export default async function FishPage({ params }: Props) {
   setRequestLocale(locale);
   const fish = await read(slug, locale);
   if (!fish) notFound();
-  const [t, e, format, web, related] = await Promise.all([
+  const [t, card, e, format, web, related] = await Promise.all([
     getTranslations('fish'),
+    getTranslations('card'),
     getTranslations('enums'),
     getFormatter(),
     data<FoodWeb>(`/fish/predators/${fish.id}`),
@@ -71,6 +72,7 @@ export default async function FishPage({ params }: Props) {
   const lang = language(locale);
   const { conservation, reproduction, taxonomy, diet } = fish;
   const photo = fish.images[0];
+  const showPhoto = photo && !fish.cutout;
   const length = (cm: number | null) => cm && formatLength(cm, number);
   const lengthType = fish.lengthType && t.has(`body.lengthTypes.${fish.lengthType as 'TL'}`) ? t(`body.lengthTypes.${fish.lengthType as 'TL'}`) : null;
   const waters = fish.waters.length ? e(`water.${fish.waters.join('+') as 'FRESH'}`) : null;
@@ -87,6 +89,19 @@ export default async function FishPage({ params }: Props) {
       {taxonomy.family}
     </Link>
   );
+  const highlights = (
+    [
+      fish.typicalLength?.basis === 'COMMON' ? [t('body.commonLength'), length(fish.typicalLength.cm)] : [t('body.maxLength'), length(fish.maxLengthCm)],
+      [t('body.weight'), fish.maxWeightG && formatWeight(fish.maxWeightG, number)],
+      [t('habitat.depth'), fish.depthM.max && formatDepth(fish.depthM.max, number)],
+      [t('body.longevityWild'), years(fish.longevityWildY)],
+      [t('habitat.climate'), fish.climate && e(`climate.${fish.climate}`)],
+      [t('diet.category'), diet.category && e(`diet.${diet.category}`)],
+      [t('habitat.zone'), fish.zone && e(`zone.${fish.zone}`)],
+    ] as const
+  )
+    .filter(([, value]) => value)
+    .slice(0, 4);
   const sections = (
     ['overview', 'gallery', 'identity', 'body', 'habitat', 'diet', 'reproduction', 'conservation', 'aquarium', 'sources', 'related'] as const
   ).map((id) => ({ id, label: t(`sections.${id}`) }));
@@ -94,19 +109,19 @@ export default async function FishPage({ params }: Props) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(fish, locale, name) }} />
-      <header className="on-dark bg-deep text-white">
-        <div className={`mx-auto grid max-w-[100rem] ${photo ? 'lg:grid-cols-[1fr_1.15fr]' : ''}`}>
-          <div className="flex flex-col justify-center px-[clamp(1rem,4vw,3rem)] py-10 lg:py-16 xl:pl-[max(3rem,calc((100vw-82rem)/2+3rem))]">
-            <p className="text-white/80">
+      <header className="px-[clamp(0.5rem,2.5vw,2rem)] pt-3">
+        <div className={`tint panel mx-auto grid max-w-[86rem] overflow-hidden [--glow:70%_45%] ${showPhoto ? 'lg:grid-cols-2' : 'lg:grid-cols-[1fr_1.25fr]'}`} style={tintOf(fish)}>
+          <div className="flex flex-col justify-end p-6 sm:p-9 lg:min-h-[38rem] lg:p-12">
+            <p className="mb-auto pb-6 font-semibold tabular-nums">
               <span className="sr-only">{t('code')} </span>
               {fish.code}
             </p>
-            <h1 className="mt-3 text-[clamp(2.4rem,5vw,4.25rem)] leading-[1.04]">{commonName(fish, locale) ?? <em>{fish.scientificName}</em>}</h1>
-            {commonName(fish, locale) && <p className="binomial mt-2 text-2xl text-white/90">{fish.scientificName}</p>}
-            <p className="mt-5 text-lg text-white/90">
-              {[waters, fish.maxLengthCm && t('upTo', { length: length(fish.maxLengthCm)! })].filter(Boolean).join(', ')}
+            <h1 className="giant text-[clamp(2.5rem,5.4vw,5rem)] wrap-anywhere hyphens-auto">{commonName(fish, locale) ?? <em>{fish.scientificName}</em>}</h1>
+            {commonName(fish, locale) && <p className="binomial mt-4 text-2xl">{fish.scientificName}</p>}
+            <p className="mt-5 text-lg">
+              {[waters, describeSize(fish, card, number)].filter(Boolean).join(', ')}
               <br />
-              <Link href={`/families/${taxonomy.family.toLowerCase()}`} className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+              <Link href={`/families/${taxonomy.family.toLowerCase()}`} className="underline underline-offset-4">
                 {[taxonomy.family, fish.family.names[lang]].filter(Boolean).join(', ')}
               </Link>
             </p>
@@ -114,33 +129,45 @@ export default async function FishPage({ params }: Props) {
               <IucnBadge code={fish.iucn} large />
             </div>
             <div className="mt-8 flex flex-wrap gap-2">
-              <FavoriteButton id={fish.id} name={name} className="bg-white" />
+              <FavoriteButton id={fish.id} name={name} className="size-12" />
               <Link href={`/compare?ids=${fish.id}`} className="button-quiet">
                 {t('addCompare')}
               </Link>
               <CopyLink />
             </div>
           </div>
-          {photo && (
-            <figure className="relative min-h-72 md:min-h-[28rem] lg:min-h-[36rem]">
-              <Photo src={photo.url} alt={t('heroAlt', { name, author: photo.author })} fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgb(3_18_28/0.85)_45%)] px-4 pt-12 pb-3">
-                <PhotoCredit image={photo} className="text-white" />
+          {showPhoto ? (
+            <figure className="on-dark relative min-h-80 text-ink md:min-h-[30rem]">
+              <Photo src={photo.url} alt={t('heroAlt', { name, author: photo.author })} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 isolate p-5 pt-16">
+                <div className="scrim" />
+                <PhotoCredit image={photo} />
               </figcaption>
+            </figure>
+          ) : (
+            <figure className="flex min-h-72 flex-col p-6 max-lg:order-first max-lg:pb-0 sm:p-9 lg:p-12 lg:pl-0">
+              <div className="@container-size grid min-h-56 flex-1 grid-rows-[minmax(0,1fr)] place-items-center">
+                <FishArt fish={fish} priority sizes="(min-width: 1024px) 720px, 90vw" className="drift max-h-[34rem]" />
+              </div>
+              {fish.cutout && (
+                <figcaption className="max-lg:hidden">
+                  <PhotoCredit image={fish.cutout} className="text-right" />
+                </figcaption>
+              )}
             </figure>
           )}
         </div>
       </header>
 
-      <div className="wrap grid gap-x-14 pb-20 lg:grid-cols-[12.5rem_minmax(0,1fr)]">
-        <div className="max-lg:contents lg:pt-14">
+      <div className="wrap grid gap-x-14 pb-20 lg:grid-cols-[13rem_minmax(0,1fr)]">
+        <div className="max-lg:contents lg:pt-16">
           <SectionNav label={t('nav')} items={sections} />
         </div>
         <div className="min-w-0">
           {fish.notices.length > 0 && (
-            <aside aria-labelledby="notices" className="mt-10 border-l-4 border-coral bg-[#fdf1ee] p-5 lg:mt-14">
+            <aside aria-labelledby="notices" className="panel mt-10 bg-danger-soft p-6 lg:mt-16">
               <h2 id="notices" className="flex items-center gap-2 text-xl">
-                <WarningIcon className="text-coral" />
+                <WarningIcon className="text-danger" />
                 {t('notices.title')}
               </h2>
               <ul className="mt-3 max-w-[68ch] list-disc space-y-2 pl-5">
@@ -153,21 +180,14 @@ export default async function FishPage({ params }: Props) {
 
           <Section id="overview" title={t('sections.overview')} bare>
             <FishTexts fish={fish} sections={['SUMMARY', 'BIOLOGY']} lead />
-            <div className="mt-10 grid items-center gap-8 md:grid-cols-[1.3fr_1fr]">
-              <div className="grid aspect-[16/10] min-h-0 grid-rows-[minmax(0,1fr)] place-items-center rounded-[3px] bg-plate p-8">
-                <FishArt fish={fish} sizes="(min-width: 1024px) 520px, 90vw" className="max-h-full" />
-              </div>
-              <Facts
-                columns=""
-                items={[
-                  [t('body.maxLength'), length(fish.maxLengthCm)],
-                  [t('habitat.zone'), fish.zone && e(`zone.${fish.zone}`)],
-                  [t('habitat.climate'), fish.climate && e(`climate.${fish.climate}`)],
-                  [t('diet.category'), diet.category && e(`diet.${diet.category}`)],
-                ]}
-              />
-            </div>
-            {fish.cutout && <PhotoCredit image={fish.cutout} className="mt-3 text-muted" />}
+            <dl className="mt-10 grid grid-cols-2 gap-3 xl:grid-cols-4">
+              {highlights.map(([label, value]) => (
+                <div key={label} className="panel flex flex-col justify-between gap-6 bg-plate p-5">
+                  <dt className="text-[0.95rem] text-muted">{label}</dt>
+                  <dd className="title text-[clamp(1.35rem,2vw,1.75rem)]">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </Section>
 
           <Section id="gallery" title={t('sections.gallery')}>
@@ -190,7 +210,7 @@ export default async function FishPage({ params }: Props) {
             />
             {fish.synonyms.length > 0 && (
               <details className="mt-4">
-                <summary className="font-medium text-teal">
+                <summary className="font-medium text-accent">
                   {t('identity.synonyms')} ({number(fish.synonyms.length)})
                 </summary>
                 <ul className="mt-3 gap-x-10 text-[0.95rem] sm:columns-2">
@@ -254,7 +274,7 @@ export default async function FishPage({ params }: Props) {
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {fish.habitats.map((habitat) => (
                         <li key={habitat.slug}>
-                          <Link href={`/habitats/${habitat.slug}`} className="flex min-h-10 items-center rounded-full bg-foam px-4 hover:bg-line">
+                          <Link href={`/habitats/${habitat.slug}`} className="chip">
                             {habitat.name}
                           </Link>
                         </li>
@@ -267,7 +287,7 @@ export default async function FishPage({ params }: Props) {
             </div>
             {fish.waterBodies.length > 0 && (
               <details className="mt-8" open={fish.waterBodies.length <= 12}>
-                <summary className="font-medium text-teal">
+                <summary className="font-medium text-accent">
                   {t('habitat.waterBodies')} ({number(fish.waterBodies.length)})
                 </summary>
                 <p lang="en" className="mt-2 text-[0.95rem]">
@@ -316,8 +336,8 @@ export default async function FishPage({ params }: Props) {
           </Section>
 
           <Section id="conservation" title={t('sections.conservation')}>
-            <div className="mb-6 rounded-[3px] bg-plate p-5">
-              <h3 className="mb-3 font-sans text-base font-normal tracking-normal text-muted">{t('conservation.status')}</h3>
+            <div className="panel mb-6 bg-plate p-6">
+              <h3 className="mb-3 text-base font-normal tracking-normal text-muted [font-stretch:100%]">{t('conservation.status')}</h3>
               <IucnBadge code={fish.iucn} large />
               {fish.iucn === 'NE' ? (
                 <p className="mt-3">{t('conservation.notEvaluated')}</p>
@@ -370,7 +390,7 @@ export default async function FishPage({ params }: Props) {
           <Section id="sources" title={t('sections.sources')}>
             <p className="text-lg">{t('sources.completeness', { value: fish.quality.completeness })}</p>
             <div aria-hidden="true" className="mt-2 h-2 max-w-md rounded-full bg-line">
-              <div className="h-full rounded-full bg-teal" style={{ width: `${fish.quality.completeness}%` }} />
+              <div className="h-full rounded-full bg-accent" style={{ width: `${fish.quality.completeness}%` }} />
             </div>
             <div className="mt-6">
               <Facts
@@ -390,7 +410,7 @@ export default async function FishPage({ params }: Props) {
             )}
             {fish.references.length > 0 && (
               <details className="mt-5">
-                <summary className="font-medium text-teal">{t('sources.references', { count: fish.references.length })}</summary>
+                <summary className="font-medium text-accent">{t('sources.references', { count: fish.references.length })}</summary>
                 <ol lang="en" className="mt-3 list-decimal space-y-2 pl-6 text-[0.95rem]">
                   {fish.references.map((reference) => (
                     <li key={reference.id}>
@@ -424,8 +444,8 @@ export default async function FishPage({ params }: Props) {
 
 function Section({ id, title, bare = false, children }: { id: string; title: string; bare?: boolean; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-32 pt-14 lg:scroll-mt-20">
-      <h2 id={`${id}-title`} className={bare ? 'sr-only' : 'mb-6 text-3xl md:text-4xl'}>
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 pt-16 lg:scroll-mt-16 lg:pt-20">
+      <h2 id={`${id}-title`} className={bare ? 'sr-only' : 'mb-8 text-[clamp(2rem,4vw,3.25rem)]'}>
         {title}
       </h2>
       {children}

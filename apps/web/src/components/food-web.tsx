@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation';
 import type { FoodWeb } from '@/lib/api';
 import type { FishCard } from '@/lib/client-api';
 import { commonName, displayName } from '@/lib/names';
-import { FishArt } from './fish-art';
+import { FishArt, tintOf } from './fish-art';
 
 type FoodLink = FoodWeb['predators'][number];
 
@@ -15,7 +15,7 @@ export function FoodWebView({ web, fish }: { web: FoodWeb; fish: FishCard }) {
   return (
     <div className="mt-10 grid gap-8 md:grid-cols-[1fr_12rem_1fr] md:items-center">
       <Side title={t('predators')} links={web.predators} total={web.predatorsTotal} />
-      <div className="rounded-[3px] bg-plate p-4 text-center max-md:order-first">
+      <div className="tint panel p-5 text-center max-md:order-first" style={tintOf(fish)}>
         <FishArt fish={fish} sizes="180px" decorative className="mx-auto max-h-24" />
         <p className="mt-3 leading-snug font-semibold">{displayName(fish, locale)}</p>
       </div>
@@ -43,7 +43,7 @@ function Side({ title, links, total }: { title: string; links: FoodLink[]; total
             )}
             <span>
               {link.fish ? (
-                <Link href={`/fish/${link.fish.slug}`} className="font-medium after:absolute after:inset-0 hover:text-teal">
+                <Link href={`/fish/${link.fish.slug}`} className="font-medium after:absolute after:inset-0 hover:text-accent">
                   {commonName(link.fish, locale) ?? <span className="binomial">{link.scientificName}</span>}
                 </Link>
               ) : (

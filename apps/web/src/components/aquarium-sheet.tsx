@@ -27,8 +27,8 @@ export function AquariumSheet({ fish }: { fish: FishDetail }) {
       <FishTexts fish={fish} sections={['AQUARIUM']} />
       {hasCare && (
         <>
-          {care.provenance !== 'EDITORIAL' && <p className="mt-4 max-w-[68ch] border-l-4 border-[#c98a16] pl-4">{t('partial')}</p>}
-          <dl className="mt-8 grid gap-px overflow-hidden rounded-[3px] bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {care.provenance !== 'EDITORIAL' && <p className="mt-4 max-w-[68ch] rounded-3xl bg-caution-soft px-5 py-4">{t('partial')}</p>}
+          <dl className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {(
               [
                 [t('suitability'), care.suitability && e(`suitability.${care.suitability}`)],
@@ -42,9 +42,9 @@ export function AquariumSheet({ fish }: { fish: FishDetail }) {
                 [t('group'), care.minGroup && t('groupValue', { count: care.minGroup })],
               ] as const
             ).map(([label, value]) => (
-              <div key={label} className="bg-plate p-4">
+              <div key={label} className="panel flex flex-col justify-between gap-5 bg-plate p-5">
                 <dt className="text-[0.95rem] text-muted">{label}</dt>
-                <dd className="mt-1 font-serif text-xl leading-snug">{value || '—'}</dd>
+                <dd className="mt-1 title text-xl leading-snug">{value || '—'}</dd>
               </div>
             ))}
           </dl>

@@ -13,7 +13,7 @@ export function FavoriteButton({ id, name, className = '' }: { id: number; name:
       aria-pressed={saved}
       aria-label={t(saved ? 'unfavorite' : 'favorite', { name })}
       onClick={() => toggleFavorite(id)}
-      className={`grid size-11 place-items-center rounded-full text-muted hover:text-coral aria-pressed:text-coral aria-pressed:[&_path]:fill-current ${className}`}
+      className={`grid size-11 place-items-center rounded-full bg-surface/75 text-ink transition-[color,scale] hover:text-danger active:scale-90 aria-pressed:text-danger aria-pressed:[&_path]:fill-current ${className}`}
     >
       <HeartIcon />
     </button>

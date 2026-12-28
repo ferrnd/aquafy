@@ -15,30 +15,30 @@ export function DepthGauge({ depth, common }: { depth: Range; common: Range }) {
       ? t('depthMax', { max: formatDepth(depth.max, format) })
       : t('depthRange', { min: formatDepth(depth.min, format), max: formatDepth(depth.max, format) });
   return (
-    <figure className="on-dark rounded-[3px] bg-abyss p-5 text-white">
+    <figure className="on-dark panel bg-night p-6 text-ink">
       <figcaption>
-        <span className="font-serif text-xl">{t('depth')}</span>
-        <span className="mt-1 block text-white/85">{label}</span>
+        <span className="title text-xl">{t('depth')}</span>
+        <span className="mt-1 block">{label}</span>
         {common.min !== null && common.max !== null && (
-          <span className="block text-white/70">
+          <span className="block text-muted">
             {t('commonDepth', { min: formatDepth(common.min, format), max: formatDepth(common.max, format) })}
           </span>
         )}
       </figcaption>
       <div className="mt-5 flex h-80 gap-4" aria-hidden="true">
-        <div className="relative w-14 shrink-0 text-right text-[0.8rem] text-white/70">
+        <div className="relative w-14 shrink-0 text-right text-[0.8rem] text-muted">
           {DEPTH_STOPS.map((stop) => (
             <span key={stop} className="absolute right-0 -translate-y-1/2" style={{ top: `${depthPosition(stop) * 100}%` }}>
               {formatDepth(stop, format)}
             </span>
           ))}
         </div>
-        <div className="relative flex-1 bg-[linear-gradient(#5fbcc7,#1580a0_18%,#0b4f78_38%,#072a40_62%,#020a10)]">
+        <div className="relative flex-1 overflow-hidden rounded-2xl bg-[linear-gradient(oklch(0.8_0.12_225),oklch(0.55_0.19_255)_18%,oklch(0.42_0.17_260)_38%,oklch(0.24_0.08_263)_62%,oklch(0.1_0.02_265))]">
           {DEPTH_STOPS.slice(1, -1).map((stop) => (
             <span key={stop} className="absolute inset-x-0 border-t border-white/20" style={{ top: `${depthPosition(stop) * 100}%` }} />
           ))}
           <span
-            className="absolute inset-x-3 min-h-1.5 rounded-[3px] bg-white/25 ring-2 ring-white"
+            className="absolute inset-x-3 min-h-2 rounded-xl bg-signal/35 ring-2 ring-signal"
             style={{ top: `${top}%`, height: `${Math.max(1.5, bottom - top)}%` }}
           />
         </div>

@@ -15,7 +15,7 @@ const path = geoPath(projection).digits(1);
 const shapes = land.map((country) => ({ id: Number(country.id), d: path(country) ?? '' }));
 const mapped = new Set(shapes.map((shape) => shape.id));
 
-const GROUPS = { native: '#0a736e', introduced: '#c98a16', uncertain: '#8fa3ad' };
+const GROUPS = { native: 'fill-chart bg-chart', introduced: 'fill-chart-warm bg-chart-warm', uncertain: 'fill-rule bg-rule' };
 const groupOf = (status: FishDetail['countries'][number]['status']): keyof typeof GROUPS =>
   status === 'NATIVE' || status === 'ENDEMIC' ? 'native' : status === 'INTRODUCED' ? 'introduced' : 'uncertain';
 
@@ -38,11 +38,11 @@ export function WorldMap({ countries, images, name }: { countries: FishDetail['c
     <figure>
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={t('mapAlt', { name })} className="h-auto w-full">
         {shapes.map((shape) => (
-          <path key={shape.id} d={shape.d} fill={groups.has(shape.id) ? GROUPS[groups.get(shape.id)!] : '#dde6e7'} stroke="white" strokeWidth="0.6" />
+          <path key={shape.id} d={shape.d} className={`stroke-ground ${groups.has(shape.id) ? GROUPS[groups.get(shape.id)!] : 'fill-foam'}`} strokeWidth="0.6" />
         ))}
         {/* Islands and territories too small for the map shapes are listed below. */}
         {points.map((point) => (
-          <circle key={point.url} cx={point.x} cy={point.y} r="5" fill="#c8412b" stroke="white" strokeWidth="1.5" />
+          <circle key={point.url} cx={point.x} cy={point.y} r="5.5" className="fill-chart-point stroke-ground" strokeWidth="1.5" />
         ))}
       </svg>
       <figcaption className="mt-3">
@@ -51,19 +51,19 @@ export function WorldMap({ countries, images, name }: { countries: FishDetail['c
             .filter((group) => used.has(group))
             .map((group) => (
               <li key={group} className="flex items-center gap-2">
-                <span className="size-3.5 rounded-[2px]" style={{ backgroundColor: GROUPS[group] }} />
+                <span className={`size-3.5 rounded-[4px] ${GROUPS[group]}`} />
                 {t(group)}
               </li>
             ))}
           {points.length > 0 && (
             <li className="flex items-center gap-2">
-              <span className="size-3 rounded-full bg-coral" />
+              <span className="size-3 rounded-full bg-chart-point" />
               {t('photoPoint')}
             </li>
           )}
         </ul>
         <details className="mt-3" open={countries.length <= 12 || isSmall && countries.length <= 20}>
-          <summary className="font-medium text-teal">{t('countries', { count: countries.length })}</summary>
+          <summary className="font-medium text-accent">{t('countries', { count: countries.length })}</summary>
           <p className="mt-2 text-[0.95rem] leading-relaxed">
             {list(sorted.map((country) => country.names[locale] + (country.status === 'NATIVE' ? '' : ` (${status(country.status)})`)))}
           </p>
