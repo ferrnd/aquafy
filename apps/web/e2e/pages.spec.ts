@@ -44,8 +44,13 @@ for (const [locale, lang] of Object.entries(LANGUAGES)) {
       const width = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, window: window.innerWidth }));
       expect(width.page, 'the page scrolls sideways').toBeLessThanOrEqual(width.window);
 
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-      expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
+      for (const theme of ['light', 'dark']) {
+        // Without motion, so that no color is read in the middle of a transition.
+        await page.emulateMedia({ colorScheme: theme as 'light', reducedMotion: 'reduce' });
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+        expect(violations.map(({ id, nodes }) => `${theme} ${id}: ${nodes.map((node) => node.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
+      }
       expect(problems).toEqual([]);
     });
   }
