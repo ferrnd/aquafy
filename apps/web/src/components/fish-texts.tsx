@@ -39,8 +39,8 @@ export function FishTexts({ fish, sections, lead = false }: { fish: FishDetail; 
           <p className={`whitespace-pre-line ${lead && index === 0 ? 'text-xl leading-snug font-medium text-pretty md:text-[1.75rem]' : 'text-lg'}`}>{text.body}</p>
           {credit(text)}
           {text.original && (
-            <details className="mt-1">
-              <summary className="text-[0.9rem] font-medium text-accent">{t('showOriginal')}</summary>
+            <details>
+              <summary className="py-2 text-[0.9rem] font-medium text-accent">{t('showOriginal')}</summary>
               <p lang={text.original.locale} className="mt-2 whitespace-pre-line">
                 {text.original.body}
               </p>
