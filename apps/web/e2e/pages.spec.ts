@@ -3,13 +3,20 @@ import { expect, test } from '@playwright/test';
 
 const PAGES = [
   '',
-  '/fish',
-  '/fish?water=FRESH&country=BR&sort=-length',
-  '/fish?q=zzzzzz',
-  '/fish/paracheirodon-innesi',
-  '/fish/carcharodon-carcharias',
+  '/species',
+  '/species?water=FRESH&country=BR&sort=-length',
+  '/species?q=zzzzzz',
+  '/species/paracheirodon-innesi',
+  '/species/carcharodon-carcharias',
   // A species with little data and no photo must still read well.
-  '/fish/abactochromis-labrosus',
+  '/species/abactochromis-labrosus',
+  // A whale, a prehistoric animal and a jellyfish leave out what does not apply to them.
+  '/species/balaenoptera-musculus',
+  '/species/otodus-megalodon',
+  '/species/cyanea-capillata',
+  '/species?extinct=true',
+  '/legends',
+  '/legends/kraken',
   '/habitats',
   '/habitats/reefs',
   '/families',
