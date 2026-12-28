@@ -65,16 +65,17 @@ npm run migrate:dev -w @aquafy/database -- --name add_x    # create after editin
 
 | Records | Number |
 | --- | ---: |
-| Species | 36,128 |
+| Species | 36,845, of which 709 are not fishes and 25 are prehistoric |
 | Common names, synonyms and family searchable for | every species |
-| Occurrences by country | 183,148 |
-| Descriptive texts | 77,593 |
-| Photos | 53,759, of 15,238 species |
-| Cutouts | 1,180 |
-| Aquarium profiles | 3,855 |
+| Occurrences by country | 197,854 |
+| Descriptive texts | 156,281, of which 75,525 are machine translations |
+| Photos | 59,913, of 15,897 species |
+| Cutouts | 1,394, of which 44 are drawings |
+| Legends | 25 |
+| Aquarium profiles | 3,857 |
 | Prices observed | 91, of 51 species |
-| Feeding records | 8,017 |
-| Cited works | 17,018 |
+| Feeding records | 11,035 |
+| Cited works | 18,507 |
 
 ## Backup
 

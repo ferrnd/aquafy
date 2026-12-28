@@ -21,7 +21,8 @@ The files in `apps/importer/editorial` were written for this project from cited 
 - `extinct.json`: 25 prehistoric animals. Ages and sizes are estimates from fossils, and texts say when studies disagree
 - `legends.json`: 25 creatures of folklore, kept apart from the species
 - `sea-life.json`: which animals of SeaLifeBase enter the catalogue, by group
-- `artwork.json`: drawings, reconstructions and fossils used where no photo shows the whole animal
+- `artwork.json`: drawings, reconstructions and fossils. Some give the cutout of animals that no photo shows whole. The others are drawings that iNaturalist lists as photos, and stay out of the galleries
+- `wrong-lengths.json`: species whose length in the source is ten times wrong
 - `prices.json`: prices seen in Brazilian shops on 27 December 2026, with shop, address and date. They are observations, not an average of the market
 - `portuguese-names.json`, `family-names.json`, `habitats.json`, `glossary.json`
 
@@ -48,6 +49,8 @@ A translation is refused when a number or a scientific name does not survive, an
 ## Sizes
 
 FishBase and SeaLifeBase give the largest individual on record, and for some species also the common length and the length at maturity. Records are often twice the usual size, so drawings and scale bars use the typical length: the larger of the common length and the length at maturity. The second one matters because some common lengths come from samples of young fishes. When only the record is known, the drawing uses it and the page says so.
+
+Some records are ten times wrong in the source, most of them millimetres typed as centimetres. `wrong-lengths.json` lists the 82 found by comparing each species with its genus. Those pages show no length instead of a guess.
 
 The bar on each page goes from the typical length to the record. For prehistoric animals it goes from the lowest to the highest estimate.
 

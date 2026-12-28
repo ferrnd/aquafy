@@ -14,6 +14,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - **A size bar** on species pages. Dragging it makes the animal grow beside a person, from its usual size to the record
 - **Results while typing**, in the catalogue and in the header, from the first letter
 - **Portuguese version of the FishBase notes**, made by an open translation model, labelled as automatic and refused when a number or a scientific name is lost
+- **Cutouts of 214 more animals**, with whales, seals, penguins, turtles and every prehistoric animal
 - `group`, `extinct` and `lived` in the API, `GET /legends`, and `isDrawing` for pictures that are not photos
 - **Dark theme.** The site follows the system until the reader picks a theme in the header, and remembers the choice
 - **A new visual identity** taken from the blue tang, *Paracanthurus hepatus*: cobalt, black and yellow, wide type, rounded panels, and plates tinted with the color of each fish
@@ -31,6 +32,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - A search typed before the page finished loading now gets suggestions
+- 82 species no longer show a length that is ten times wrong in the source, such as gobies of 1 cm listed with 10 cm
+- Old plates and drawings uploaded to iNaturalist no longer appear as photos
 
 ## [1.0.0] - 2026-12-27
 
