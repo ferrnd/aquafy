@@ -154,7 +154,7 @@ export default async function FishPage({ params }: Props) {
           ) : (
             <figure className="flex min-h-72 flex-col p-6 max-lg:order-first max-lg:pb-0 sm:p-9 lg:p-12 lg:pl-0">
               <div className="@container-size grid min-h-56 flex-1 grid-rows-[minmax(0,1fr)] place-items-center">
-                <FishArt fish={fish} priority sizes="(min-width: 1024px) 720px, 90vw" className="drift max-h-[34rem]" />
+                <FishArt fish={fish} priority sizes="(min-width: 1024px) 720px, 90vw" className="drift max-h-[min(34rem,94cqh)]" />
               </div>
               {fish.cutout && (
                 <figcaption className="max-lg:hidden">

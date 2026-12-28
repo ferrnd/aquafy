@@ -253,3 +253,12 @@ test('addresses of the first version lead to the new ones', async ({ request }) 
   expect(response.status()).toBe(308);
   expect(response.headers().location).toContain('/en/species/paracheirodon-innesi');
 });
+
+test('a standing animal stays inside the header and above its credit', async ({ page }) => {
+  await page.goto('/pt-BR/species/aptenodytes-patagonicus');
+  const art = page.locator('article header figure');
+  const [picture, area] = await Promise.all([art.locator('img').boundingBox(), art.locator('div').first().boundingBox()]);
+  expect(picture!.height).toBeGreaterThan(150);
+  expect(picture!.y).toBeGreaterThanOrEqual(area!.y - 1);
+  expect(picture!.y + picture!.height).toBeLessThanOrEqual(area!.y + area!.height + 1);
+});
