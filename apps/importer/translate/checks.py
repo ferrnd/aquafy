@@ -45,8 +45,12 @@ CORRECTIONS = [
     (r"clutch", r"embreagens", "posturas"),
     (r"clutch", r"embreagem", "postura"),
     (r"litter", r"lixo foliar|lixo de folhas?|folhas? de lixo", "folhiço"),
+    (r"\blitter\b", r"\blixo\b", "folhiço"),
     (r"cobble", r"paralelepípedo", "calhau"),
     (r"rubble", r"escombros de cora", "fragmentos de cora"),
+    (r"^(?=.*rubble)(?=.*(?:coral|reef))", r"escombros", "fragmentos de coral"),
+    (r"rubble", r"\b([nd]?)os escombros", r"\1o cascalho"),
+    (r"rubble", r"escombros", "cascalho"),
     (r"patch reef", r"recifes de (?:remendos?|retalhos?)", "recifes isolados"),
     (r"\bfan(?:s|ned|ning)?\b", r"abafad", "ventilad"),
     (r"fork length|\bFL\b", r"comprimento d[eo] garfo", "comprimento furcal"),
@@ -60,7 +64,12 @@ CORRECTIONS = [
     (r"skate", r"\bum patinador", "uma raia"),
     (r"skate", r"\bo(s?) patinador(?:es)?", r"a\1 raia\1"),
     (r"skate", r"patinadores", "raias"),
-    (r"school", r"(espécies?|peixes?) de escola", r"\1 de cardume"),
+    (r"school", r"(espécies?|peixes?) de escola\b", r"\1 de cardume"),
+    (r"school", r"escola(?:rização|mento) de espécies", "espécie de cardume"),
+    (r"school", r"escola(?:rização|mento)", "formação de cardumes"),
+    (r"school", r"não[- ]escolar(?:es)?\b", "que não formam cardumes"),
+    (r"school", r"escolar(?:es)?\b", "de cardume"),
+    (r"(?:eggs|or|and) fry\b", r"\bou fritar", "ou alevinos"),
     (r"game fish", r"pescadores de jogo", "pescadores esportivos"),
     (r"spinner dolphin", r"golfinhos?-girantes?", "golfinhos-rotadores"),
     (r"^(?!.*(?:Netherland|Dutch)).*Antilles", r"Antilhas Holandesas", "Antilhas"),
@@ -141,6 +150,8 @@ if __name__ == "__main__":
     assert reword("Fry form large schools. Reaches 96 cm TL.") == "The fry form large shoals. Reaches 96 cm in total length."
     assert finish("Found in tide pools.", "Encontrado em piscinas de maré.") == "Encontrado em poças de maré."
     assert finish("Clutch size is 30.", "O tamanho da embreagem é 30.") == "O tamanho da postura é 30."
+    assert finish("Schooling species.", "Escolarização de espécies.") == "Espécie de cardume."
+    assert finish("Over rubble near reefs.", "Sobre escombros perto de recifes.") == "Sobre fragmentos de coral perto de recifes."
     assert finish("Found in seagrass beds.", "Em camas rasas de ervas marinhas.") == "Em pradarias rasas de ervas marinhas."
     assert finish("From the Netherlands Antilles.", "Das Antilhas Holandesas.") == "Das Antilhas Holandesas."
     assert finish("Viviparous. Larvophile mouthbrooder.", "Viviparo. Larvophile mouthbrooder (em inglês).") == "Vivíparo. Incubador bucal larvófilo."
