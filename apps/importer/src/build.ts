@@ -473,7 +473,7 @@ export async function build() {
       observations: taxon && observations.get(taxon.id),
       commons: commons.get(id),
     });
-    photos.forEach((photo, position) => out.SpeciesImage.push({ speciesId: id, kind: 'PHOTO', position, ...photo }));
+    photos.forEach((photo, position) => out.SpeciesImage.push({ speciesId: id, kind: 'PHOTO', position, ...photo, color: null }));
     for (const [position, { scientificName: _, file, ...cutout }] of (cutouts.get(scientificName) ?? []).entries()) {
       out.SpeciesImage.push({
         speciesId: id,

@@ -736,6 +736,8 @@ model SpeciesImage {
   longitude   Float?
   takenAt     DateTime?   @db.Date
   lifeStage   LifeStage?
+  /// Main color of a cutout, as #rrggbb. Null for photos.
+  color       String?
 
   @@unique([speciesId, url])
   @@index([speciesId, kind, position])
