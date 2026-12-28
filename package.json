@@ -19,7 +19,7 @@
     "lint": "eslint --max-warnings 0"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "typescript": "5.9",
