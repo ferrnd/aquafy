@@ -38,6 +38,41 @@ BRAZILIAN = [
     ("tónic", "tônic"), ("fenómeno", "fenômeno"),
 ]
 
+# Wrong choices of the model, corrected only where the English shows what was meant.
+CORRECTIONS = [
+    (r"shel(?:f|ves)", r"prateleira", "plataforma"),
+    (r"slope", r"inclinação superior", "encosta superior"),
+    (r"clutch", r"embreagens", "posturas"),
+    (r"clutch", r"embreagem", "postura"),
+    (r"litter", r"lixo foliar|lixo de folhas?|folhas? de lixo", "folhiço"),
+    (r"cobble", r"paralelepípedo", "calhau"),
+    (r"rubble", r"escombros de cora", "fragmentos de cora"),
+    (r"patch reef", r"recifes de (?:remendos?|retalhos?)", "recifes isolados"),
+    (r"\bfan(?:s|ned|ning)?\b", r"abafad", "ventilad"),
+    (r"fork length|\bFL\b", r"comprimento d[eo] garfo", "comprimento furcal"),
+    (r"tendril", r"varões", "filamentos"),
+    (r"\bruns\b", r"pistas", "corredeiras"),
+    (r"\bruns\b", r"corredores", "trechos"),
+    (r"overhang", r"sobressalente", "pendente"),
+    (r"\bbeds?\b", r"cama(s?)(?= (?:\w+ )?de (?:ervas|algas|grama|capim))", r"pradaria\1"),
+    (r"\bbeds?\b", r"cama(s?)\b", r"camada\1"),
+    (r"surf", r"zona de surfe?\b", "zona de arrebentação"),
+    (r"skate", r"\bum patinador", "uma raia"),
+    (r"skate", r"\bo(s?) patinador(?:es)?", r"a\1 raia\1"),
+    (r"skate", r"patinadores", "raias"),
+    (r"school", r"(espécies?|peixes?) de escola", r"\1 de cardume"),
+    (r"game fish", r"pescadores de jogo", "pescadores esportivos"),
+    (r"spinner dolphin", r"golfinhos?-girantes?", "golfinhos-rotadores"),
+    (r"^(?!.*(?:Netherland|Dutch)).*Antilles", r"Antilhas Holandesas", "Antilhas"),
+    (r"mouthbrooder", r"(?:ovophilic|ovophile) mouthbrooder", "incubador bucal ovofílico"),
+    (r"mouthbrooder", r"(?:larvophilic|larvophile) mouthbrooder", "incubador bucal larvófilo"),
+    (r"mouthbrooder", r"maternal mouthbrooder|mouthbrooder maternal", "incubador bucal materno"),
+    (r"mouthbrooder", r"mouthbrooders", "incubadores bucais"),
+    (r"mouthbrooder", r"mouthbrooder", "incubador bucal"),
+    (r"", r"(vi|ovo|o)viparo", r"\1víparo"),
+    (r"", r" \(em inglês\)", ""),
+]
+
 
 def reword(source):
     for pattern, replacement in REWORD:
@@ -67,9 +102,16 @@ def localise(number):
     return number
 
 
+def like(old, new):
+    return new[:1].upper() + new[1:] if old[:1].isupper() else new
+
+
 def finish(source, translation):
     known = {re.sub(r"\D", "", number): localise(number) for number in NUMBER.findall(source)}
     text = NUMBER.sub(lambda match: known.get(re.sub(r"\D", "", match[0]), match[0]), translation).strip()
+    for meant, wrong, right in CORRECTIONS:
+        if re.search(meant, source, re.I | re.S):
+            text = re.sub(wrong, lambda match: like(match[0], match.expand(right)), text, flags=re.I)
     # The horny plates of whales share the word of the fins.
     return text if "baleen" in source.lower() else brazilian(text)
 
@@ -98,6 +140,10 @@ if __name__ == "__main__":
     assert finish("1.5 to 2,000 m", "1.5 a 2,000 m") == "1,5 a 2.000 m"
     assert reword("Fry form large schools. Reaches 96 cm TL.") == "The fry form large shoals. Reaches 96 cm in total length."
     assert finish("Found in tide pools.", "Encontrado em piscinas de maré.") == "Encontrado em poças de maré."
+    assert finish("Clutch size is 30.", "O tamanho da embreagem é 30.") == "O tamanho da postura é 30."
+    assert finish("Found in seagrass beds.", "Em camas rasas de ervas marinhas.") == "Em pradarias rasas de ervas marinhas."
+    assert finish("From the Netherlands Antilles.", "Das Antilhas Holandesas.") == "Das Antilhas Holandesas."
+    assert finish("Viviparous. Larvophile mouthbrooder.", "Viviparo. Larvophile mouthbrooder (em inglês).") == "Vivíparo. Incubador bucal larvófilo."
     assert finish("Baleen plates are black.", "As barbatanas são pretas.") == "As barbatanas são pretas."
     assert brazilian("Facto endémico; a espécie é endémica") == "Fato endêmico; a espécie é endêmica"
     assert problems("Eats 3 crabs.", "Come 4 caranguejos.", set()) == ["numbers"]
