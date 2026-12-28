@@ -1,0 +1,1227 @@
+[
+  {
+    "slug": "kraken",
+    "name": {
+      "en": "Kraken",
+      "pt": "Kraken"
+    },
+    "aliases": [
+      "Craken",
+      "Polvo gigante",
+      "Lula gigante"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "Norway and Iceland",
+      "pt": "Noruega e Islândia"
+    },
+    "lead": {
+      "en": "The sea monster of Norwegian sailors, so large that it could be taken for an island and pull down whole ships.",
+      "pt": "O monstro marinho dos marinheiros da Noruega, tão grande que podia ser confundido com uma ilha e afundar navios inteiros."
+    },
+    "story": {
+      "en": "Fishermen from Norway told of a creature that rose from the deep with arms like masts. The word appears in a Norwegian glossary of 1646, and the bishop Erik Pontoppidan made it famous in 1753. He wrote about an animal with many arms and a great reputation for sinking ships. In the 19th century the French naturalist Denys de Montfort drew a giant octopus embracing a sailing ship, and that picture became the face of the legend.",
+      "pt": "Pescadores da Noruega contavam de uma criatura que subia do fundo com braços do tamanho de mastros. A palavra aparece em um glossário norueguês de 1646, e o bispo Erik Pontoppidan a tornou famosa em 1753. Ele descreveu um animal de muitos braços, com grande fama de afundar navios. No século XIX, o naturalista francês Denys de Montfort desenhou um polvo gigante abraçando um navio a vela, e esse desenho virou o rosto da lenda."
+    },
+    "origin": {
+      "en": "The legend may come from sightings of the giant squid, which is real, lives in deep water and can pass 10 m with its tentacles. Dead or dying ones sometimes float to the surface.",
+      "pt": "A lenda pode ter nascido de encontros com a lula-gigante, que existe, vive em águas profundas e pode passar de 10 m contando os tentáculos. De vez em quando, uma delas aparece na superfície, morta ou morrendo."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kraken",
+      "https://en.wikipedia.org/wiki/Giant_squid"
+    ],
+    "animals": [
+      "Architeuthis dux"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Le_Poulpe_Colossal.jpg/330px-Le_Poulpe_Colossal.jpg",
+      "width": 1690,
+      "height": 2726,
+      "title": {
+        "en": "The Colossal Octopus, engraving of 1801",
+        "pt": "O polvo colossal, gravura de 1801"
+      },
+      "author": "Pierre Denys de Montfort",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Poulpe_Colossal.jpg"
+    }
+  },
+  {
+    "slug": "iara",
+    "name": {
+      "en": "Iara",
+      "pt": "Iara"
+    },
+    "aliases": [
+      "Uiara",
+      "Yara",
+      "Mãe-d'água",
+      "Mãe das águas",
+      "Sereia"
+    ],
+    "continent": "SOUTH_AMERICA",
+    "place": {
+      "en": "Rivers of Brazil",
+      "pt": "Rios do Brasil"
+    },
+    "lead": {
+      "en": "The lady of the waters, half woman and half fish, whose song draws people to the bottom of the river.",
+      "pt": "A senhora das águas, metade mulher e metade peixe, que atrai as pessoas para o fundo do rio com seu canto."
+    },
+    "story": {
+      "en": "She sits on the stones of the river combing her long hair and sings. Whoever hears her follows the voice into the water and does not come back, or comes back out of their mind. She is also called Uiara or Mãe-d'Água, the mother of the waters.",
+      "pt": "Ela fica nas pedras do rio, penteando os cabelos compridos, e canta. Quem escuta segue a voz para dentro da água e não volta, ou volta sem juízo. Também é chamada de Uiara ou Mãe-d'Água."
+    },
+    "origin": {
+      "en": "The folklorist Luís da Câmara Cascudo saw in her a mixture. The Portuguese brought the mermaids of Europe, and in Brazil they met older water spirits: the Ipupiara, a fish-man that ate people, and the great water snake of the Amazon. The name comes from Tupi and means lady of the water. In the same rivers, the stories of the pink river dolphin also speak of seduction.",
+      "pt": "O folclorista Luís da Câmara Cascudo via nela uma mistura. Os portugueses trouxeram as sereias da Europa, que aqui encontraram seres das águas mais antigos: o Ipupiara, um homem-peixe que devorava gente, e a grande cobra-d'água da Amazônia. O nome vem do tupi e quer dizer senhora das águas. Nos mesmos rios, as histórias do boto-cor-de-rosa também falam de sedução."
+    },
+    "sources": [
+      "https://pt.wikipedia.org/wiki/Iara",
+      "https://en.wikipedia.org/wiki/Iara_(mythology)"
+    ],
+    "animals": [
+      "Inia geoffrensis",
+      "Trichechus inunguis"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/01_-_Divulga%C3%A7%C3%A3o_de_Lendas_Brasileiras_-_Iara.jpg",
+      "width": 317,
+      "height": 315,
+      "title": {
+        "en": "Iara, Brazilian postage stamp of 1974",
+        "pt": "Iara, selo brasileiro de 1974"
+      },
+      "author": "Newton Cavalcanti",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:01_-_Divulga%C3%A7%C3%A3o_de_Lendas_Brasileiras_-_Iara.jpg"
+    }
+  },
+  {
+    "slug": "boto",
+    "name": {
+      "en": "Boto",
+      "pt": "Boto"
+    },
+    "aliases": [
+      "Boto cor-de-rosa",
+      "Encantado",
+      "Boto rosa"
+    ],
+    "continent": "SOUTH_AMERICA",
+    "place": {
+      "en": "Amazon",
+      "pt": "Amazônia"
+    },
+    "lead": {
+      "en": "On festival nights the pink river dolphin turns into a handsome man in white, dances with the girls and goes back to the river before dawn.",
+      "pt": "Nas noites de festa, o boto-cor-de-rosa vira um moço bonito de branco, dança com as moças e volta para o rio antes de amanhecer."
+    },
+    "story": {
+      "en": "He arrives alone at the party, elegant, and never takes off his hat, because it hides the hole that he breathes through. He charms a young woman, takes her to the river bank and disappears at sunrise. Months later, when a baby is born without a known father, people say that it is a child of the boto. In some places the females also take human form, and killing a dolphin brings bad luck.",
+      "pt": "Ele chega sozinho à festa, elegante, e nunca tira o chapéu, porque o chapéu esconde o buraco por onde ele respira. Encanta uma moça, leva-a para a beira do rio e some ao nascer do sol. Meses depois, quando nasce uma criança sem pai conhecido, dizem que é filho do boto. Em alguns lugares, as fêmeas também viram gente, e matar um boto dá azar."
+    },
+    "origin": {
+      "en": "The animal is real: the Amazon river dolphin, the largest dolphin of fresh water, which gets pinker with age and is curious about people. Researchers suggest that the story also served to explain pregnancies that a family did not want to talk about.",
+      "pt": "O animal existe: é o maior golfinho de água doce, fica mais rosado com a idade e tem curiosidade pelas pessoas. Pesquisadores sugerem que a história também servia para explicar gestações de que a família não queria falar."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Amazon_river_dolphin",
+      "https://en.wikipedia.org/wiki/Boto"
+    ],
+    "animals": [
+      "Inia geoffrensis",
+      "Sotalia fluviatilis"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Inia.jpg/330px-Inia.jpg",
+      "width": 3264,
+      "height": 2448,
+      "title": {
+        "en": "The real animal: an Amazon river dolphin",
+        "pt": "O animal de verdade: um boto-cor-de-rosa"
+      },
+      "author": "Dennis Otten",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inia.jpg"
+    }
+  },
+  {
+    "slug": "boiuna",
+    "name": {
+      "en": "Boiuna",
+      "pt": "Boiuna"
+    },
+    "aliases": [
+      "Cobra-grande",
+      "Cobra grande",
+      "Boiúna",
+      "Mboiaçu",
+      "Cobra Norato",
+      "Honorato"
+    ],
+    "continent": "SOUTH_AMERICA",
+    "place": {
+      "en": "Amazon",
+      "pt": "Amazônia"
+    },
+    "lead": {
+      "en": "The black snake of the Amazon, so large that it carves rivers and turns into a ship to deceive travellers.",
+      "pt": "A cobra preta da Amazônia, tão grande que abre rios e se transforma em navio para enganar os viajantes."
+    },
+    "story": {
+      "en": "Its eyes shine at night like two lanterns. It overturns canoes, imitates the shape of a boat to attract the shipwrecked and can take the form of a woman. In one version it had twins with a woman: Norato, who was good, and Maria Caninana, who sank boats. In Belém people say that it sleeps under the city, with the head beneath the cathedral and the tail beneath the basilica of Nazaré, and that if it wakes up the river will swallow everything.",
+      "pt": "Os olhos brilham à noite como duas lanternas. Ela vira canoas, imita a forma de um barco para atrair náufragos e pode aparecer como mulher. Em uma versão, teve gêmeos com uma mulher: Norato, que era bom, e Maria Caninana, que afundava embarcações. Em Belém, dizem que ela dorme debaixo da cidade, com a cabeça sob a Catedral da Sé e o corpo até a Basílica de Nazaré, e que, se acordar, o rio engole tudo."
+    },
+    "origin": {
+      "en": "The name comes from Tupi: mbói, snake, and una, black. The rivers of the region have the green anaconda, the heaviest snake alive. Long before there were people, Colombia had an even larger one, Titanoboa, but nobody ever saw it: it disappeared about 58 million years ago.",
+      "pt": "O nome vem do tupi: mbói, cobra, e una, preta. Os rios da região têm a sucuri-verde, a cobra mais pesada que existe hoje. Muito antes de haver gente, a Colômbia teve uma ainda maior, a Titanoboa, mas ninguém nunca a viu: ela desapareceu há cerca de 58 milhões de anos."
+    },
+    "sources": [
+      "https://pt.wikipedia.org/wiki/Boiuna",
+      "https://en.wikipedia.org/wiki/Boiuna",
+      "https://en.wikipedia.org/wiki/Titanoboa"
+    ],
+    "animals": [
+      "Titanoboa cerrejonensis"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Anaconda_al_acecho.JPG/330px-Anaconda_al_acecho.JPG",
+      "width": 3872,
+      "height": 2592,
+      "title": {
+        "en": "The real animal: a green anaconda in the water",
+        "pt": "O animal de verdade: uma sucuri-verde na água"
+      },
+      "author": "Daniel10ortegaven",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anaconda_al_acecho.JPG"
+    }
+  },
+  {
+    "slug": "yacumama",
+    "name": {
+      "en": "Yacumama",
+      "pt": "Yacumama"
+    },
+    "aliases": [
+      "Mãe da água",
+      "Yaku mama"
+    ],
+    "continent": "SOUTH_AMERICA",
+    "place": {
+      "en": "Amazon of Peru",
+      "pt": "Amazônia peruana"
+    },
+    "lead": {
+      "en": "The mother of the water, a snake of more than 50 m that protects the animals of the river.",
+      "pt": "A mãe da água, uma cobra de mais de 50 m que protege os animais do rio."
+    },
+    "story": {
+      "en": "In Quechua, yaku is water and mama is mother. She is said to suck in anything that passes within a hundred steps, and to shoot jets of water able to knock trees down. Before entering a river or a lake, people would blow a shell horn: if the Yacumama was there, she would show herself.",
+      "pt": "Em quéchua, yaku é água e mama é mãe. Dizem que ela suga tudo o que passa a cem passos de distância e lança jatos de água capazes de derrubar árvores. Antes de entrar em um rio ou lago, as pessoas tocavam uma concha: se a Yacumama estivesse ali, ela apareceria."
+    },
+    "origin": {
+      "en": "The great snakes of the Amazon are the likely model. Some people link the legend to Titanoboa, whose fossils are from Colombia, but that snake lived about 58 million years before the first humans.",
+      "pt": "As grandes cobras da Amazônia são o modelo provável. Há quem ligue a lenda à Titanoboa, cujos fósseis são da Colômbia, mas essa cobra viveu cerca de 58 milhões de anos antes dos primeiros humanos."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yacumama"
+    ],
+    "animals": [
+      "Titanoboa cerrejonensis"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/LA_YACUMAMA_Y_EL_PESCADOR_MEZQUINO.jpg/330px-LA_YACUMAMA_Y_EL_PESCADOR_MEZQUINO.jpg",
+      "width": 4032,
+      "height": 2268,
+      "title": {
+        "en": "The Yacumama and the greedy fisherman, sculpture in Ucayali, Peru",
+        "pt": "A Yacumama e o pescador mesquinho, escultura em Ucayali, no Peru"
+      },
+      "author": "Layza Gonzales",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:LA_YACUMAMA_Y_EL_PESCADOR_MEZQUINO.jpg"
+    }
+  },
+  {
+    "slug": "loch-ness-monster",
+    "name": {
+      "en": "Loch Ness Monster",
+      "pt": "Monstro do Lago Ness"
+    },
+    "aliases": [
+      "Nessie",
+      "Lago Ness",
+      "Monstro do lago"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "Loch Ness, Scotland",
+      "pt": "Lago Ness, Escócia"
+    },
+    "lead": {
+      "en": "The most famous lake monster in the world: a long neck, one or more humps, and no proof in almost a hundred years of search.",
+      "pt": "O monstro de lago mais famoso do mundo: um pescoço comprido, uma ou mais corcovas e nenhuma prova em quase cem anos de busca."
+    },
+    "story": {
+      "en": "In 1933 a local newspaper told of a couple who had seen an enormous animal rolling in the water. Months later another couple said that a creature with a long neck had crossed the road in front of their car. Then came the photo of 1934, with the neck rising from the lake. Nessie became one of the most loved characters of Scotland.",
+      "pt": "Em 1933, um jornal local contou que um casal tinha visto um animal enorme rolando na água. Meses depois, outro casal disse que uma criatura de pescoço comprido atravessou a estrada na frente do carro. Então veio a foto de 1934, com o pescoço saindo do lago. Nessie virou uma das personagens mais queridas da Escócia."
+    },
+    "origin": {
+      "en": "The photo was a hoax: a toy submarine with a head made of wood putty. The drawings of Nessie copy the plesiosaurs, sea reptiles that vanished 66 million years ago. In 2018 scientists collected DNA from the whole lake and found no reptile, but a lot of eel. A large eel could explain some of the sightings.",
+      "pt": "A foto era uma farsa: um submarino de brinquedo com uma cabeça de massa de madeira. Os desenhos de Nessie copiam os plesiossauros, répteis marinhos que sumiram há 66 milhões de anos. Em 2018, cientistas recolheram DNA do lago inteiro e não acharam nenhum réptil, mas encontraram muita enguia. Uma enguia grande poderia explicar parte dos relatos."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Loch_Ness_Monster"
+    ],
+    "animals": [
+      "Anguilla anguilla",
+      "Elasmosaurus platyurus"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Loch_Ness_Monster_Surgeon%27s_photograph.jpg/330px-Loch_Ness_Monster_Surgeon%27s_photograph.jpg",
+      "width": 2384,
+      "height": 2112,
+      "title": {
+        "en": "The hoax photo of 1934, made with a toy submarine",
+        "pt": "A foto falsa de 1934, feita com um submarino de brinquedo"
+      },
+      "author": "M. A. Wetherell",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loch_Ness_Monster_Surgeon%27s_photograph.jpg"
+    }
+  },
+  {
+    "slug": "leviathan",
+    "name": {
+      "en": "Leviathan",
+      "pt": "Leviatã"
+    },
+    "aliases": [
+      "Leviatan",
+      "Lotan"
+    ],
+    "continent": "ASIA",
+    "place": {
+      "en": "Middle East",
+      "pt": "Oriente Médio"
+    },
+    "lead": {
+      "en": "The giant serpent of the sea in the Hebrew Bible, a symbol of chaos that no human could tame.",
+      "pt": "A serpente gigante do mar na Bíblia hebraica, símbolo do caos que nenhum humano poderia domar."
+    },
+    "story": {
+      "en": "The Book of Job describes it with scales that no spear can pierce, a breath of fire and eyes that shine like the dawn. In the Psalms it plays in the sea. Later Jewish stories say that it eats a whale a day. It has older relatives: Lotan, the sea monster defeated by the god Baal in Canaanite myths.",
+      "pt": "O Livro de Jó o descreve com escamas que nenhuma lança atravessa, um sopro de fogo e olhos que brilham como a aurora. Nos Salmos, ele brinca no mar. Histórias judaicas posteriores dizem que ele come uma baleia por dia. Tem parentes mais antigos: Lotan, o monstro marinho derrotado pelo deus Baal nos mitos cananeus."
+    },
+    "origin": {
+      "en": "Scholars of the 19th century saw in it the crocodile or a whale. In modern Hebrew the word means whale, and Herman Melville used it for the sperm whales of Moby-Dick. The name also went to a real animal, Livyatan, a sperm whale that hunted other whales 9 million years ago.",
+      "pt": "Estudiosos do século XIX viam nele o crocodilo ou uma baleia. No hebraico moderno, a palavra quer dizer baleia, e Herman Melville a usou para os cachalotes de Moby Dick. O nome também foi parar em um animal de verdade, o Livyatan, um cachalote que caçava outras baleias há 9 milhões de anos."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Leviathan",
+      "https://en.wikipedia.org/wiki/Livyatan"
+    ],
+    "animals": [
+      "Physeter macrocephalus",
+      "Livyatan melvillei"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Destruction_of_Leviathan.png/330px-Destruction_of_Leviathan.png",
+      "width": 2288,
+      "height": 2890,
+      "title": {
+        "en": "The Destruction of Leviathan, 1865",
+        "pt": "A destruição do Leviatã, 1865"
+      },
+      "author": "Gustave Doré",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Destruction_of_Leviathan.png"
+    }
+  },
+  {
+    "slug": "mermaid",
+    "name": {
+      "en": "Mermaid",
+      "pt": "Sereia"
+    },
+    "aliases": [
+      "Sereias",
+      "Mermaids",
+      "Atargatis",
+      "Merfolk"
+    ],
+    "continent": null,
+    "place": {
+      "en": "All over the world",
+      "pt": "Mundo todo"
+    },
+    "lead": {
+      "en": "Half woman, half fish. Almost every people that lives by the water has told a story about her.",
+      "pt": "Metade mulher, metade peixe. Quase todo povo que vive perto da água já contou uma história sobre ela."
+    },
+    "story": {
+      "en": "In some tales she sings and wrecks ships; in others she falls in love, grants wishes or warns of storms. One of the oldest is that of Atargatis, a goddess of Syria who threw herself into a lake and became a fish with a human head. The sirens of the Greeks, who sang to Odysseus, had the body of a bird. Only later were they given a fish tail.",
+      "pt": "Em alguns contos, ela canta e afunda navios; em outros, se apaixona, concede desejos ou avisa das tempestades. Uma das histórias mais antigas é a de Atargatis, deusa da Síria que se atirou em um lago e virou um peixe com cabeça humana. As sereias dos gregos, que cantaram para Ulisses, tinham corpo de ave. Só mais tarde ganharam cauda de peixe."
+    },
+    "origin": {
+      "en": "In 1493, near the island of Hispaniola, Christopher Columbus wrote that he had seen three mermaids, less beautiful than in the paintings. They were almost certainly manatees. Manatees, dugongs and seals raise the head out of the water and hold their young close to the chest. Their order was named Sirenia after the sirens.",
+      "pt": "Em 1493, perto da ilha de Hispaniola, Cristóvão Colombo escreveu que tinha visto três sereias, menos bonitas que nas pinturas. Quase com certeza eram peixes-bois. Peixes-bois, dugongos e focas erguem a cabeça fora da água e seguram o filhote junto ao peito. A ordem dos peixes-bois se chama Sirenia por causa das sereias."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mermaid"
+    ],
+    "animals": [
+      "Trichechus manatus",
+      "Dugong dugon"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/John_William_Waterhouse_A_Mermaid.jpg",
+      "width": 825,
+      "height": 1200,
+      "title": {
+        "en": "A Mermaid, 1900",
+        "pt": "Uma sereia, 1900"
+      },
+      "author": "John William Waterhouse",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_A_Mermaid.jpg"
+    }
+  },
+  {
+    "slug": "ningyo",
+    "name": {
+      "en": "Ningyo",
+      "pt": "Ningyo"
+    },
+    "aliases": [
+      "Yao Bikuni",
+      "Sereia japonesa"
+    ],
+    "continent": "ASIA",
+    "place": {
+      "en": "Japan",
+      "pt": "Japão"
+    },
+    "lead": {
+      "en": "The human-fish of Japan. Whoever eats its flesh does not grow old.",
+      "pt": "O peixe-humano do Japão. Quem come a carne dele não envelhece."
+    },
+    "story": {
+      "en": "Its name means human fish, and in the old records it looks more like a fish with a face than like the European mermaid. To find one on the beach could be a sign of war or of misfortune. The best known story is that of a girl who ate the flesh of a ningyo without knowing it. She lived for 800 years, always young, and became the nun Yao Bikuni.",
+      "pt": "O nome quer dizer peixe humano, e nos registros antigos ele parece mais um peixe com rosto do que a sereia europeia. Achar um na praia podia ser sinal de guerra ou de desgraça. A história mais conhecida é a de uma menina que comeu a carne de um ningyo sem saber. Ela viveu 800 anos, sempre jovem, e se tornou a monja Yao Bikuni."
+    },
+    "origin": {
+      "en": "Old accounts speak of a red crest on the head, like that of the oarfish, a very long fish that drifts ashore in Japan. Others may describe seals, dugongs or, in rivers, giant salamanders.",
+      "pt": "Relatos antigos falam de uma crista vermelha na cabeça, como a do peixe-remo, um peixe muito comprido que às vezes aparece nas praias do Japão. Outros podem descrever focas, dugongos ou, nos rios, salamandras-gigantes."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ningyo"
+    ],
+    "animals": [
+      "Regalecus glesne",
+      "Dugong dugon",
+      "Phoca largha"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Hakoiri_musume_menya_ningyo-f14a-ningyo.jpg",
+      "width": 509,
+      "height": 841,
+      "title": {
+        "en": "Ningyo in a Japanese book of 1791",
+        "pt": "Ningyo em um livro japonês de 1791"
+      },
+      "author": "Utagawa Toyokuni",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hakoiri_musume_menya_ningyo-f14a-ningyo.jpg"
+    }
+  },
+  {
+    "slug": "kappa",
+    "name": {
+      "en": "Kappa",
+      "pt": "Kappa"
+    },
+    "aliases": [
+      "Kawataro",
+      "Capa"
+    ],
+    "continent": "ASIA",
+    "place": {
+      "en": "Japan",
+      "pt": "Japão"
+    },
+    "lead": {
+      "en": "A river child with a turtle shell and a dish of water on its head. Polite, strong and dangerous.",
+      "pt": "Uma criança do rio com casco de tartaruga e um prato de água na cabeça. Educada, forte e perigosa."
+    },
+    "story": {
+      "en": "The kappa pulls horses and swimmers under the water. It loves cucumbers and sumo wrestling. All its strength is in the water of the dish on its head, and so there is a famous trick: make a bow. The kappa is polite, bows back, spills the water and loses its strength. A kappa that has been caught may teach how to set bones and make medicine.",
+      "pt": "O kappa puxa cavalos e nadadores para dentro da água. Adora pepino e luta sumô. Toda a força dele está na água do prato da cabeça, e por isso existe um truque famoso: fazer uma reverência. O kappa é educado, se curva também, derrama a água e perde a força. Um kappa capturado pode ensinar a tratar ossos e a fazer remédios."
+    },
+    "origin": {
+      "en": "Before the 18th century it was described with fur, like a monkey or an otter. A Japanese book of 1444 says that an old otter turns into a kappa. The Japanese river otter was declared extinct in 2012. The story also kept children away from deep rivers.",
+      "pt": "Antes do século XVIII, ele era descrito com pelos, como um macaco ou uma lontra. Um livro japonês de 1444 diz que uma lontra velha vira kappa. A lontra-do-japão foi declarada extinta em 2012. A história também servia para manter as crianças longe dos rios fundos."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kappa_(folklore)",
+      "https://en.wikipedia.org/wiki/Japanese_otter"
+    ],
+    "animals": [
+      "Lutra nippon"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Kyoka_Hyaku-Monogatari_Kappa.jpg",
+      "width": 560,
+      "height": 464,
+      "title": {
+        "en": "Kappa in the Kyoka Hyaku-Monogatari, 1853",
+        "pt": "Kappa no Kyoka Hyaku-Monogatari, 1853"
+      },
+      "author": "Ryukansai Masasumi",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kyoka_Hyaku-Monogatari_Kappa.jpg"
+    }
+  },
+  {
+    "slug": "umibozu",
+    "name": {
+      "en": "Umibozu",
+      "pt": "Umibozu"
+    },
+    "aliases": [
+      "Umibōzu",
+      "Monge do mar",
+      "Sea monk"
+    ],
+    "continent": "ASIA",
+    "place": {
+      "en": "Japan",
+      "pt": "Japão"
+    },
+    "lead": {
+      "en": "The sea monk: a black, round head that rises from a calm sea and brings the storm with it.",
+      "pt": "O monge do mar: uma cabeça preta e redonda que surge do mar calmo e traz a tempestade."
+    },
+    "story": {
+      "en": "It appears at night, huge, with the bald head of a monk. It breaks the ship, or asks for a ladle and uses it to fill the boat with water. Sailors who knew the story gave it a ladle without a bottom and fled while it tried in vain.",
+      "pt": "Aparece à noite, enorme, com a cabeça raspada de um monge. Quebra o navio, ou pede uma concha de cozinha e a usa para encher o barco de água. Os marinheiros que conheciam a história entregavam uma concha sem fundo e fugiam enquanto ele tentava em vão."
+    },
+    "origin": {
+      "en": "In western Japan the name was also given to a sea turtle with a human head, and the green turtle has a Japanese name linked to a monk who drowned. The ghosts of the drowned and the sudden waves of a calm night complete the picture.",
+      "pt": "No oeste do Japão, o nome também era dado a uma tartaruga-marinha com cabeça humana, e a tartaruga-verde tem um nome japonês ligado a um monge que se afogou. Os fantasmas dos afogados e as ondas repentinas de uma noite calma completam a imagem."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Umibōzu"
+    ],
+    "animals": [
+      "Chelonia mydas"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/SayoshigureUmibozu.jpg/330px-SayoshigureUmibozu.jpg",
+      "width": 1358,
+      "height": 1000,
+      "title": {
+        "en": "Umibozu in the book Sayo Shigure",
+        "pt": "Umibozu no livro Sayo Shigure"
+      },
+      "author": "Hayami Shungyosai",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SayoshigureUmibozu.jpg"
+    }
+  },
+  {
+    "slug": "namazu",
+    "name": {
+      "en": "Namazu",
+      "pt": "Namazu"
+    },
+    "aliases": [
+      "Onamazu",
+      "Bagre gigante",
+      "Namazu-e"
+    ],
+    "continent": "ASIA",
+    "place": {
+      "en": "Japan",
+      "pt": "Japão"
+    },
+    "lead": {
+      "en": "The giant catfish that lives under Japan. When it moves, the ground shakes.",
+      "pt": "O bagre gigante que vive debaixo do Japão. Quando ele se mexe, a terra treme."
+    },
+    "story": {
+      "en": "The god Takemikazuchi holds it down with a great stone, in the shrine of Kashima. When the god gets distracted, the catfish thrashes and there is an earthquake. After the great earthquake of Edo in 1855, prints with the namazu sold by the thousands. Some show the people punishing it; others thank it, because the rebuilding gave work to the poor.",
+      "pt": "O deus Takemikazuchi o segura com uma grande pedra, no santuário de Kashima. Quando o deus se distrai, o bagre se debate e acontece um terremoto. Depois do grande terremoto de Edo, em 1855, gravuras com o namazu foram vendidas aos milhares. Algumas mostram o povo castigando o bagre; outras agradecem, porque a reconstrução deu trabalho aos pobres."
+    },
+    "origin": {
+      "en": "The story took shape near Lake Biwa, home of the giant catfish of Japan. Before the earthquake of 1855 a fisherman said that the catfishes of a river were restless. In the 1930s Japanese scientists saw catfishes in tanks become agitated before some tremors, but nobody has managed to predict an earthquake with them.",
+      "pt": "A história tomou forma perto do lago Biwa, onde vive o bagre gigante do Japão. Antes do terremoto de 1855, um pescador contou que os bagres de um rio estavam agitados. Nos anos 1930, cientistas japoneses viram bagres em aquários ficarem inquietos antes de alguns tremores, mas ninguém conseguiu prever um terremoto com eles."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Namazu"
+    ],
+    "animals": [
+      "Silurus biwaensis",
+      "Silurus asotus"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Namazu-e.jpg/330px-Namazu-e.jpg",
+      "width": 1849,
+      "height": 1320,
+      "title": {
+        "en": "The people of Edo attack the namazu, print of 1855",
+        "pt": "O povo de Edo ataca o namazu, gravura de 1855"
+      },
+      "author": "Unknown author",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Namazu-e.jpg"
+    }
+  },
+  {
+    "slug": "isonade",
+    "name": {
+      "en": "Isonade",
+      "pt": "Isonade"
+    },
+    "aliases": [
+      "Tubarão monstro"
+    ],
+    "continent": "ASIA",
+    "place": {
+      "en": "Japan",
+      "pt": "Japão"
+    },
+    "lead": {
+      "en": "A shark that nobody sees whole, only the tail covered in hooks that sweeps sailors from the boat.",
+      "pt": "Um tubarão que ninguém vê inteiro, só a cauda coberta de ganchos que varre os marinheiros do barco."
+    },
+    "story": {
+      "en": "Its name means the one who strokes the beach. It comes near without a splash, when the wind changes and the sea takes another color. By the time somebody notices, the tail is already in the air. The hooks catch a person by the clothes and drag them into the water.",
+      "pt": "O nome quer dizer aquele que acaricia a praia. Ele se aproxima sem barulho, quando o vento muda e o mar ganha outra cor. Quando alguém percebe, a cauda já está no ar. Os ganchos pegam a pessoa pela roupa e a arrastam para a água."
+    },
+    "origin": {
+      "en": "The picture comes from a book of ghost stories of 1841, the Ehon Hyaku Monogatari. No animal has a tail with hooks. The thresher shark, common in the seas of Japan, does hunt with its long tail: it uses it as a whip to stun small fishes.",
+      "pt": "A imagem vem de um livro de histórias de fantasmas de 1841, o Ehon Hyaku Monogatari. Nenhum animal tem cauda com ganchos. O tubarão-raposa, comum nos mares do Japão, caça mesmo com a cauda comprida: usa-a como um chicote para atordoar peixes pequenos."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Isonade",
+      "https://en.wikipedia.org/wiki/Common_thresher"
+    ],
+    "animals": [
+      "Alopias vulpinus"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Ehon_Hyaku_Monogatari_Isonade.jpg",
+      "width": 614,
+      "height": 800,
+      "title": {
+        "en": "Isonade in the Ehon Hyaku Monogatari, 1841",
+        "pt": "Isonade no Ehon Hyaku Monogatari, 1841"
+      },
+      "author": "Takehara Shunsen",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ehon_Hyaku_Monogatari_Isonade.jpg"
+    }
+  },
+  {
+    "slug": "makara",
+    "name": {
+      "en": "Makara",
+      "pt": "Makara"
+    },
+    "aliases": [
+      "Makara hindu"
+    ],
+    "continent": "ASIA",
+    "place": {
+      "en": "India and Southeast Asia",
+      "pt": "Índia e Sudeste Asiático"
+    },
+    "lead": {
+      "en": "The water beast that carries gods and guards the doors of temples.",
+      "pt": "A fera das águas que carrega deuses e guarda as portas dos templos."
+    },
+    "story": {
+      "en": "It carries Ganga, the goddess of the river Ganges, and Varuna, the god of the ocean. It has the trunk of an elephant or the jaws of a crocodile in front, and the tail of a fish or of a peacock behind. Its open mouth decorates arches, stairs and water spouts from India to Indonesia. In Hindu astrology it holds the place of Capricorn.",
+      "pt": "Ela carrega Ganga, a deusa do rio Ganges, e Varuna, o deus do oceano. Tem tromba de elefante ou mandíbula de crocodilo na frente e cauda de peixe ou de pavão atrás. A boca aberta decora arcos, escadas e bicas de água da Índia à Indonésia. Na astrologia hindu, ocupa o lugar de Capricórnio."
+    },
+    "origin": {
+      "en": "In Sanskrit the word means sea animal or crocodile, and today it is linked mostly to the crocodiles of the Indian rivers. Some scholars saw the dugong in it. The river dolphin of South Asia, blind and with a long snout, may also have helped to shape it.",
+      "pt": "Em sânscrito, a palavra quer dizer animal do mar ou crocodilo, e hoje ela é ligada principalmente aos crocodilos dos rios da Índia. Alguns estudiosos viam nela o dugongo. O golfinho de rio do sul da Ásia, cego e de focinho comprido, também pode ter ajudado a formar a imagem."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Makara"
+    ],
+    "animals": [
+      "Platanista gangetica",
+      "Dugong dugon"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Makara_face_at_Konark_temple_01.jpg/330px-Makara_face_at_Konark_temple_01.jpg",
+      "width": 5184,
+      "height": 3456,
+      "title": {
+        "en": "Makara at the Sun Temple of Konark, India",
+        "pt": "Makara no Templo do Sol de Konark, na Índia"
+      },
+      "author": "Pratishkhedekar",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Makara_face_at_Konark_temple_01.jpg"
+    }
+  },
+  {
+    "slug": "scylla-and-charybdis",
+    "name": {
+      "en": "Scylla and Charybdis",
+      "pt": "Cila e Caríbdis"
+    },
+    "aliases": [
+      "Cila",
+      "Caríbdis",
+      "Scylla",
+      "Charybdis",
+      "Escila"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "Strait of Messina, Italy",
+      "pt": "Estreito de Messina, Itália"
+    },
+    "lead": {
+      "en": "Two monsters on the two sides of a strait. To run from one was to fall into the mouth of the other.",
+      "pt": "Dois monstros, um de cada lado de um estreito. Fugir de um era cair na boca do outro."
+    },
+    "story": {
+      "en": "In the Odyssey, Scylla lives in a cave high on the rock and has six heads on long necks. Charybdis swallows the sea and spits it out three times a day. Odysseus chooses to pass near Scylla and loses six men, one for each head, rather than lose the whole ship. From there comes the saying about being between Scylla and Charybdis.",
+      "pt": "Na Odisseia, Cila mora em uma caverna no alto da rocha e tem seis cabeças em pescoços compridos. Caríbdis engole o mar e o cospe de volta três vezes por dia. Ulisses escolhe passar perto de Cila e perde seis homens, um para cada cabeça, para não perder o navio inteiro. Daí vem a expressão estar entre Cila e Caríbdis."
+    },
+    "origin": {
+      "en": "The ancients placed them in the Strait of Messina, between Calabria and Sicily, where the currents do form whirlpools. Biologists gave their names to two genera of crabs, animals that wait in holes with their claws ready.",
+      "pt": "Os antigos os colocavam no Estreito de Messina, entre a Calábria e a Sicília, onde as correntes formam redemoinhos de verdade. Biólogos deram os nomes deles a dois gêneros de caranguejo, animais que esperam em tocas com as pinças prontas."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Scylla",
+      "https://en.wikipedia.org/wiki/Charybdis"
+    ],
+    "animals": [
+      "Scylla serrata",
+      "Charybdis japonica"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Johann_Heinrich_F%C3%BCssli_054.jpg/330px-Johann_Heinrich_F%C3%BCssli_054.jpg",
+      "width": 2024,
+      "height": 2543,
+      "title": {
+        "en": "Odysseus in front of Scylla and Charybdis",
+        "pt": "Ulisses diante de Cila e Caríbdis"
+      },
+      "author": "Henry Fuseli",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johann_Heinrich_F%C3%BCssli_054.jpg"
+    }
+  },
+  {
+    "slug": "lernaean-hydra",
+    "name": {
+      "en": "Lernaean Hydra",
+      "pt": "Hidra de Lerna"
+    },
+    "aliases": [
+      "Hidra",
+      "Hydra"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "Lerna, Greece",
+      "pt": "Lerna, Grécia"
+    },
+    "lead": {
+      "en": "The water serpent of many heads: for each one cut off, two grew in its place.",
+      "pt": "A serpente d'água de muitas cabeças: para cada uma cortada, nasciam duas no lugar."
+    },
+    "story": {
+      "en": "It lived in the swamp of Lerna, and its breath alone could kill. To defeat it was the second labour of Heracles. He cut the heads while his nephew Iolaus burned each neck with a torch, so that nothing could grow back. The last head was immortal, and the hero buried it under a rock.",
+      "pt": "Vivia no pântano de Lerna, e só o seu hálito já matava. Derrotá-la foi o segundo trabalho de Hércules. Ele cortava as cabeças enquanto o sobrinho Iolau queimava cada pescoço com uma tocha, para que nada voltasse a crescer. A última cabeça era imortal, e o herói a enterrou debaixo de uma rocha."
+    },
+    "origin": {
+      "en": "The most curious heir of the myth is real: the hydra, an animal of a few millimetres that lives in clean ponds. Cut into pieces, it grows a new body from each one. The scientists of the 18th century gave it the name because of that.",
+      "pt": "O herdeiro mais curioso do mito existe: a hidra, um animal de poucos milímetros que vive em lagoas limpas. Cortada em pedaços, ela forma um corpo novo a partir de cada um. Os cientistas do século XVIII lhe deram esse nome por causa disso."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lernaean_Hydra",
+      "https://en.wikipedia.org/wiki/Hydra_(genus)"
+    ],
+    "animals": [
+      "Hydra oligactis"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Lernaean_Hydra_Getty_Villa_83.AE.346.jpg/330px-Lernaean_Hydra_Getty_Villa_83.AE.346.jpg",
+      "width": 2560,
+      "height": 1920,
+      "title": {
+        "en": "Heracles and the Hydra on a vase of about 525 BC",
+        "pt": "Hércules e a Hidra em um vaso de cerca de 525 a.C."
+      },
+      "author": "Wolfgang Sauber",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lernaean_Hydra_Getty_Villa_83.AE.346.jpg"
+    }
+  },
+  {
+    "slug": "jormungandr",
+    "name": {
+      "en": "Jörmungandr",
+      "pt": "Jörmungandr"
+    },
+    "aliases": [
+      "Serpente do Mundo",
+      "Serpente de Midgard",
+      "Midgard Serpent",
+      "World Serpent",
+      "Jormungand"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "Scandinavia",
+      "pt": "Escandinávia"
+    },
+    "lead": {
+      "en": "The serpent that goes around the whole world and bites its own tail.",
+      "pt": "A serpente que dá a volta no mundo inteiro e morde a própria cauda."
+    },
+    "story": {
+      "en": "Son of the god Loki, it was thrown into the sea by Odin and grew until it circled the Earth. Thor once fished for it with the head of an ox as bait and almost pulled it out of the water. When it lets go of its tail, Ragnarök will begin, the end of the world. Thor will kill it, take nine steps and fall, poisoned.",
+      "pt": "Filha do deus Loki, foi atirada ao mar por Odin e cresceu até rodear a Terra. Uma vez, Thor a pescou usando uma cabeça de boi como isca e quase a tirou da água. Quando ela soltar a cauda, vai começar o Ragnarök, o fim do mundo. Thor vai matá-la, dar nove passos e cair, envenenado."
+    },
+    "origin": {
+      "en": "It is a myth about the ocean that surrounds the land, and no real animal is known to be behind it. In the same seas, centuries later, sailors told of sea serpents, and some of those tales may have come from the oarfish.",
+      "pt": "É um mito sobre o oceano que cerca a terra, e não se conhece nenhum animal real por trás dele. Nos mesmos mares, séculos depois, marinheiros falavam de serpentes marinhas, e parte dessas histórias pode ter vindo do peixe-remo."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jörmungandr",
+      "https://en.wikipedia.org/wiki/Sea_serpent"
+    ],
+    "animals": [
+      "Regalecus glesne"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Ragnarok_-_Louis_Moe_%2817006%29_-_cropped_%28cropped%29.png/330px-Ragnarok_-_Louis_Moe_%2817006%29_-_cropped_%28cropped%29.png",
+      "width": 6200,
+      "height": 4590,
+      "title": {
+        "en": "Thor and the serpent at Ragnarök, 1898",
+        "pt": "Thor e a serpente no Ragnarök, 1898"
+      },
+      "author": "Louis Moe",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ragnarok_-_Louis_Moe_(17006)_-_cropped_(cropped).png"
+    }
+  },
+  {
+    "slug": "sea-serpent",
+    "name": {
+      "en": "Sea serpent",
+      "pt": "Serpente marinha"
+    },
+    "aliases": [
+      "Serpente do mar",
+      "Cobra marinha gigante"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "North Atlantic",
+      "pt": "Atlântico Norte"
+    },
+    "lead": {
+      "en": "For centuries, serious captains wrote in their logbooks that they had seen a giant snake among the waves.",
+      "pt": "Durante séculos, capitães sérios anotaram no diário de bordo que tinham visto uma cobra gigante entre as ondas."
+    },
+    "story": {
+      "en": "In 1555 the Swedish archbishop Olaus Magnus drew a serpent wrapped around a ship. In 1848 the officers of HMS Daedalus reported one of about 18 m near the Cape of Good Hope, and the newspapers discussed it for months. In 1845 a skeleton of 35 m was shown in New York as a sea serpent. An anatomist looked at it and saw the bones of several fossil whales.",
+      "pt": "Em 1555, o arcebispo sueco Olaus Magnus desenhou uma serpente enrolada em um navio. Em 1848, os oficiais do HMS Daedalus relataram uma de cerca de 18 m perto do Cabo da Boa Esperança, e os jornais discutiram o caso por meses. Em 1845, um esqueleto de 35 m foi exibido em Nova York como serpente marinha. Um anatomista olhou e viu ossos de várias baleias fósseis."
+    },
+    "origin": {
+      "en": "The oarfish is the best candidate: a silver ribbon of several metres with a red crest, which sometimes comes to the surface when it is ill. A study of 2016 adds whales tangled in nets and ropes, which look like a long body coiled around the animal.",
+      "pt": "O peixe-remo é o melhor candidato: uma fita prateada de vários metros, com crista vermelha, que às vezes sobe à superfície quando está doente. Um estudo de 2016 acrescenta as baleias enroscadas em redes e cordas, que parecem um corpo comprido enrolado no animal."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sea_serpent",
+      "https://en.wikipedia.org/wiki/Giant_oarfish"
+    ],
+    "animals": [
+      "Regalecus glesne",
+      "Basilosaurus cetoides"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Soe_Orm_1555.jpg",
+      "width": 1103,
+      "height": 533,
+      "title": {
+        "en": "Sea serpent in the book of Olaus Magnus, 1555",
+        "pt": "Serpente marinha no livro de Olaus Magnus, 1555"
+      },
+      "author": "Unknown author",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soe_Orm_1555.jpg"
+    }
+  },
+  {
+    "slug": "aspidochelone",
+    "name": {
+      "en": "Aspidochelone",
+      "pt": "Aspidochelone"
+    },
+    "aliases": [
+      "Ilha-tartaruga",
+      "Zaratan",
+      "Jasconius",
+      "Ilha viva"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "Mediterranean",
+      "pt": "Mediterrâneo"
+    },
+    "lead": {
+      "en": "The island that was an animal. The sailors only found out after they lit a fire on it.",
+      "pt": "A ilha que era um bicho. Os marinheiros só descobriam depois de acender uma fogueira em cima dela."
+    },
+    "story": {
+      "en": "The crew sees an island of stones and sand, ties up the ship and goes down to cook. The animal feels the heat, dives and takes everyone with it. The tale is in the Physiologus, a Greek book of almost two thousand years ago, and returns in the voyage of Saint Brendan and in the adventures of Sinbad. The name joins the Greek words for shield and turtle.",
+      "pt": "A tripulação vê uma ilha de pedras e areia, amarra o navio e desce para cozinhar. O animal sente o calor, mergulha e leva todos junto. O conto está no Fisiólogo, um livro grego de quase dois mil anos, e volta na viagem de São Brandão e nas aventuras de Simbad. O nome une as palavras gregas para escudo e tartaruga."
+    },
+    "origin": {
+      "en": "The same book says that the monster keeps its mouth open at the surface until the fishes swim in by themselves. Humpback and Bryde's whales do exactly that, and science only described it in the 2010s. For the authors of a study of 2023, the ancient text may be the first record of this way of feeding.",
+      "pt": "O mesmo livro diz que o monstro fica com a boca aberta na superfície até os peixes entrarem sozinhos. Baleias-jubarte e baleias-de-bryde fazem exatamente isso, e a ciência só descreveu o fato nos anos 2010. Para os autores de um estudo de 2023, o texto antigo pode ser o primeiro registro desse jeito de comer."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Aspidochelone"
+    ],
+    "animals": [
+      "Megaptera novaeangliae",
+      "Balaenoptera edeni"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Two_Fishermen_on_an_Aspidochelone%2C_c._1270_%28cropped%29.JPG/330px-Two_Fishermen_on_an_Aspidochelone%2C_c._1270_%28cropped%29.JPG",
+      "width": 3966,
+      "height": 5176,
+      "title": {
+        "en": "Two fishermen on the back of an aspidochelone, about 1270",
+        "pt": "Dois pescadores nas costas de uma aspidochelone, cerca de 1270"
+      },
+      "author": "Unknown author",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Two_Fishermen_on_an_Aspidochelone,_c._1270_(cropped).JPG"
+    }
+  },
+  {
+    "slug": "kelpie",
+    "name": {
+      "en": "Kelpie",
+      "pt": "Kelpie"
+    },
+    "aliases": [
+      "Cavalo da água",
+      "Water horse",
+      "Kelpies"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "Scotland",
+      "pt": "Escócia"
+    },
+    "lead": {
+      "en": "A beautiful horse by the lake, waiting for someone to ride it. Whoever does will not get off.",
+      "pt": "Um cavalo bonito na beira do lago, à espera de alguém que o monte. Quem monta não desce mais."
+    },
+    "story": {
+      "en": "The kelpie looks lost and tame. Its back grows longer to fit more children, and their hands stick to its skin. Then it runs into the water. It can also take human form, but it keeps the hooves. Whoever takes its bridle can put it to work, and there is a castle that people say was built with stones carried by a kelpie.",
+      "pt": "O kelpie parece perdido e manso. O lombo dele cresce para caberem mais crianças, e as mãos delas grudam no pelo. Então ele corre para a água. Também pode virar gente, mas continua com os cascos. Quem toma o cabresto dele consegue fazê-lo trabalhar, e há um castelo que dizem ter sido erguido com pedras carregadas por um kelpie."
+    },
+    "origin": {
+      "en": "No real animal is behind it. Almost every lake in Scotland has its own kelpie, Loch Ness included, and the story had a practical use: to keep children away from deep water and girls away from strangers.",
+      "pt": "Não há um animal real por trás dele. Quase todo lago da Escócia tem o seu kelpie, inclusive o Lago Ness, e a história tinha uma utilidade prática: manter as crianças longe da água funda e as moças longe de estranhos."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kelpie"
+    ],
+    "animals": [],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/The_Kelpies_at_The_Helix_in_Falkirk%2C_Scotland%2C_June_2014.jpg/330px-The_Kelpies_at_The_Helix_in_Falkirk%2C_Scotland%2C_June_2014.jpg",
+      "width": 5184,
+      "height": 3456,
+      "title": {
+        "en": "The Kelpies, sculptures of 30 m by Andy Scott in Falkirk, Scotland",
+        "pt": "The Kelpies, esculturas de 30 m de Andy Scott em Falkirk, na Escócia"
+      },
+      "author": "Steven Straiton",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Kelpies_at_The_Helix_in_Falkirk,_Scotland,_June_2014.jpg"
+    }
+  },
+  {
+    "slug": "selkie",
+    "name": {
+      "en": "Selkie",
+      "pt": "Selkie"
+    },
+    "aliases": [
+      "Mulher-foca",
+      "Silkie",
+      "Selchie",
+      "Kópakonan"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "Scotland, Ireland and Faroe Islands",
+      "pt": "Escócia, Irlanda e Ilhas Faroé"
+    },
+    "lead": {
+      "en": "Seals that take off their skin on the beach and become people.",
+      "pt": "Focas que tiram a pele na praia e viram gente."
+    },
+    "story": {
+      "en": "A man finds a woman dancing on the sand and hides her seal skin. Without it she cannot go home, so she marries him and has children, but she never stops looking at the sea. One day a daughter finds the skin in a chest. The mother puts it on and returns to the water. On some islands, families say that they descend from a selkie.",
+      "pt": "Um homem encontra uma mulher dançando na areia e esconde a pele de foca dela. Sem a pele, ela não pode voltar para casa, então se casa com ele e tem filhos, mas nunca deixa de olhar para o mar. Um dia, uma filha acha a pele em um baú. A mãe a veste e volta para a água. Em algumas ilhas, há famílias que dizem descender de uma selkie."
+    },
+    "origin": {
+      "en": "In Scots the word simply means seal. The grey seal and the harbour seal rest on the same beaches as people, have large dark eyes and watch whoever passes. On the islands, to kill a seal was thought to bring misfortune.",
+      "pt": "No dialeto escocês, a palavra quer dizer apenas foca. A foca-cinzenta e a foca-comum descansam nas mesmas praias que as pessoas, têm olhos grandes e escuros e observam quem passa. Nas ilhas, acreditava-se que matar uma foca trazia desgraça."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Selkie"
+    ],
+    "animals": [
+      "Halichoerus grypus",
+      "Phoca vitulina"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/The_mythical_Selkie_-_geograph.org.uk_-_6846113.jpg",
+      "width": 600,
+      "height": 800,
+      "title": {
+        "en": "Selkie, willow sculpture at Culzean Castle, Scotland",
+        "pt": "Selkie, escultura de vime no Castelo de Culzean, na Escócia"
+      },
+      "author": "Mary and Angus Hogg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_mythical_Selkie_-_geograph.org.uk_-_6846113.jpg"
+    }
+  },
+  {
+    "slug": "bunyip",
+    "name": {
+      "en": "Bunyip",
+      "pt": "Bunyip"
+    },
+    "aliases": [
+      "Monstro do pântano"
+    ],
+    "continent": "OCEANIA",
+    "place": {
+      "en": "Australia",
+      "pt": "Austrália"
+    },
+    "lead": {
+      "en": "The roar that comes from the swamp at night. Nobody agrees on what the animal looks like.",
+      "pt": "O rugido que vem do pântano à noite. Ninguém concorda sobre a aparência do bicho."
+    },
+    "story": {
+      "en": "It is part of the stories of many Aboriginal peoples of Australia and lives in swamps, rivers and water holes. Some describe it as a dog with dark fur, others with a long neck, flippers or tusks. In the 19th century the settlers searched for it as if it were a new species, and a strange skull was shown in the museum of Sydney as that of a bunyip.",
+      "pt": "Faz parte das histórias de muitos povos aborígenes da Austrália e vive em pântanos, rios e poços. Alguns o descrevem como um cachorro de pelo escuro, outros com pescoço comprido, nadadeiras ou presas. No século XIX, os colonos o procuraram como se fosse uma espécie nova, e um crânio estranho foi exibido no museu de Sydney como sendo de um bunyip."
+    },
+    "origin": {
+      "en": "Seals sometimes swim hundreds of kilometres up the Murray and Darling rivers, and more than half of the descriptions fit a seal. The voice may be that of the bittern, a marsh bird with a deep call. Some researchers think of the memory of large marsupials that are now extinct.",
+      "pt": "Às vezes, focas sobem centenas de quilômetros pelos rios Murray e Darling, e mais da metade das descrições combina com uma foca. A voz pode ser a do abetouro, uma ave de brejo com canto grave. Alguns pesquisadores pensam na memória de grandes marsupiais já extintos."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bunyip"
+    ],
+    "animals": [
+      "Arctocephalus pusillus",
+      "Neophoca cinerea"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Bunyip_1890.jpg",
+      "width": 1062,
+      "height": 1472,
+      "title": {
+        "en": "The Bunyip, 1890",
+        "pt": "O Bunyip, 1890"
+      },
+      "author": "J. Macfarlane",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bunyip_1890.jpg"
+    }
+  },
+  {
+    "slug": "ahuizotl",
+    "name": {
+      "en": "Ahuizotl",
+      "pt": "Ahuizotl"
+    },
+    "aliases": [
+      "Cachorro-d'água",
+      "Ahuitzotl"
+    ],
+    "continent": "NORTH_AMERICA",
+    "place": {
+      "en": "Mexico",
+      "pt": "México"
+    },
+    "lead": {
+      "en": "The spiny one of the water, with a hand on the tip of its tail to pull people in.",
+      "pt": "O espinhoso da água, com uma mão na ponta da cauda para puxar as pessoas."
+    },
+    "story": {
+      "en": "The Aztecs described it as a small dark dog, slippery as rubber, with the hands of a monkey. It guarded the lakes and their fishes for the gods of the rain. Whoever came too close to the water was grabbed by the fifth hand. An Aztec ruler took its name and its figure as an emblem.",
+      "pt": "Os astecas o descreviam como um cachorro pequeno e escuro, escorregadio como borracha, com mãos de macaco. Guardava os lagos e os peixes para os deuses da chuva. Quem chegava perto demais da água era agarrado pela quinta mão. Um governante asteca adotou o nome e a figura dele como emblema."
+    },
+    "origin": {
+      "en": "The best candidate is the water opossum, which has skilful hands, waterproof fur and a tail that can hold things. The river otter, whose wet fur stands up in spikes, lives in the same rivers.",
+      "pt": "O melhor candidato é a cuíca-d'água, que tem mãos habilidosas, pelo impermeável e uma cauda capaz de segurar objetos. A lontra, cujo pelo molhado fica arrepiado em pontas, vive nos mesmos rios."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ahuizotl_(mythology)"
+    ],
+    "animals": [
+      "Lontra longicaudis"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/AhuitzotlGlyphHarvard.jpg/330px-AhuitzotlGlyphHarvard.jpg",
+      "width": 1722,
+      "height": 1735,
+      "title": {
+        "en": "Aztec glyph of the ahuizotl",
+        "pt": "Glifo asteca do ahuizotl"
+      },
+      "author": "Infrogmation",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AhuitzotlGlyphHarvard.jpg"
+    }
+  },
+  {
+    "slug": "hippocampus",
+    "name": {
+      "en": "Hippocampus",
+      "pt": "Hipocampo"
+    },
+    "aliases": [
+      "Cavalo-marinho mitológico",
+      "Hippocamp"
+    ],
+    "continent": "EUROPE",
+    "place": {
+      "en": "Greece and Rome",
+      "pt": "Grécia e Roma"
+    },
+    "lead": {
+      "en": "Horse in front, fish behind: the animal that pulled the chariot of the god of the sea.",
+      "pt": "Cavalo na frente, peixe atrás: o animal que puxava a carruagem do deus do mar."
+    },
+    "story": {
+      "en": "Poseidon crossed the waves in a chariot drawn by hippocampi, with dolphins around it. They appear on coins of Tyre from the 4th century BC, in Roman baths and in the Trevi Fountain, in Rome, where one is calm and the other is wild, like the sea.",
+      "pt": "Posêidon atravessava as ondas em uma carruagem puxada por hipocampos, com golfinhos em volta. Eles aparecem em moedas de Tiro do século IV a.C., em termas romanas e na Fontana di Trevi, em Roma, onde um está calmo e o outro, bravo, como o mar."
+    },
+    "origin": {
+      "en": "The word joins horse and sea monster in Greek, and it became the scientific name of the seahorses, Hippocampus. It is also the name of a part of the human brain that has the same curve.",
+      "pt": "A palavra une cavalo e monstro marinho em grego, e virou o nome científico dos cavalos-marinhos, Hippocampus. Também é o nome de uma parte do cérebro humano que tem a mesma curva."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hippocampus_(mythology)",
+      "https://en.wikipedia.org/wiki/Seahorse"
+    ],
+    "animals": [
+      "Hippocampus hippocampus",
+      "Hippocampus guttulatus"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Pendant-_hippocamp_MET_DT1513.jpg/330px-Pendant-_hippocamp_MET_DT1513.jpg",
+      "width": 3811,
+      "height": 3049,
+      "title": {
+        "en": "Amber pendant in the shape of a hippocampus, 5th century BC",
+        "pt": "Pingente de âmbar em forma de hipocampo, século V a.C."
+      },
+      "author": "Metropolitan Museum of Art",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pendant-_hippocamp_MET_DT1513.jpg"
+    }
+  },
+  {
+    "slug": "mami-wata",
+    "name": {
+      "en": "Mami Wata",
+      "pt": "Mami Wata"
+    },
+    "aliases": [
+      "Mamãe Água",
+      "Mammy Water",
+      "Mami Uata"
+    ],
+    "continent": "AFRICA",
+    "place": {
+      "en": "West and Central Africa",
+      "pt": "África Ocidental e Central"
+    },
+    "lead": {
+      "en": "The spirit of the waters who gives wealth and beauty, with a snake around her shoulders.",
+      "pt": "O espírito das águas que dá riqueza e beleza, com uma cobra em volta dos ombros."
+    },
+    "story": {
+      "en": "She has long hair, a mirror and a comb. She may take a swimmer to her kingdom and bring them back dry, richer and more beautiful. In exchange she asks for faithfulness. She is honoured in many countries, and her worship crossed the Atlantic with enslaved Africans.",
+      "pt": "Ela tem cabelos compridos, um espelho e um pente. Pode levar um nadador para o seu reino e devolvê-lo seco, mais rico e mais bonito. Em troca, pede fidelidade. É venerada em muitos países, e o culto atravessou o Atlântico com os africanos escravizados."
+    },
+    "origin": {
+      "en": "Researchers link her image to the mermaids painted on European ships from the 15th century on, joined to older water spirits. Scientists in Ghana concluded that Maame Water, as she is called there, comes from the African manatee, which lives in the rivers and lagoons of the region.",
+      "pt": "Pesquisadores ligam a imagem dela às sereias pintadas nos navios europeus a partir do século XV, unidas a espíritos das águas mais antigos. Cientistas de Gana concluíram que a Maame Water, como ela é chamada lá, vem do peixe-boi-africano, que vive nos rios e lagoas da região."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mami_Wata",
+      "https://en.wikipedia.org/wiki/African_manatee"
+    ],
+    "animals": [
+      "Trichechus senegalensis"
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Mami_Wata_Figure_MIA.jpg",
+      "width": 515,
+      "height": 800,
+      "title": {
+        "en": "Mami Wata, Igbo sculpture, Minneapolis Institute of Art",
+        "pt": "Mami Wata, escultura igbo, Instituto de Arte de Minneapolis"
+      },
+      "author": "Unknown author",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mami_Wata_Figure_MIA.jpg"
+    }
+  }
+]

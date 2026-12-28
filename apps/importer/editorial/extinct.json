@@ -1,0 +1,1278 @@
+[
+  {
+    "scientificName": "Otodus megalodon",
+    "names": {
+      "en": "Megalodon",
+      "pt": "Megalodonte"
+    },
+    "authorship": "(Agassiz, 1835)",
+    "group": "FISH",
+    "class": "Elasmobranchii",
+    "order": "Lamniformes",
+    "family": "Otodontidae",
+    "wikipedias": 71,
+    "lived": [
+      23,
+      3.6
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "commonLengthCm": 1420,
+      "maxLengthCm": 2430
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "One of the largest predators that ever lived. This shark hunted whales in warm seas around the world and disappeared about 3.6 million years ago. Its teeth are the most famous fossils it left.",
+        "pt": "Um dos maiores predadores que já existiram. Esse tubarão caçava baleias em mares quentes do mundo todo e desapareceu há cerca de 3,6 milhões de anos. Os dentes são os fósseis mais famosos que ele deixou."
+      },
+      "APPEARANCE": {
+        "en": "Nobody knows its exact shape: a shark skeleton is made of cartilage and rarely fossilizes, so almost everything comes from teeth and a few vertebrae. Older drawings copied the great white shark. Studies from 2024 and 2025 suggest a longer, slimmer body.",
+        "pt": "Ninguém sabe a forma exata: o esqueleto dos tubarões é de cartilagem e raramente vira fóssil, então quase tudo vem de dentes e de algumas vértebras. Os desenhos antigos copiavam o tubarão-branco. Estudos de 2024 e 2025 sugerem um corpo mais longo e esguio."
+      },
+      "BIOLOGY": {
+        "en": "Estimates of its largest size go from 14.2 to 24.3 m, because each method starts from a different part of the body. The most common size, counting young and adults, was around 10.5 m. It could keep parts of its body warmer than the water. The cooling of the oceans, the loss of prey and competition from other hunters may explain its end. There is no evidence that any megalodon survives in the deep sea.",
+        "pt": "As estimativas do maior tamanho vão de 14,2 a 24,3 m, porque cada método parte de uma parte diferente do corpo. O tamanho mais comum, contando jovens e adultos, era de cerca de 10,5 m. Ele conseguia manter partes do corpo mais quentes que a água. O resfriamento dos oceanos, a perda de presas e a competição com outros caçadores podem explicar o fim dele. Não há nenhuma evidência de que algum megalodonte ainda viva no fundo do mar."
+      },
+      "DIET": {
+        "en": "Whales, dolphins, seals and sea turtles. Whale bones with its bite marks have been found, and it shared the sea with Livyatan, a sperm whale that hunted the same prey.",
+        "pt": "Baleias, golfinhos, focas e tartarugas-marinhas. Já foram achados ossos de baleia com marcas da mordida dele, e o mar era dividido com o Livyatan, um cachalote que caçava as mesmas presas."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Megalodon"
+    ],
+    "aliases": [
+      "Tubarão megalodonte",
+      "Carcharodon megalodon",
+      "Carcharocles megalodon"
+    ]
+  },
+  {
+    "scientificName": "Livyatan melvillei",
+    "names": {
+      "en": "Livyatan",
+      "pt": "Livyatan"
+    },
+    "authorship": "(Lambert et al., 2010)",
+    "group": "MAMMAL",
+    "class": "Mammalia",
+    "order": "Cetartiodactyla",
+    "family": "Physeteroidea",
+    "wikipedias": 21,
+    "lived": [
+      9.9,
+      8.9
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "commonLengthCm": 1350,
+      "maxLengthCm": 1750
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A sperm whale that hunted with its teeth. It was about as long as the sperm whale of today and lived off the coast of Peru around 9 million years ago, in the same seas as megalodon.",
+        "pt": "Um cachalote que caçava com os dentes. Tinha mais ou menos o comprimento do cachalote atual e viveu na costa do Peru há cerca de 9 milhões de anos, nos mesmos mares do megalodonte."
+      },
+      "APPEARANCE": {
+        "en": "Its teeth, up to 36.2 cm long, are the largest biting teeth of any known animal, not counting tusks. The skull has a wide basin that held the spermaceti organ.",
+        "pt": "Os dentes, de até 36,2 cm, são os maiores dentes de mordida de qualquer animal conhecido, sem contar as presas como as do elefante. O crânio tem uma bacia larga, onde ficava o órgão de espermacete."
+      },
+      "DIET": {
+        "en": "Probably other whales, along with seals, dolphins and large fishes.",
+        "pt": "Provavelmente outras baleias, além de focas, golfinhos e peixes grandes."
+      },
+      "DISTRIBUTION": {
+        "en": "The skull came from the Pisco Formation, in Peru. Loose teeth found in Chile, Argentina, California, South Africa and Australia suggest that it, or a close relative, lived in many oceans.",
+        "pt": "O crânio veio da Formação Pisco, no Peru. Dentes soltos achados no Chile, na Argentina, na Califórnia, na África do Sul e na Austrália sugerem que ele, ou um parente próximo, viveu em muitos oceanos."
+      },
+      "BIOLOGY": {
+        "en": "The name joins two literary monsters: Leviathan, from the Bible, and Herman Melville, the author of Moby-Dick.",
+        "pt": "O nome une dois monstros da literatura: o Leviatã, da Bíblia, e Herman Melville, autor de Moby Dick."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Livyatan"
+    ],
+    "aliases": [
+      "Leviathan melvillei",
+      "Cachalote predador"
+    ]
+  },
+  {
+    "scientificName": "Dunkleosteus terrelli",
+    "names": {
+      "en": "Dunkleosteus",
+      "pt": "Dunkleosteus"
+    },
+    "authorship": "(Newberry, 1873)",
+    "group": "FISH",
+    "class": "Placodermi",
+    "order": "Arthrodira",
+    "family": "Dunkleosteidae",
+    "wikipedias": 38,
+    "lived": [
+      382,
+      358
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "commonLengthCm": 340,
+      "maxLengthCm": 410,
+      "maxWeightG": 4000000
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "An armored fish that ruled the seas long before the dinosaurs. It was one of the first large predators with a backbone.",
+        "pt": "Um peixe encouraçado que dominou os mares muito antes dos dinossauros. Foi um dos primeiros grandes predadores com coluna vertebral."
+      },
+      "APPEARANCE": {
+        "en": "Thick plates of bone covered the head and the front of the body. It had no true teeth: the edges of the jaw bones worked as blades that sharpened each other.",
+        "pt": "Placas grossas de osso cobriam a cabeça e a frente do corpo. Não tinha dentes de verdade: as bordas dos ossos da mandíbula funcionavam como lâminas que se afiavam uma na outra."
+      },
+      "BIOLOGY": {
+        "en": "Only the armor became fossil, so the length has to be estimated. Older books say up to 10 m. Recent studies of the shape of the body point to about 3.4 to 4.1 m.",
+        "pt": "Só a couraça virou fóssil, então o comprimento precisa ser estimado. Livros antigos falam em até 10 m. Estudos recentes sobre a forma do corpo apontam cerca de 3,4 a 4,1 m."
+      },
+      "DIET": {
+        "en": "Other fishes, armored ones included, and probably shelled animals of the open sea.",
+        "pt": "Outros peixes, inclusive os encouraçados, e provavelmente animais com concha do mar aberto."
+      },
+      "DISTRIBUTION": {
+        "en": "The best fossils come from the shores of Lake Erie, in Ohio, where Jay Terrell found the first one in 1867. Others were found in Canada, Poland, Belgium, Morocco, Russia and Latvia.",
+        "pt": "Os melhores fósseis vêm das margens do lago Erie, em Ohio, onde Jay Terrell achou o primeiro em 1867. Outros foram encontrados no Canadá, na Polônia, na Bélgica, em Marrocos, na Rússia e na Letônia."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dunkleosteus"
+    ],
+    "aliases": [
+      "Dunk",
+      "Placodermo"
+    ]
+  },
+  {
+    "scientificName": "Helicoprion davisii",
+    "names": {
+      "en": "Helicoprion",
+      "pt": "Helicoprion"
+    },
+    "authorship": "(Woodward, 1886)",
+    "group": "FISH",
+    "class": "Holocephali",
+    "order": "Eugeneodontiformes",
+    "family": "Helicoprionidae",
+    "wikipedias": 28,
+    "lived": [
+      290,
+      270
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "commonLengthCm": 500,
+      "maxLengthCm": 1200
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The fish with a circular saw in its mouth. A spiral of teeth grew in the middle of the lower jaw, and for a century nobody knew where to place it.",
+        "pt": "O peixe com uma serra circular na boca. Uma espiral de dentes crescia no meio da mandíbula, e durante um século ninguém soube onde encaixá-la."
+      },
+      "APPEARANCE": {
+        "en": "New teeth pushed the older ones into the spiral, which kept them all for life. It looked like a shark, but its closest living relatives are the chimaeras.",
+        "pt": "Os dentes novos empurravam os antigos para dentro da espiral, que guardava todos pela vida inteira. Parecia um tubarão, mas os parentes vivos mais próximos são as quimeras."
+      },
+      "BIOLOGY": {
+        "en": "Almost every fossil is a tooth whorl. The body length, between 5 and 12 m, is estimated from smaller relatives.",
+        "pt": "Quase todos os fósseis são espirais de dentes. O comprimento do corpo, entre 5 e 12 m, é estimado a partir de parentes menores."
+      },
+      "DIET": {
+        "en": "Soft animals such as squid relatives. The spiral cut the prey and may have helped to pull nautiluses and ammonites out of their shells.",
+        "pt": "Animais moles, como os parentes das lulas. A espiral cortava a presa e talvez ajudasse a puxar náutilos e amonites para fora da concha."
+      },
+      "DISTRIBUTION": {
+        "en": "The first piece of this species came from Western Australia, found by a gold prospector called Davis. Fossils of the genus turn up in marine rocks all over the world, so it probably lived in open sea.",
+        "pt": "A primeira peça desta espécie veio do oeste da Austrália, achada por um garimpeiro de ouro chamado Davis. Fósseis do gênero aparecem em rochas marinhas do mundo todo, então ele provavelmente vivia em mar aberto."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Helicoprion"
+    ],
+    "aliases": [
+      "Tubarão serra-circular",
+      "Buzz-saw shark"
+    ]
+  },
+  {
+    "scientificName": "Leedsichthys problematicus",
+    "names": {
+      "en": "Leedsichthys",
+      "pt": "Leedsichthys"
+    },
+    "authorship": "Woodward, 1889",
+    "group": "FISH",
+    "class": "Teleostei",
+    "order": "Pachycormiformes",
+    "family": "Pachycormidae",
+    "wikipedias": 26,
+    "lived": [
+      165,
+      152
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 1650
+    },
+    "diet": "PLANKTIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest bony fish known. It filtered plankton in the seas of the Jurassic, the role that the whale shark and the blue whale have today.",
+        "pt": "O maior peixe ósseo conhecido. Filtrava plâncton nos mares do Jurássico, o papel que hoje é do tubarão-baleia e da baleia-azul."
+      },
+      "APPEARANCE": {
+        "en": "Large head, long narrow pectoral fins and a tall tail. The gills carried thousands of fine rakers that held the food back.",
+        "pt": "Cabeça grande, nadadeiras peitorais longas e estreitas e cauda alta. As brânquias tinham milhares de rastros finos que seguravam o alimento."
+      },
+      "BIOLOGY": {
+        "en": "Much of the skeleton was cartilage, so the length is hard to know. Some estimates passed 30 m; recent work gives about 16.5 m at most.",
+        "pt": "Boa parte do esqueleto era de cartilagem, e por isso é difícil saber o comprimento. Algumas estimativas passavam de 30 m; trabalhos recentes chegam a cerca de 16,5 m no máximo."
+      },
+      "DIET": {
+        "en": "Plankton, filtered from the water while it swam with its mouth open.",
+        "pt": "Plâncton, filtrado da água enquanto nadava de boca aberta."
+      },
+      "DISTRIBUTION": {
+        "en": "The first bones came from clay pits near Peterborough, in England, and were taken for the plates of a dinosaur. Others were found in France, Germany, Argentina and Chile.",
+        "pt": "Os primeiros ossos vieram de poços de argila perto de Peterborough, na Inglaterra, e foram confundidos com placas de dinossauro. Outros apareceram na França, na Alemanha, na Argentina e no Chile."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Leedsichthys"
+    ]
+  },
+  {
+    "scientificName": "Basilosaurus cetoides",
+    "names": {
+      "en": "Basilosaurus",
+      "pt": "Basilossauro"
+    },
+    "authorship": "(Owen, 1839)",
+    "group": "MAMMAL",
+    "class": "Mammalia",
+    "order": "Cetartiodactyla",
+    "family": "Basilosauridae",
+    "wikipedias": 44,
+    "lived": [
+      41.3,
+      33.9
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "commonLengthCm": 1700,
+      "maxLengthCm": 2000,
+      "maxWeightG": 15000000
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "A whale as long as a train car, with the body of a serpent. It was the largest animal of its time and was first mistaken for a reptile.",
+        "pt": "Uma baleia do comprimento de um vagão de trem, com corpo de serpente. Foi o maior animal da sua época e, no início, foi confundida com um réptil."
+      },
+      "APPEARANCE": {
+        "en": "Very long body, small head for its size and tiny hind legs that could no longer walk. The front teeth held the prey and the back teeth cut it.",
+        "pt": "Corpo muito comprido, cabeça pequena para o tamanho e pernas traseiras minúsculas, que já não serviam para andar. Os dentes da frente seguravam a presa e os de trás cortavam."
+      },
+      "BIOLOGY": {
+        "en": "The name means king lizard. Richard Owen saw that the back teeth had two roots, as only mammals have, but the rules of naming kept the wrong name.",
+        "pt": "O nome quer dizer lagarto-rei. Richard Owen percebeu que os dentes de trás tinham duas raízes, algo que só mamíferos têm, mas as regras de nomenclatura mantiveram o nome errado."
+      },
+      "DIET": {
+        "en": "Sharks, large fishes and other sea mammals. A relative from Egypt was found with the remains of a smaller whale, Dorudon, that it had eaten.",
+        "pt": "Tubarões, peixes grandes e outros mamíferos marinhos. Um parente do Egito foi achado com os restos de uma baleia menor, o Dorudon, que ele tinha comido."
+      },
+      "DISTRIBUTION": {
+        "en": "This species lived in the shallow sea that covered the southeast of the United States. A second one, Basilosaurus isis, lived where the Egyptian desert is now.",
+        "pt": "Essa espécie viveu no mar raso que cobria o sudeste dos Estados Unidos. Outra, Basilosaurus isis, viveu onde hoje é o deserto do Egito."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Basilosaurus"
+    ],
+    "aliases": [
+      "Zeuglodon"
+    ]
+  },
+  {
+    "scientificName": "Mosasaurus hoffmannii",
+    "names": {
+      "en": "Mosasaurus",
+      "pt": "Mosassauro"
+    },
+    "authorship": "Mantell, 1829",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Mosasauridae",
+    "wikipedias": 45,
+    "lived": [
+      82,
+      66
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 1200
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A sea lizard of up to 12 m that hunted until the last days of the dinosaurs. It belongs to the same group as the lizards and snakes of today.",
+        "pt": "Um lagarto marinho de até 12 m que caçou até os últimos dias dos dinossauros. Pertence ao mesmo grupo dos lagartos e das cobras de hoje."
+      },
+      "APPEARANCE": {
+        "en": "Robust jaws with dozens of large teeth made to cut. The four limbs were paddles that steered the body, and the tail pushed it forward.",
+        "pt": "Mandíbulas robustas com dezenas de dentes grandes feitos para cortar. As quatro patas eram remos que davam a direção, e a cauda empurrava o corpo para a frente."
+      },
+      "BIOLOGY": {
+        "en": "The skull found near Maastricht, in the Netherlands, was taken for a crocodile or a whale. In 1808 Georges Cuvier recognized a giant sea lizard, which helped to prove that species can go extinct.",
+        "pt": "O crânio achado perto de Maastricht, na Holanda, foi confundido com o de um crocodilo ou de uma baleia. Em 1808, Georges Cuvier reconheceu um lagarto marinho gigante, o que ajudou a provar que espécies podem se extinguir."
+      },
+      "DIET": {
+        "en": "Almost any animal it could catch: bony fishes, sharks, squid relatives, birds, turtles and other mosasaurs.",
+        "pt": "Quase qualquer animal que conseguisse pegar: peixes ósseos, tubarões, parentes das lulas, aves, tartarugas e outros mosassauros."
+      },
+      "DISTRIBUTION": {
+        "en": "Much of the Atlantic and the seas linked to it. The genus was found in the Americas, Europe, Africa, western Asia and Antarctica.",
+        "pt": "Boa parte do Atlântico e os mares ligados a ele. O gênero foi encontrado nas Américas, na Europa, na África, no oeste da Ásia e na Antártida."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mosasaurus"
+    ],
+    "aliases": [
+      "Mosasaurus hoffmanni",
+      "Mosassauro-de-hoffmann"
+    ]
+  },
+  {
+    "scientificName": "Elasmosaurus platyurus",
+    "names": {
+      "en": "Elasmosaurus",
+      "pt": "Elasmossauro"
+    },
+    "authorship": "Cope, 1868",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Plesiosauria",
+    "family": "Elasmosauridae",
+    "wikipedias": 39,
+    "lived": [
+      80.6,
+      77
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 1030
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "A sea reptile in which the neck was longer than the rest of the body: about 7.1 m of neck in an animal of 10.3 m.",
+        "pt": "Um réptil marinho em que o pescoço era maior que o resto do corpo: cerca de 7,1 m de pescoço em um animal de 10,3 m."
+      },
+      "APPEARANCE": {
+        "en": "Small head with long teeth in front, four paddles and a short tail. The neck had 72 vertebrae; a person and a giraffe have 7.",
+        "pt": "Cabeça pequena com dentes longos na frente, quatro remos e cauda curta. O pescoço tinha 72 vértebras; uma pessoa e uma girafa têm 7."
+      },
+      "BIOLOGY": {
+        "en": "In 1868 Edward Drinker Cope put the head on the tip of the tail, thinking that the neck was the tail. His rival Othniel Charles Marsh never let him forget it.",
+        "pt": "Em 1868, Edward Drinker Cope montou a cabeça na ponta da cauda, achando que o pescoço era a cauda. O rival dele, Othniel Charles Marsh, nunca o deixou esquecer."
+      },
+      "DIET": {
+        "en": "Small fishes and marine invertebrates, caught with the long teeth.",
+        "pt": "Peixes pequenos e invertebrados marinhos, pegos com os dentes compridos."
+      },
+      "DISTRIBUTION": {
+        "en": "The only certain skeleton comes from Kansas, in the United States, which was then under an inland sea.",
+        "pt": "O único esqueleto confirmado vem do Kansas, nos Estados Unidos, que na época ficava no fundo de um mar interior."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Elasmosaurus"
+    ],
+    "aliases": [
+      "Plesiossauro"
+    ]
+  },
+  {
+    "scientificName": "Spinosaurus aegyptiacus",
+    "names": {
+      "en": "Spinosaurus",
+      "pt": "Espinossauro"
+    },
+    "authorship": "Stromer, 1915",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Saurischia",
+    "family": "Spinosauridae",
+    "wikipedias": 75,
+    "lived": [
+      100,
+      94
+    ],
+    "waters": [
+      "FRESH",
+      "BRACKISH"
+    ],
+    "size": {
+      "maxLengthCm": 1400,
+      "maxWeightG": 7400000
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The dinosaur that fished. It was among the largest meat-eaters that ever walked, and it lived in the rivers and swamps of what is now North Africa.",
+        "pt": "O dinossauro que pescava. Foi um dos maiores carnívoros que já andaram na Terra e viveu nos rios e pântanos do que hoje é o norte da África."
+      },
+      "APPEARANCE": {
+        "en": "Long, low snout like that of a crocodile, with straight conical teeth, and tall spines on the back that held a sail. The tail was deep, like a paddle.",
+        "pt": "Focinho comprido e baixo como o de um crocodilo, com dentes cônicos e retos, e espinhos altos nas costas que sustentavam uma vela. A cauda era alta, como um remo."
+      },
+      "BIOLOGY": {
+        "en": "The first bones, found in Egypt in 1912, were destroyed in the Second World War. New ones from Morocco changed the picture of the animal, and scientists still debate how well it swam.",
+        "pt": "Os primeiros ossos, achados no Egito em 1912, foram destruídos na Segunda Guerra Mundial. Novos ossos do Marrocos mudaram a imagem do animal, e os cientistas ainda discutem se ele nadava bem."
+      },
+      "DIET": {
+        "en": "Mostly fishes, and probably other animals of the water and of the shore.",
+        "pt": "Principalmente peixes, e provavelmente outros animais da água e da margem."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Spinosaurus"
+    ]
+  },
+  {
+    "scientificName": "Tiktaalik roseae",
+    "names": {
+      "en": "Tiktaalik",
+      "pt": "Tiktaalik"
+    },
+    "authorship": "Daeschler, Shubin & Jenkins, 2006",
+    "group": "FISH",
+    "class": "Sarcopterygii",
+    "order": "Elpistostegalia",
+    "family": "Elpistostegalia",
+    "wikipedias": 36,
+    "lived": [
+      375,
+      375
+    ],
+    "waters": [
+      "FRESH"
+    ],
+    "size": {
+      "commonLengthCm": 125,
+      "maxLengthCm": 275
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "The fish that could do a push-up. It is one of the best known links between the fishes and the animals with four legs, us included.",
+        "pt": "O peixe que conseguia fazer flexão. É um dos elos mais conhecidos entre os peixes e os animais de quatro patas, incluindo nós."
+      },
+      "APPEARANCE": {
+        "en": "Scales and gills like a fish, a flat triangular head like that of a crocodile, and fins with strong bones inside, able to hold the body up in shallow water.",
+        "pt": "Escamas e brânquias de peixe, cabeça chata e triangular como a de um crocodilo e nadadeiras com ossos fortes por dentro, capazes de sustentar o corpo em água rasa."
+      },
+      "BIOLOGY": {
+        "en": "Its discoverers chose where to dig by the age of the rocks: they looked for river deposits of 375 million years, the age at which such an animal should have lived, and found it in 2004.",
+        "pt": "Os descobridores escolheram onde cavar pela idade das rochas: procuraram depósitos de rio com 375 milhões de anos, a época em que um animal assim deveria ter vivido, e o encontraram em 2004."
+      },
+      "DISTRIBUTION": {
+        "en": "Ellesmere Island, in the Canadian Arctic. The name means a large freshwater fish in Inuktitut, the language of the Inuit of Nunavut.",
+        "pt": "Ilha Ellesmere, no Ártico do Canadá. O nome quer dizer um peixe grande de água doce em inuktitut, a língua dos inuítes de Nunavut."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tiktaalik"
+    ]
+  },
+  {
+    "scientificName": "Ichthyosaurus communis",
+    "names": {
+      "en": "Ichthyosaurus",
+      "pt": "Ictiossauro"
+    },
+    "authorship": "Conybeare, 1822",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Ichthyosauria",
+    "family": "Ichthyosauridae",
+    "wikipedias": 39,
+    "lived": [
+      201.4,
+      184.2
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 200
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "A reptile with the shape of a dolphin. Its ancestors lived on land, and life in the sea gave it fins, a tail like that of a tuna and a pointed snout.",
+        "pt": "Um réptil com forma de golfinho. Os ancestrais dele viviam em terra, e a vida no mar lhe deu nadadeiras, cauda parecida com a do atum e focinho pontudo."
+      },
+      "APPEARANCE": {
+        "en": "Smaller than most of its relatives: this species reached about 2 m. It had large eyes and a long jaw full of small conical teeth.",
+        "pt": "Menor que a maioria dos parentes: esta espécie chegava a cerca de 2 m. Tinha olhos grandes e um focinho comprido cheio de dentes pequenos e cônicos."
+      },
+      "DIET": {
+        "en": "It chased fishes and squid relatives in fast, steady swims.",
+        "pt": "Perseguia peixes e parentes das lulas em nados rápidos e constantes."
+      },
+      "DISTRIBUTION": {
+        "en": "Seas that covered Europe at the start of the Jurassic. Mary Anning and her brother Joseph dug up the first famous skeletons on the cliffs of Lyme Regis, in England, when she was a child.",
+        "pt": "Mares que cobriam a Europa no início do Jurássico. Mary Anning e o irmão Joseph desenterraram os primeiros esqueletos famosos nas falésias de Lyme Regis, na Inglaterra, quando ela ainda era criança."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ichthyosaurus"
+    ]
+  },
+  {
+    "scientificName": "Shonisaurus popularis",
+    "names": {
+      "en": "Shonisaurus",
+      "pt": "Xonissauro"
+    },
+    "authorship": "Camp, 1976",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Ichthyosauria",
+    "family": "Shastasauridae",
+    "wikipedias": 27,
+    "lived": [
+      227,
+      227
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "commonLengthCm": 1350,
+      "maxLengthCm": 1500,
+      "maxWeightG": 29700000
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "An ichthyosaur the size of a whale. At least 37 of them were found together in the mountains of Nevada, far from any sea of today.",
+        "pt": "Um ictiossauro do tamanho de uma baleia. Pelo menos 37 deles foram achados juntos nas montanhas de Nevada, longe de qualquer mar atual."
+      },
+      "APPEARANCE": {
+        "en": "Long narrow flippers, a skull of about 2.75 m and a body that weighed between 21 and 30 tonnes.",
+        "pt": "Nadadeiras longas e estreitas, crânio de cerca de 2,75 m e corpo que pesava entre 21 e 30 toneladas."
+      },
+      "DISTRIBUTION": {
+        "en": "The Luning Formation, in Nevada, was a sea floor in the Triassic. The fossil is a symbol of the state.",
+        "pt": "A Formação Luning, em Nevada, era fundo de mar no Triássico. O fóssil é um símbolo do estado."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shonisaurus"
+    ]
+  },
+  {
+    "scientificName": "Liopleurodon ferox",
+    "names": {
+      "en": "Liopleurodon",
+      "pt": "Liopleurodon"
+    },
+    "authorship": "Sauvage, 1873",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Plesiosauria",
+    "family": "Pliosauridae",
+    "wikipedias": 40,
+    "lived": [
+      166,
+      155
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 809
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "A sea reptile with a short neck and a huge head. A famous TV series showed it with 25 m; the real one reached about 8 m, which is still longer than most great white sharks.",
+        "pt": "Um réptil marinho de pescoço curto e cabeça enorme. Uma série de TV famosa o mostrou com 25 m; o verdadeiro chegava a cerca de 8 m, ainda assim maior que a maioria dos tubarões-brancos."
+      },
+      "APPEARANCE": {
+        "en": "Four strong flippers, short tail and long jaws. The name means smooth-sided teeth.",
+        "pt": "Quatro nadadeiras fortes, cauda curta e mandíbulas compridas. O nome quer dizer dentes de lado liso."
+      },
+      "DIET": {
+        "en": "Fishes, squid relatives and other sea reptiles, probably caught in ambush.",
+        "pt": "Peixes, parentes das lulas e outros répteis marinhos, provavelmente pegos de emboscada."
+      },
+      "DISTRIBUTION": {
+        "en": "Mostly the shallow seas of Europe, with one find reported from Mexico.",
+        "pt": "Principalmente os mares rasos da Europa, com um achado registrado no México."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Liopleurodon"
+    ]
+  },
+  {
+    "scientificName": "Anomalocaris canadensis",
+    "names": {
+      "en": "Anomalocaris",
+      "pt": "Anomalocaris"
+    },
+    "authorship": "Whiteaves, 1892",
+    "group": "OTHER",
+    "class": "Dinocaridida",
+    "order": "Radiodonta",
+    "family": "Anomalocarididae",
+    "wikipedias": 40,
+    "lived": [
+      508,
+      508
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "commonLengthCm": 34.2,
+      "maxLengthCm": 37.8
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "One of the first big hunters on Earth, from a time when almost every animal fitted in the palm of a hand.",
+        "pt": "Um dos primeiros grandes caçadores da Terra, de um tempo em que quase todo animal cabia na palma da mão."
+      },
+      "APPEARANCE": {
+        "en": "Flaps along the body to swim, two grasping arms in front of the mouth and large eyes on stalks. The eyes of a close relative had more than 24,000 lenses each.",
+        "pt": "Abas ao longo do corpo para nadar, dois braços articulados na frente da boca e olhos grandes sobre hastes. Os olhos de um parente próximo tinham mais de 24 mil lentes cada um."
+      },
+      "BIOLOGY": {
+        "en": "The name means strange shrimp. The arms were found alone in the 19th century and were described as the body of a shrimp; it took almost a hundred years to join the pieces.",
+        "pt": "O nome quer dizer camarão estranho. Os braços foram achados sozinhos no século XIX e descritos como o corpo de um camarão; levou quase cem anos para juntar as peças."
+      },
+      "DIET": {
+        "en": "Soft-bodied animals. The old idea that it crushed trilobites has lost support.",
+        "pt": "Animais de corpo mole. A ideia antiga de que ele esmagava trilobitas perdeu força."
+      },
+      "DISTRIBUTION": {
+        "en": "Burgess Shale, in the Rocky Mountains of Canada, one of the most important fossil sites in the world.",
+        "pt": "Folhelho Burgess, nas Montanhas Rochosas do Canadá, um dos sítios de fósseis mais importantes do mundo."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Anomalocaris"
+    ],
+    "aliases": [
+      "Camarão anômalo"
+    ]
+  },
+  {
+    "scientificName": "Isotelus maximus",
+    "names": {
+      "en": "Isotelus",
+      "pt": "Trilobita-gigante"
+    },
+    "authorship": "Locke, 1838",
+    "group": "OTHER",
+    "class": "Trilobita",
+    "order": "Asaphida",
+    "family": "Asaphidae",
+    "wikipedias": 12,
+    "lived": [
+      470,
+      443
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 53
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "A giant among the trilobites, the armored animals that crawled on the sea floor for almost 300 million years. It is a fossil symbol of Ohio, in the United States.",
+        "pt": "Um gigante entre as trilobitas, os animais encouraçados que rastejaram no fundo do mar por quase 300 milhões de anos. É um fóssil símbolo de Ohio, nos Estados Unidos."
+      },
+      "APPEARANCE": {
+        "en": "Smooth oval shell in three parts, with a wide head shaped like a shovel and tall eyes. This species passed 50 cm, and its relative Isotelus rex reached 72 cm.",
+        "pt": "Carapaça oval e lisa em três partes, com cabeça larga em forma de pá e olhos altos. Esta espécie passava de 50 cm, e a parente Isotelus rex chegou a 72 cm."
+      },
+      "DIET": {
+        "en": "Worms and other soft animals, on the bottom or under it.",
+        "pt": "Vermes e outros animais moles, sobre o fundo ou debaixo dele."
+      },
+      "ECOLOGY": {
+        "en": "It lived in warm shallow seas, partly buried. The young drifted in the open water and looked nothing like the adults. The group did not survive the mass extinction at the end of the Ordovician.",
+        "pt": "Vivia em mares rasos e quentes, meio enterrada. Os filhotes ficavam à deriva na água e não se pareciam em nada com os adultos. O grupo não sobreviveu à extinção em massa do fim do Ordoviciano."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Isotelus"
+    ],
+    "aliases": [
+      "Trilobita",
+      "Trilobite"
+    ]
+  },
+  {
+    "scientificName": "Parapuzosia seppenradensis",
+    "names": {
+      "en": "Giant ammonite",
+      "pt": "Amonite-gigante"
+    },
+    "authorship": "(Landois, 1895)",
+    "group": "MOLLUSC",
+    "class": "Cephalopoda",
+    "order": "Ammonitida",
+    "family": "Desmoceratidae",
+    "wikipedias": 10,
+    "lived": [
+      84,
+      80
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 180,
+      "lengthType": "SHD"
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest ammonite in the world, with a shell as wide as a person is tall. Ammonites were relatives of squids and octopuses that lived inside a spiral shell.",
+        "pt": "O maior amonite do mundo, com uma concha tão larga quanto uma pessoa é alta. Os amonites eram parentes das lulas e dos polvos que viviam dentro de uma concha em espiral."
+      },
+      "APPEARANCE": {
+        "en": "The famous shell from Germany measures 1.74 m across, and part of it is missing. The soft body almost never became fossil, so nobody knows it well.",
+        "pt": "A famosa concha da Alemanha mede 1,74 m de diâmetro, e falta um pedaço. O corpo mole quase nunca virou fóssil, e por isso ninguém o conhece bem."
+      },
+      "BIOLOGY": {
+        "en": "The species grew along its history: the first ones had about 1 m, the later ones 1.5 to 1.8 m. Many adults died in the same places, which suggests that they gathered to breed once and died.",
+        "pt": "A espécie cresceu ao longo da sua história: os primeiros tinham cerca de 1 m, os últimos, de 1,5 a 1,8 m. Muitos adultos morreram nos mesmos lugares, o que sugere que se reuniam para se reproduzir uma vez e morriam."
+      },
+      "DISTRIBUTION": {
+        "en": "Both sides of the Atlantic: Germany, England and Mexico.",
+        "pt": "Os dois lados do Atlântico: Alemanha, Inglaterra e México."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Parapuzosia",
+      "https://doi.org/10.1371/journal.pone.0258510"
+    ],
+    "aliases": [
+      "Amonite",
+      "Ammonite",
+      "Parapuzosia"
+    ]
+  },
+  {
+    "scientificName": "Jaekelopterus rhenaniae",
+    "names": {
+      "en": "Giant sea scorpion",
+      "pt": "Escorpião-marinho-gigante"
+    },
+    "authorship": "(Jaekel, 1914)",
+    "group": "OTHER",
+    "class": "Merostomata",
+    "order": "Eurypterida",
+    "family": "Pterygotidae",
+    "wikipedias": 19,
+    "lived": [
+      407,
+      393
+    ],
+    "waters": [
+      "FRESH",
+      "BRACKISH"
+    ],
+    "size": {
+      "commonLengthCm": 230,
+      "maxLengthCm": 260
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest arthropod ever found, longer than a tall person. It hunted in rivers and estuaries more than 390 million years ago.",
+        "pt": "O maior artrópode já encontrado, mais comprido que uma pessoa alta. Caçava em rios e estuários há mais de 390 milhões de anos."
+      },
+      "APPEARANCE": {
+        "en": "Two long arms with toothed claws in front, large eyes and a flat tail like a paddle.",
+        "pt": "Dois braços longos com garras dentadas na frente, olhos grandes e cauda achatada como um remo."
+      },
+      "BIOLOGY": {
+        "en": "The size comes from a single claw, compared with whole relatives. It is called a sea scorpion, but this species lived in fresh and brackish water.",
+        "pt": "O tamanho vem de uma única garra, comparada com parentes inteiros. É chamado de escorpião-marinho, mas esta espécie vivia em água doce e salobra."
+      },
+      "DISTRIBUTION": {
+        "en": "The Rhineland, in Germany. A smaller species lived in Wyoming, in the United States.",
+        "pt": "A Renânia, na Alemanha. Uma espécie menor viveu em Wyoming, nos Estados Unidos."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jaekelopterus"
+    ],
+    "aliases": [
+      "Escorpião-do-mar",
+      "Jaekelopterus",
+      "Euriptérido"
+    ]
+  },
+  {
+    "scientificName": "Archelon ischyros",
+    "names": {
+      "en": "Archelon",
+      "pt": "Arquelonte"
+    },
+    "authorship": "Wieland, 1896",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Testudines",
+    "family": "Protostegidae",
+    "wikipedias": 31,
+    "lived": [
+      83.6,
+      72.1
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 460,
+      "maxWeightG": 3200000
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest turtle known, as long as a car. It swam in the sea that split North America in two at the time of the last dinosaurs.",
+        "pt": "A maior tartaruga conhecida, do comprimento de um carro. Nadava no mar que dividia a América do Norte em duas na época dos últimos dinossauros."
+      },
+      "APPEARANCE": {
+        "en": "Leathery shell over an open frame of bones, hooked beak and very large front flippers.",
+        "pt": "Casco coberto de couro sobre uma armação aberta de ossos, bico em gancho e nadadeiras da frente muito grandes."
+      },
+      "DIET": {
+        "en": "Its strong jaws could crush crabs and shells near the bottom. Jellyfish, squids and fishes were also within its reach.",
+        "pt": "As mandíbulas fortes podiam esmagar caranguejos e conchas perto do fundo. Águas-vivas, lulas e peixes também estavam ao seu alcance."
+      },
+      "REPRODUCTION": {
+        "en": "Like the sea turtles of today, it probably came ashore to bury its eggs in the sand.",
+        "pt": "Como as tartarugas-marinhas de hoje, provavelmente saía da água para enterrar os ovos na areia."
+      },
+      "DISTRIBUTION": {
+        "en": "All the fossils come from the Pierre Shale. George Wieland found the first one in South Dakota in 1895.",
+        "pt": "Todos os fósseis vêm do Folhelho Pierre. George Wieland achou o primeiro na Dakota do Sul em 1895."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Archelon"
+    ],
+    "aliases": [
+      "Tartaruga gigante"
+    ]
+  },
+  {
+    "scientificName": "Xiphactinus audax",
+    "names": {
+      "en": "Xiphactinus",
+      "pt": "Xiphactinus"
+    },
+    "authorship": "Leidy, 1870",
+    "group": "FISH",
+    "class": "Teleostei",
+    "order": "Ichthyodectiformes",
+    "family": "Ichthyodectidae",
+    "wikipedias": 22,
+    "lived": [
+      101,
+      66
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "commonLengthCm": 500,
+      "maxLengthCm": 600
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "A bony fish of up to 6 m that looked like a tarpon with fangs. It is known for a fossil that died with its last meal inside.",
+        "pt": "Um peixe ósseo de até 6 m que parecia um tarpão com presas. É conhecido por um fóssil que morreu com a última refeição dentro."
+      },
+      "APPEARANCE": {
+        "en": "Long body, upturned lower jaw and large uneven teeth.",
+        "pt": "Corpo comprido, mandíbula virada para cima e dentes grandes e desiguais."
+      },
+      "DIET": {
+        "en": "Fishes swallowed whole. The famous fossil of 4.2 m, collected in Kansas by George Sternberg, has inside it a Gillicus of 1.9 m, almost perfect.",
+        "pt": "Peixes engolidos inteiros. O fóssil famoso, de 4,2 m, coletado no Kansas por George Sternberg, tem dentro dele um Gillicus de 1,9 m quase perfeito."
+      },
+      "DISTRIBUTION": {
+        "en": "Seas of North America, Europe, Australia, Venezuela and Argentina.",
+        "pt": "Mares da América do Norte, da Europa, da Austrália, da Venezuela e da Argentina."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Xiphactinus"
+    ],
+    "aliases": [
+      "Peixe-buldogue"
+    ]
+  },
+  {
+    "scientificName": "Sarcosuchus imperator",
+    "names": {
+      "en": "Sarcosuchus",
+      "pt": "Sarcosuchus"
+    },
+    "authorship": "de Broin & Taquet, 1966",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Crocodylomorpha",
+    "family": "Pholidosauridae",
+    "wikipedias": 31,
+    "lived": [
+      133,
+      101
+    ],
+    "waters": [
+      "FRESH"
+    ],
+    "size": {
+      "commonLengthCm": 900,
+      "maxLengthCm": 950,
+      "maxWeightG": 4300000
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "A distant relative of the crocodiles that shared the rivers with dinosaurs. A close relative of it lived in what is now Bahia, in Brazil.",
+        "pt": "Um parente distante dos crocodilos que dividia os rios com os dinossauros. Um parente próximo dele viveu onde hoje é a Bahia, no Brasil."
+      },
+      "APPEARANCE": {
+        "en": "Long snout that took up 75% of the skull, eyes that rose above the water and rows of bony plates on the back.",
+        "pt": "Focinho comprido, que ocupava 75% do crânio, olhos que ficavam acima da água e fileiras de placas ósseas nas costas."
+      },
+      "DIET": {
+        "en": "Fishes and probably large animals that came to drink, small dinosaurs included. It could not spin its prey as the crocodiles of today do.",
+        "pt": "Peixes e provavelmente animais grandes que iam beber água, inclusive dinossauros. Não conseguia girar com a presa como fazem os crocodilos de hoje."
+      },
+      "DISTRIBUTION": {
+        "en": "Rivers of the region that is now the Sahara, mainly in Niger. The Brazilian species, Sarcosuchus hartti, was found in the 1850s in Salvador, a century before the African one had a name.",
+        "pt": "Rios da região que hoje é o Saara, principalmente no Níger. A espécie brasileira, Sarcosuchus hartti, foi achada nos anos 1850 em Salvador, um século antes de a africana ganhar nome."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sarcosuchus"
+    ],
+    "aliases": [
+      "SuperCroc",
+      "Supercrocodilo"
+    ]
+  },
+  {
+    "scientificName": "Purussaurus brasiliensis",
+    "names": {
+      "en": "Purussaurus",
+      "pt": "Purussauro"
+    },
+    "authorship": "Barbosa-Rodrigues, 1892",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Crocodilia",
+    "family": "Alligatoridae",
+    "wikipedias": 23,
+    "lived": [
+      16.3,
+      6.8
+    ],
+    "waters": [
+      "FRESH"
+    ],
+    "size": {
+      "commonLengthCm": 1030,
+      "maxLengthCm": 1250,
+      "maxWeightG": 8400000
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The giant caiman of the Amazon. It lived in the lakes and swamps that covered the region before the river took its present shape, and its name comes from the Purus river.",
+        "pt": "O jacaré gigante da Amazônia. Viveu nos lagos e pântanos que cobriam a região antes de o rio ganhar a forma atual, e o nome vem do rio Purus."
+      },
+      "APPEARANCE": {
+        "en": "Skull of up to 1.4 m, wide and tall, with teeth of about 5 cm that curved backwards.",
+        "pt": "Crânio de até 1,4 m, largo e alto, com dentes de cerca de 5 cm curvados para trás."
+      },
+      "BIOLOGY": {
+        "en": "No whole skeleton is known. From the skull, scientists estimate between 9.5 and 12.5 m of length.",
+        "pt": "Não se conhece um esqueleto inteiro. Pelo crânio, os cientistas estimam de 9,5 a 12,5 m de comprimento."
+      },
+      "DIET": {
+        "en": "Large animals: turtles, other crocodilians, giant rodents, sloths, river dolphins and fishes.",
+        "pt": "Animais grandes: tartarugas, outros crocodilianos, roedores gigantes, preguiças, botos e peixes."
+      },
+      "DISTRIBUTION": {
+        "en": "Acre and other parts of the Brazilian Amazon, Peru, Colombia, Venezuela, Argentina and Panama have fossils of the genus.",
+        "pt": "Há fósseis do gênero no Acre e em outras partes da Amazônia brasileira, no Peru, na Colômbia, na Venezuela, na Argentina e no Panamá."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Purussaurus"
+    ],
+    "aliases": [
+      "Jacaré gigante"
+    ]
+  },
+  {
+    "scientificName": "Cretoxyrhina mantelli",
+    "names": {
+      "en": "Ginsu shark",
+      "pt": "Tubarão-ginsu"
+    },
+    "authorship": "(Agassiz, 1835)",
+    "group": "FISH",
+    "class": "Elasmobranchii",
+    "order": "Lamniformes",
+    "family": "Cretoxyrhinidae",
+    "wikipedias": 17,
+    "lived": [
+      107,
+      73
+    ],
+    "waters": [
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 800,
+      "maxWeightG": 5000000
+    },
+    "diet": "CARNIVORE",
+    "texts": {
+      "SUMMARY": {
+        "en": "The great shark of the time of the dinosaurs. It got the name of a brand of knives because its teeth sliced the prey.",
+        "pt": "O grande tubarão da época dos dinossauros. Ganhou o nome de uma marca de facas porque os dentes fatiavam a presa."
+      },
+      "APPEARANCE": {
+        "en": "Similar to the great white shark, with smooth teeth of up to 8 cm covered in thick enamel.",
+        "pt": "Parecido com o tubarão-branco, com dentes lisos de até 8 cm cobertos por esmalte grosso."
+      },
+      "BIOLOGY": {
+        "en": "Calculations from the shape of the body suggest short sprints of up to 70 km/h.",
+        "pt": "Cálculos a partir da forma do corpo sugerem arrancadas curtas de até 70 km/h."
+      },
+      "DIET": {
+        "en": "Mosasaurs, plesiosaurs, large fishes and other sharks. Marks of its teeth were also found on flying reptiles.",
+        "pt": "Mosassauros, plesiossauros, peixes grandes e outros tubarões. Marcas dos dentes dele também foram achadas em répteis voadores."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cretoxyrhina"
+    ],
+    "aliases": [
+      "Cretoxyrhina"
+    ]
+  },
+  {
+    "scientificName": "Megapiranha paranensis",
+    "names": {
+      "en": "Megapiranha",
+      "pt": "Megapiranha"
+    },
+    "authorship": "Cione et al., 2009",
+    "group": "FISH",
+    "class": "Teleostei",
+    "order": "Characiformes",
+    "family": "Serrasalmidae",
+    "wikipedias": 11,
+    "lived": [
+      10,
+      8
+    ],
+    "waters": [
+      "FRESH"
+    ],
+    "size": {
+      "maxLengthCm": 71,
+      "maxWeightG": 10000
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "An ancient relative of the piranhas, about 70 cm long and larger than any piranha of today. All that is known of it is a piece of jaw with a zigzag of teeth and one loose tooth.",
+        "pt": "Um parente antigo das piranhas, com cerca de 70 cm, maior que qualquer piranha de hoje. Tudo o que se conhece dela é um pedaço de maxila com dentes em zigue-zague e um dente solto."
+      },
+      "APPEARANCE": {
+        "en": "The body in the drawing is a guess based on its living relatives. The teeth form a zigzag, halfway between the two rows of the pacus and the single row of the piranhas.",
+        "pt": "O corpo do desenho é uma hipótese baseada nos parentes vivos. Os dentes formam um zigue-zague, no meio do caminho entre as duas fileiras dos pacus e a fileira única das piranhas."
+      },
+      "BIOLOGY": {
+        "en": "Its bite was estimated between 1,240 and 4,749 newtons, much stronger than that of the piranhas of today.",
+        "pt": "A mordida foi estimada entre 1.240 e 4.749 newtons, muito mais forte que a das piranhas atuais."
+      },
+      "DISTRIBUTION": {
+        "en": "Rivers of the north of Argentina, near the city of Paraná. The fossil sat in a museum in La Plata for decades before somebody noticed it.",
+        "pt": "Rios do norte da Argentina, perto da cidade de Paraná. O fóssil ficou décadas em um museu de La Plata até alguém reparar nele."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Megapiranha"
+    ],
+    "aliases": [
+      "Piranha gigante"
+    ]
+  },
+  {
+    "scientificName": "Ambulocetus natans",
+    "names": {
+      "en": "Ambulocetus",
+      "pt": "Ambulocetus"
+    },
+    "authorship": "Thewissen et al., 1994",
+    "group": "MAMMAL",
+    "class": "Mammalia",
+    "order": "Cetartiodactyla",
+    "family": "Ambulocetidae",
+    "wikipedias": 30,
+    "lived": [
+      48,
+      47
+    ],
+    "waters": [
+      "BRACKISH",
+      "SALT"
+    ],
+    "size": {
+      "maxLengthCm": 300,
+      "maxWeightG": 300000
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The whale that walked. It had four legs, moved on land and in water, and shows how the ancestors of the whales went back to the sea.",
+        "pt": "A baleia que andava. Tinha quatro patas, se movia em terra e na água, e mostra como os ancestrais das baleias voltaram para o mar."
+      },
+      "APPEARANCE": {
+        "en": "Narrow body, long snout and eyes on the top of the head, a bit like a furry crocodile. It had no tail fin.",
+        "pt": "Corpo estreito, focinho comprido e olhos no alto da cabeça, um pouco como um crocodilo peludo. Não tinha nadadeira na cauda."
+      },
+      "BIOLOGY": {
+        "en": "It swam like an otter, pushing with the hind feet and waving the back. On land it may have moved like a sea lion.",
+        "pt": "Nadava como uma lontra, empurrando com as patas de trás e ondulando as costas. Em terra, talvez se movesse como um leão-marinho."
+      },
+      "DIET": {
+        "en": "It probably waited near the surface and grabbed animals that came to the water.",
+        "pt": "Provavelmente esperava perto da superfície e agarrava os animais que chegavam à água."
+      },
+      "DISTRIBUTION": {
+        "en": "One skeleton, about 80% complete, found in the north of Pakistan, in what was then a coast.",
+        "pt": "Um esqueleto, cerca de 80% completo, achado no norte do Paquistão, onde na época havia uma costa."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ambulocetus"
+    ],
+    "aliases": [
+      "Baleia que anda",
+      "Walking whale"
+    ]
+  },
+  {
+    "scientificName": "Titanoboa cerrejonensis",
+    "names": {
+      "en": "Titanoboa",
+      "pt": "Titanoboa"
+    },
+    "authorship": "Head et al., 2009",
+    "group": "REPTILE",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Boidae",
+    "wikipedias": 50,
+    "lived": [
+      60,
+      58
+    ],
+    "waters": [
+      "FRESH"
+    ],
+    "size": {
+      "commonLengthCm": 1280,
+      "maxLengthCm": 1430,
+      "maxWeightG": 1135000
+    },
+    "diet": "CARNIVORE",
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "One of the largest snakes that ever lived, longer than a bus. It hunted in the hot rivers of Colombia a few million years after the end of the dinosaurs.",
+        "pt": "Uma das maiores cobras que já existiram, mais comprida que um ônibus. Caçava nos rios quentes da Colômbia alguns milhões de anos depois do fim dos dinossauros."
+      },
+      "APPEARANCE": {
+        "en": "A relative of the boas and the anacondas. Its length comes from the size of its vertebrae, compared with those of living snakes.",
+        "pt": "Parente das jiboias e das sucuris. O comprimento vem do tamanho das vértebras, comparadas com as de cobras vivas."
+      },
+      "DIET": {
+        "en": "The skull has many loosely fixed teeth, typical of snakes that eat fishes. Lungfishes and other large fishes lived in the same rivers.",
+        "pt": "O crânio tem muitos dentes pouco presos, típicos de cobras que comem peixes. Peixes pulmonados e outros peixes grandes viviam nos mesmos rios."
+      },
+      "DISTRIBUTION": {
+        "en": "The coal mine of Cerrejón, in La Guajira, Colombia, where 186 pieces of about 30 animals were found.",
+        "pt": "A mina de carvão de Cerrejón, em La Guajira, na Colômbia, onde foram achadas 186 peças de cerca de 30 animais."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Titanoboa"
+    ],
+    "aliases": [
+      "Cobra gigante"
+    ]
+  }
+]

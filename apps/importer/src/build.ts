@@ -1,10 +1,11 @@
 import { normalise, slugify } from '@aquafy/database';
+import { createHash } from 'node:crypto';
 import * as editorial from './editorial.js';
 import { writeTable } from './snapshot.js';
 import { fetchCommons } from './sources/commons.js';
-import { FISHBASE_VERSION, readTable, type FishBaseTable, type Row } from './sources/fishbase.js';
+import { FISHBASE_VERSION, readTable, SEA_LIFE_ID, type FishBaseTable, type Row } from './sources/fishbase.js';
 import { fetchInatObservations, fetchInatTaxa } from './sources/inaturalist.js';
-import { readWikidata } from './sources/wikidata.js';
+import { fetchForAll, readFishes, readRedList, readSeaLife } from './sources/wikidata.js';
 import { fetchWikipedia } from './sources/wikipedia.js';
 import { buildCountries, isoCode } from './transform/countries.js';
 import { HABITATS, habitatsOf } from './transform/habitats.js';
@@ -13,7 +14,14 @@ import { assess } from './transform/quality.js';
 import { aquariumNote, capitalise, cleanExtract, cleanNote, truncateSentences } from './transform/text.js';
 import * as vocabulary from './transform/vocabulary.js';
 
+/** First id of the prehistoric species, and of the families, orders and classes only they have. */
+const EXTINCT_ID = 9_000_000;
+const EXTINCT_GROUP_ID = 100_000;
+const EXTINCT_ADDED = '2026-12-28';
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** Best source first, as in translate.py and in the API. */
+const RANK_OF_TEXTS = ['EDITORIAL', 'WIKIPEDIA', 'FISHBASE', 'SEALIFEBASE'];
 const FISHBASE_LICENSE = 'CC BY-NC 3.0';
 const WIKIPEDIA_LICENSE = 'CC BY-SA 4.0';
 
@@ -103,14 +111,14 @@ export async function build() {
   );
 
   // --------------------------------------------------------------- sources
-  const fish = await readWikidata();
-  const wikidata = new Map(fish.map((item) => [item.fishbaseId, item]));
+  const wikidata = new Map([...(await readFishes()), ...(await readSeaLife())].map((item) => [item.fishbaseId, item]));
+  const redList = await readRedList();
   const [english, portuguese, commons, taxa, observations] = [
-    new Map((await fetchWikipedia('en', fish)).map((item) => [item.fishbaseId, item])),
-    new Map((await fetchWikipedia('pt', fish)).map((item) => [item.fishbaseId, item])),
-    new Map((await fetchCommons(fish)).map((item) => [item.fishbaseId, item])),
-    new Map((await fetchInatTaxa(fish)).map((item) => [item.id, item])),
-    new Map((await fetchInatObservations(fish)).map((item) => [item.taxonId, item.photos])),
+    new Map((await fetchForAll((species) => fetchWikipedia('en', species))).map((item) => [item.fishbaseId, item])),
+    new Map((await fetchForAll((species) => fetchWikipedia('pt', species))).map((item) => [item.fishbaseId, item])),
+    new Map((await fetchForAll(fetchCommons)).map((item) => [item.fishbaseId, item])),
+    new Map((await fetchForAll(fetchInatTaxa)).map((item) => [item.id, item])),
+    new Map((await fetchForAll(fetchInatObservations)).map((item) => [item.taxonId, item.photos])),
   ];
 
   const stocks = await bySpecies('stocks');
@@ -121,7 +129,7 @@ export async function build() {
   const ecology = await bySpecies('ecology');
   const waterRows = await bySpecies('ecosystem', ['Speccode', 'E_CODE', 'Status']);
   const predators = await bySpecies('predats');
-  const foods = await bySpecies('fooditems', ['SpecCode', 'FoodII', 'PreySpecCode', 'FoodsRefNo']);
+  const foods = await bySpecies('fooditems');
   const spawning = await bySpecies('spawning');
   const reproduction = await bySpecies('reproduc');
   const maturity = await bySpecies('maturity');
@@ -131,17 +139,49 @@ export async function build() {
       .filter((row) => row.NameofDatabase === 'GISD')
       .map((row) => Number(row.Speccode)),
   );
-  const works = new Map((await readTable('refrens')).map((row) => [Number(row.RefNo), row]));
+  const works = new Map((await readTable('refrens', ['RefNo', 'ShortCitation', 'Author', 'Title', 'Year', 'DOI'])).map((row) => [Number(row.RefNo), row]));
 
-  const speciesRows = (await readTable('species')).filter((row) => familyById.has(Number(row.FamCode)));
+  // Prehistoric species go through the same steps, as rows of their own.
+  const extinct = new Map(editorial.extinctSpecies().map((species) => [species.scientificName, species]));
+  const extinctRows = [...extinct.values()].map((species, index): Row => {
+    const [Genus, Species] = species.scientificName.split(' ');
+    const { lengthType = 'TL' } = species.size;
+    if (!orderIds.has(species.order)) {
+      let classRow = classRows.find((row) => row.Class === species.class);
+      if (!classRow) classRows.push((classRow = { ClassNum: EXTINCT_GROUP_ID + classRows.length, Class: species.class }));
+      const orderRow = { Ordnum: EXTINCT_GROUP_ID + orders.length, Order: species.order, ClassNum: classRow.ClassNum };
+      orders.push(orderRow);
+      orderIds.set(species.order, orderRow.Ordnum);
+    }
+    let family = families.find((row) => text(row.Family) === species.family);
+    if (!family) {
+      families.push((family = { FamCode: EXTINCT_GROUP_ID + families.length, Family: species.family, Order: species.order }));
+      familyById.set(Number(family.FamCode), family);
+    }
+    return {
+      SpecCode: EXTINCT_ID + index,
+      Genus,
+      Species,
+      Author: species.authorship,
+      FamCode: family.FamCode,
+      LTypeMaxM: lengthType,
+      Fresh: species.waters.includes('FRESH'),
+      Brack: species.waters.includes('BRACKISH'),
+      Saltwater: species.waters.includes('SALT'),
+      DateEntered: EXTINCT_ADDED,
+    };
+  });
+  const speciesRows = [...(await readTable('species')).filter((row) => familyById.has(Number(row.FamCode))), ...extinctRows];
   const scientificNames = new Map(speciesRows.map((row) => [Number(row.SpecCode), `${text(row.Genus)} ${text(row.Species)}`]));
   const idByName = new Map([...scientificNames].map(([id, name]) => [name, id]));
 
   const portugueseNames = editorial.portugueseNames();
   const familyNames = editorial.familyNames();
-  const profiles = new Map(editorial.editorialSpecies().map((profile) => [profile.scientificName, profile]));
+  const profiles = new Map([...editorial.editorialSpecies(), ...extinct.values()].map((profile) => [profile.scientificName, profile]));
+  const translations = editorial.translations();
   const cutouts = Map.groupBy(editorial.cutouts(), (cutout) => cutout.scientificName);
   const prices = editorial.prices();
+  const groupOf = new Map(Object.entries(editorial.seaLife()).flatMap(([group, names]) => names.map((name) => [name, group])));
   for (const name of [
     ...Object.keys(portugueseNames),
     ...profiles.keys(),
@@ -183,6 +223,7 @@ export async function build() {
     const id = Number(row.SpecCode);
     const scientificName = scientificNames.get(id)!;
     const profile = profiles.get(scientificName);
+    const prehistoric = extinct.get(scientificName);
     const item = wikidata.get(id);
     const family = familyById.get(Number(row.FamCode))!;
     const stockRows = stocks(id).toSorted(
@@ -239,6 +280,7 @@ export async function build() {
     if (namePt) addName('pt', namePt, null);
     if (otherPt) addName('pt', otherPt, null);
     if (taxon?.namePt) addName('pt', taxon.namePt, null);
+    for (const alias of prehistoric?.aliases ?? []) allNames.push(alias);
     for (const name of names) {
       const locale = { English: 'en', Portuguese: 'pt' }[text(name.Language)] as editorial.Locale | undefined;
       const country = isoCode(name.C_Code);
@@ -250,7 +292,12 @@ export async function build() {
       [positive(row.Length), text(row.LTypeMaxM)],
       [positive(row.LengthFemale), text(row.LTypeMaxF)],
     ] as const;
-    const [maxLengthCm, lengthType] = (lengths[1][0] ?? 0) > (lengths[0][0] ?? 0) ? lengths[1] : lengths[0];
+    const [longest, longestType] = (lengths[1][0] ?? 0) > (lengths[0][0] ?? 0) ? lengths[1] : lengths[0];
+    const maxLengthCm = profile?.size?.maxLengthCm ?? longest;
+    const lengthType = profile?.size?.lengthType ?? longestType;
+    // SeaLifeBase gives the leatherback turtle a usual length of 9 km.
+    const common = positive(row.CommonLength);
+    const commonLengthCm = common && maxLengthCm && common > maxLengthCm ? null : common;
     const saltwater = Boolean(row.Saltwater);
     const zone = vocabulary.waterZone(row.DemersPelag);
     const climate = vocabulary.climate(stock.EnvTemp);
@@ -349,7 +396,7 @@ export async function build() {
     const detritusShare = (groups.get('detritus') ?? 0) / Math.max(1, foodRows.length);
     const diet = {
       speciesId: id,
-      category: first(ecologyRows, (e) => vocabulary.dietCategory(e.FeedingType, e.Herbivory2, detritusShare)),
+      category: prehistoric?.diet ?? first(ecologyRows, (e) => vocabulary.dietCategory(e.FeedingType, e.Herbivory2, detritusShare)),
       strategy: first(ecologyRows, (e) => vocabulary.feedingStrategy(e.FeedingType)),
       trophicLevel: round(first(ecologyRows, (e) => positive(e.DietTroph) ?? positive(e.FoodTroph))),
     };
@@ -387,11 +434,12 @@ export async function build() {
     cite('maturity', ...maturityRows.slice(0, 5).map((m) => m.MaturityRefNo));
 
     // ---------------------------------------------------------- conservation
-    const category = vocabulary.iucnCategory(stock.IUCN_Code);
+    const known = vocabulary.iucnCategory(stock.IUCN_Code);
+    const category = redList.get(wikidata.get(id)?.wikidataId ?? '') ?? known;
     out.Conservation.push({
       speciesId: id,
       category,
-      assessedAt: category === 'NE' ? null : date(stock.IUCN_DateAssessed),
+      assessedAt: category === 'NE' || category !== known ? null : date(stock.IUCN_DateAssessed),
       iucnTaxonId: positive(stock.IUCN_ID),
       iucnAssessmentId: positive(stock.IUCN_IDAssess),
       trend: profile?.trend ?? null,
@@ -440,12 +488,15 @@ export async function build() {
     }
 
     // ----------------------------------------------------------------- texts
-    const pageUrl = `https://www.fishbase.org/summary/${id}`;
+    const firstText = out.SpeciesText.length;
+    const isFish = id < SEA_LIFE_ID;
+    const database = isFish ? 'FISHBASE' : 'SEALIFEBASE';
+    const pageUrl = isFish ? `https://www.fishbase.org/summary/${id}` : `https://www.sealifebase.org/summary/${id - SEA_LIFE_ID}`;
     const addText = (locale: string, section: string, provenance: string, body: string | null, sourceUrl: string | null, license: string | null) => {
       if (body) out.SpeciesText.push({ speciesId: id, locale, section, provenance, body, sourceUrl, license });
     };
     const note2 = (section: string, value: unknown) =>
-      addText('en', section, 'FISHBASE', cleanNote(value), pageUrl, FISHBASE_LICENSE);
+      addText('en', section, database, cleanNote(value), pageUrl, FISHBASE_LICENSE);
     note2('BIOLOGY', row.Comments);
     note2('DISTRIBUTION', stock.StockDefs);
     note2('REPRODUCTION', first(reproductionRows, (r) => cleanNote(r.AddInfos)));
@@ -467,19 +518,29 @@ export async function build() {
       }
     }
 
+    // The page of a language without a text of its own shows a translation.
+    const own = out.SpeciesText.slice(firstText);
+    for (const [section, texts] of Map.groupBy(own, (entry) => entry.section)) {
+      if (texts.some((entry) => entry.locale === 'pt')) continue;
+      const best = texts.toSorted((a, b) => RANK_OF_TEXTS.indexOf(text(a.provenance)) - RANK_OF_TEXTS.indexOf(text(b.provenance)))[0]!;
+      const translation = translations.get(createHash('sha1').update(text(best.body)).digest('hex').slice(0, 16));
+      if (translation) addText('pt', text(section), 'MACHINE_TRANSLATION', translation, best.sourceUrl as string | null, best.license as string | null);
+    }
+
     // ---------------------------------------------------------------- images
     const photos = photosOf({
       taxon,
       observations: taxon && observations.get(taxon.id),
       commons: commons.get(id),
     });
-    photos.forEach((photo, position) => out.SpeciesImage.push({ speciesId: id, kind: 'PHOTO', position, ...photo, color: null }));
+    photos.forEach((photo, position) => out.SpeciesImage.push({ speciesId: id, kind: 'PHOTO', position, ...photo, color: null, isDrawing: false }));
     for (const [position, { scientificName: _, file, ...cutout }] of (cutouts.get(scientificName) ?? []).entries()) {
       out.SpeciesImage.push({
         speciesId: id,
         kind: 'CUTOUT',
         position,
         ...cutout,
+        isDrawing: cutout.isDrawing ?? false,
         url: `/fish/${file}`,
         place: null,
         latitude: null,
@@ -529,13 +590,16 @@ export async function build() {
       authorship: text(row.Author) || null,
       subfamily: text(row.Subfamily) || null,
       familyId: Number(row.FamCode),
+      group: prehistoric?.group ?? groupOf.get(scientificName) ?? 'FISH',
+      livedFromMa: prehistoric?.lived[0] ?? null,
+      livedToMa: prehistoric?.lived[1] ?? null,
       nameEn: nameEn && capitalise(nameEn),
       namePt: namePt && capitalise(namePt),
       bodyShape: vocabulary.bodyShape(row.BodyShapeI),
       maxLengthCm: round(maxLengthCm, 1),
-      lengthType: maxLengthCm && /^(TL|SL|FL|WD|DL)$/i.test(lengthType) ? lengthType.toUpperCase() : null,
-      commonLengthCm: round(positive(row.CommonLength), 1),
-      maxWeightG: round(positive(row.Weight), 1),
+      lengthType: maxLengthCm && /^(TL|SL|FL|WD|DL|CL|CW|ML|SHL|SHD|SVL)$/i.test(lengthType) ? lengthType.toUpperCase() : null,
+      commonLengthCm: round(profile?.size?.commonLengthCm ?? commonLengthCm, 1),
+      maxWeightG: round(profile?.size?.maxWeightG ?? positive(row.Weight), 1),
       longevityWildY: round(longevityWildY, 1),
       longevityCaptiveY: round(longevityCaptiveY, 1),
       shapeDimorphism: first(morphology(id), (m) => vocabulary.dimorphism(m.SexMorphology)),
@@ -565,7 +629,7 @@ export async function build() {
       inaturalistId: taxon?.id ?? null,
       wormsId: item?.wormsId ?? null,
       wikidataId: item?.wikidataId ?? null,
-      popularity: item?.sitelinks ?? 0,
+      popularity: prehistoric?.wikipedias ?? item?.sitelinks ?? 0,
       featured: profile?.featured ?? false,
       ...quality,
       confidence: profile?.texts ? 'HIGH' : quality.confidence,
@@ -633,6 +697,7 @@ export async function build() {
   );
   await writeTable('DataSource', [
     { id: 'fishbase', name: 'FishBase', url: 'https://www.fishbase.org', license: FISHBASE_LICENSE, licenseUrl: 'https://creativecommons.org/licenses/by-nc/3.0/', version: FISHBASE_VERSION },
+    { id: 'sealifebase', name: 'SeaLifeBase', url: 'https://www.sealifebase.org', license: FISHBASE_LICENSE, licenseUrl: 'https://creativecommons.org/licenses/by-nc/3.0/', version: FISHBASE_VERSION },
     { id: 'wikidata', name: 'Wikidata', url: 'https://www.wikidata.org', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', version: today },
     { id: 'wikipedia', name: 'Wikipedia', url: 'https://www.wikipedia.org', license: WIKIPEDIA_LICENSE, licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', version: today },
     { id: 'inaturalist', name: 'iNaturalist', url: 'https://www.inaturalist.org', license: 'Per photo', licenseUrl: null, version: today },
@@ -644,7 +709,7 @@ export async function build() {
       const work = works.get(id)!;
       return {
         id,
-        citation: text(work.ShortCitation) || text(work.Author) || `FishBase reference ${id}`,
+        citation: text(work.ShortCitation) || text(work.Author) || `${id < 1_000_000 ? 'FishBase' : 'SeaLifeBase'} reference ${id % 1_000_000}`,
         title: text(work.Title) || null,
         year: positive(work.Year),
         doi: /^10\.\d{4,}\//.test(text(work.DOI)) ? text(work.DOI) : null,
@@ -652,4 +717,45 @@ export async function build() {
     }),
   );
   for (const [table, rows] of Object.entries(out)) await writeTable(table, rows);
+
+  const legends = editorial.legends();
+  await writeTable(
+    'Legend',
+    legends.map(({ slug, aliases, continent, name, place, lead, story, origin, sources, image }, index) => ({
+      id: index + 1,
+      slug,
+      nameEn: name.en,
+      namePt: name.pt,
+      aliases,
+      placeEn: place.en,
+      placePt: place.pt,
+      continent,
+      leadEn: lead.en,
+      leadPt: lead.pt,
+      storyEn: story.en,
+      storyPt: story.pt,
+      originEn: origin.en,
+      originPt: origin.pt,
+      sources,
+      imageUrl: image?.url ?? null,
+      imageWidth: image?.width ?? null,
+      imageHeight: image?.height ?? null,
+      imageTitleEn: image?.title.en ?? null,
+      imageTitlePt: image?.title.pt ?? null,
+      imageAuthor: image?.author ?? null,
+      imageLicense: image?.license ?? null,
+      imageLicenseUrl: image?.licenseUrl ?? null,
+      imageSourceUrl: image?.sourceUrl ?? null,
+    })),
+  );
+  await writeTable(
+    'LegendSpecies',
+    legends.flatMap(({ slug, animals }, index) =>
+      animals.map((name) => {
+        const speciesId = idByName.get(name);
+        if (!speciesId) throw new Error(`${slug}: unknown animal ${name}`);
+        return { legendId: index + 1, speciesId };
+      }),
+    ),
+  );
 }

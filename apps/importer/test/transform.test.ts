@@ -1,12 +1,35 @@
 import { normalise, slugify } from '@aquafy/database';
 import { describe, expect, it } from 'vitest';
 import { parseCsv } from '../src/csv.js';
+import { extinctSpecies, legends } from '../src/editorial.js';
+import { shiftIds } from '../src/sources/fishbase.js';
 import { habitatsOf } from '../src/transform/habitats.js';
 import { isCommonsPhoto, photosOf } from '../src/transform/images.js';
 import { assess } from '../src/transform/quality.js';
 import { isoCode } from '../src/transform/countries.js';
 import { aquariumNote, cleanExtract, cleanNote, truncateSentences } from '../src/transform/text.js';
 import { dietCategory, iucnCategory, occurrenceStatus } from '../src/transform/vocabulary.js';
+
+describe('animals other than fishes', () => {
+  it('moves SeaLifeBase identifiers away from those of FishBase', () => {
+    expect(shiftIds({ SpecCode: 69, FamCode: 3, Length: 3300, Genus: 'Balaenoptera' })).toEqual({ SpecCode: 5_000_069, FamCode: 10_003, Length: 3300, Genus: 'Balaenoptera' });
+    expect(shiftIds({ SpecCode: 69, PreySpecCode: 24, PreySpecCodeDB: 'FB' })).toMatchObject({ SpecCode: 5_000_069, PreySpecCode: 24 });
+  });
+
+  it('keeps every extinct animal and legend complete and sourced', () => {
+    for (const species of extinctSpecies()) {
+      expect(species.lived[0], species.scientificName).toBeGreaterThanOrEqual(species.lived[1]);
+      expect(species.size.maxLengthCm, species.scientificName).toBeGreaterThanOrEqual(species.size.commonLengthCm ?? 0);
+      expect(species.sources?.length, species.scientificName).toBeGreaterThan(0);
+      for (const text of Object.values(species.texts ?? {})) expect([Boolean(text!.en), Boolean(text!.pt)], species.scientificName).toEqual([true, true]);
+    }
+    for (const legend of legends()) {
+      expect(legend.sources.length, legend.slug).toBeGreaterThan(0);
+      for (const text of [legend.name, legend.place, legend.lead, legend.story, legend.origin]) expect([Boolean(text.en), Boolean(text.pt)], legend.slug).toEqual([true, true]);
+      if (legend.image) expect(legend.image.license, legend.slug).toMatch(/^(cc0|cc by|public domain|pd)/i);
+    }
+  });
+});
 
 describe('text', () => {
   it('removes accents for searching and slugs', () => {
@@ -17,6 +40,7 @@ describe('text', () => {
   it('drops markup and citations from FishBase notes', () => {
     expect(cleanNote('Found in <i>rivers</i> (Ref. 123, 456) and lakes [Ref. 7] .')).toBe('Found in rivers and lakes.');
     expect(cleanNote('Too short')).toBeNull();
+    expect(cleanNote('Minimum depth from Ref. 58018. Lives over sandy bottoms.')).toBe('Lives over sandy bottoms.');
     expect(cleanNote(null)).toBeNull();
   });
 

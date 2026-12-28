@@ -3,20 +3,21 @@ import { listCutoutCandidates } from './cutouts.js';
 import { fetchCommons } from './sources/commons.js';
 import { fetchFishBase } from './sources/fishbase.js';
 import { fetchInatObservations, fetchInatTaxa } from './sources/inaturalist.js';
-import { fetchWikidata, readWikidata } from './sources/wikidata.js';
+import { fetchWikidata, readFishes, readSeaLife } from './sources/wikidata.js';
 import { fetchWikipedia } from './sources/wikipedia.js';
 
 async function fetchAll() {
   await fetchFishBase();
   await fetchWikidata();
-  const fish = await readWikidata();
-  // Requests to the same organisation run one after the other.
-  await Promise.all([
-    fetchWikipedia('pt', fish)
-      .then(() => fetchWikipedia('en', fish))
-      .then(() => fetchCommons(fish)),
-    fetchInatTaxa(fish).then(() => fetchInatObservations(fish)),
-  ]);
+  for (const species of [await readFishes(), await readSeaLife()]) {
+    // Requests to the same organisation run one after the other.
+    await Promise.all([
+      fetchWikipedia('pt', species)
+        .then(() => fetchWikipedia('en', species))
+        .then(() => fetchCommons(species)),
+      fetchInatTaxa(species).then(() => fetchInatObservations(species)),
+    ]);
+  }
 }
 
 const commands: Record<string, () => Promise<void>> = { fetch: fetchAll, build, cutouts: listCutoutCandidates };
