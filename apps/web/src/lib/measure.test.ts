@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { depthPosition, formatLength, formatRange, formatWeight, scaleBar, widthPerLength } from './measure';
+import { depthPosition, describeSize, formatLength, formatRange, formatWeight, isCurled, scaleBar, widthPerLength } from './measure';
 import { photoLoader } from './photo';
 
 const format = (value: number, options?: Intl.NumberFormatOptions) => new Intl.NumberFormat('en', options).format(value);
@@ -30,6 +30,21 @@ describe('measures', () => {
     expect(widthPerLength({ width: 252, height: 360 })).toBe(1); // Pterophyllum altum
     expect(widthPerLength({ width: 180, height: 360 })).toBe(0.5);
     expect(widthPerLength(null)).toBe(1);
+  });
+
+  it('gives the usual size first and the record after it', () => {
+    const t = ((key: string, values: Record<string, string>) => [key, ...Object.values(values)].join(' ')) as unknown as Parameters<typeof describeSize>[1];
+    expect(describeSize({ maxLengthCm: 450, typicalLength: { cm: 200, basis: 'COMMON' } }, t, format)).toBe('about 2 m 4.5 m');
+    expect(describeSize({ maxLengthCm: 640, typicalLength: { cm: 390, basis: 'MATURITY' } }, t, format)).toBe('adult 3.9 m 6.4 m');
+    expect(describeSize({ maxLengthCm: 250, typicalLength: { cm: 250, basis: 'MAXIMUM' } }, t, format)).toBe('upTo 2.5 m');
+    expect(describeSize({ maxLengthCm: null, typicalLength: null }, t, format)).toBeNull();
+  });
+
+  it('does not measure a curled eel by its picture', () => {
+    const cutout = (width: number, height: number) => ({ width, height }) as Parameters<typeof isCurled>[0]['cutout'];
+    expect(isCurled({ bodyShape: 'EEL_LIKE', cutout: cutout(400, 300) })).toBe(true);
+    expect(isCurled({ bodyShape: 'EEL_LIKE', cutout: cutout(900, 100) })).toBe(false);
+    expect(isCurled({ bodyShape: 'FUSIFORM', cutout: cutout(400, 300) })).toBe(false);
   });
 
   it('places depths between the surface and the deepest trench', () => {
