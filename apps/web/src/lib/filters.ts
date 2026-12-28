@@ -1,6 +1,6 @@
 /** Address parameters of the catalogue, with the same names as in the API. */
 export const FILTERS = [
-  'q', 'water', 'habitat', 'continent', 'country', 'native', 'family', 'iucn', 'threatened', 'endemic', 'climate', 'diet',
+  'q', 'group', 'extinct', 'water', 'habitat', 'continent', 'country', 'native', 'family', 'iucn', 'threatened', 'endemic', 'climate', 'diet',
   'minLength', 'maxLength', 'suitability', 'difficulty', 'maxVolume', 'minPrice', 'maxPrice', 'withCutout', 'withPhotos',
 ] as const;
 export type Filter = (typeof FILTERS)[number];

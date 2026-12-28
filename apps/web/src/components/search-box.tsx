@@ -3,15 +3,17 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useRouter } from '@/i18n/navigation';
-import { clientApi, type FishCard } from '@/lib/client-api';
-import { commonName } from '@/lib/names';
+import { clientApi, type FishCard, type Legend } from '@/lib/client-api';
+import { commonName, language } from '@/lib/names';
 import { FishArt } from './fish-art';
 import { SearchIcon } from './icons';
+import { Photo } from './photo';
 
-type State = { status: 'idle' | 'loading' | 'failed' } | { status: 'done'; query: string; fish: FishCard[] };
+type State = { status: 'idle' | 'loading' | 'failed' } | { status: 'done'; query: string; fish: FishCard[]; legends: Legend[] };
 
 /**
- * Combobox with species suggestions. Without onPick it is the site search:
+ * Combobox with species suggestions. Without onPick it is the site search, which
+ * also finds legends:
  * a suggestion opens its page and Enter opens the full results.
  */
 export function SearchBox({
@@ -37,7 +39,8 @@ export function SearchBox({
   const [answer, setAnswer] = useState<State>({ status: 'idle' });
   const field = useRef<HTMLInputElement>(null);
   const query = text.trim();
-  const state: State = query.length < 2 ? { status: 'idle' } : answer;
+  const isSiteSearch = !onPick;
+  const state: State = query ? answer : { status: 'idle' };
 
   // Someone can type before the page finishes loading, and React does not see it.
   useEffect(() => {
@@ -47,26 +50,29 @@ export function SearchBox({
   }, []);
 
   useEffect(() => {
-    if (query.length < 2) return;
+    if (!query) return;
     const controller = new AbortController();
     const timer = setTimeout(() => {
-      setAnswer({ status: 'loading' });
-      clientApi<FishCard[]>(`/fish/search?limit=7&locale=${locale}&q=${encodeURIComponent(query)}`, controller.signal)
-        .then((fish) => {
+      // The last suggestions stay until the new ones arrive.
+      setAnswer((last) => (last.status === 'done' ? last : { status: 'loading' }));
+      const ask = <T,>(path: string) => clientApi<T[]>(`${path}locale=${locale}&q=${encodeURIComponent(query)}`, controller.signal);
+      Promise.all([ask<FishCard>('/fish/search?limit=7&'), isSiteSearch ? ask<Legend>('/legends?') : []])
+        .then(([fish, legends]) => {
           setActive(-1);
-          setAnswer({ status: 'done', query, fish });
+          setAnswer({ status: 'done', query, fish, legends: legends.slice(0, 3) });
         })
         .catch(() => controller.signal.aborted || setAnswer({ status: 'failed' }));
-    }, 200);
+    }, 120);
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, locale]);
+  }, [query, locale, isSiteSearch]);
 
-  const fish = state.status === 'done' ? state.fish : [];
+  const { fish, legends } = state.status === 'done' ? state : { fish: [], legends: [] };
   const showAll = !onPick && fish.length > 0;
-  const optionCount = fish.length + (showAll ? 1 : 0);
+  const found = fish.length + legends.length;
+  const optionCount = found + (showAll ? 1 : 0);
 
   const leave = () => {
     setOpen(false);
@@ -75,8 +81,9 @@ export function SearchBox({
   };
   const pick = (index: number) => {
     const chosen = fish[index];
+    const legend = legends[index - fish.length];
     if (chosen && onPick) onPick(chosen);
-    else router.push(chosen ? `/fish/${chosen.slug}` : `/fish?q=${encodeURIComponent(query)}`);
+    else router.push(chosen ? `/species/${chosen.slug}` : legend ? `/legends/${legend.slug}` : `/species?q=${encodeURIComponent(query)}`);
     leave();
   };
   const onKeyDown = (event: KeyboardEvent) => {
@@ -93,7 +100,7 @@ export function SearchBox({
   return (
     <form
       role="search"
-      action={`/${locale}/fish`}
+      action={`/${locale}/species`}
       className="relative text-ink"
       onSubmit={(event) => {
         event.preventDefault();
@@ -117,7 +124,7 @@ export function SearchBox({
           autoComplete="off"
           spellCheck={false}
           maxLength={100}
-          placeholder={t('placeholder')}
+          placeholder={t(compact ? 'short' : 'placeholder')}
           value={text}
           aria-expanded={open && state.status !== 'idle'}
           aria-controls={listId}
@@ -133,13 +140,13 @@ export function SearchBox({
         />
       </div>
       <p role="status" className="sr-only">
-        {open && state.status === 'done' && t('results', { count: fish.length })}
+        {open && state.status === 'done' && t('results', { count: found })}
       </p>
       {open && state.status !== 'idle' && (
         <div className="absolute inset-x-0 top-full z-30 mt-2 min-w-80 overflow-hidden rounded-3xl border border-line bg-surface p-1.5 shadow-2xl">
           {state.status === 'loading' && <p className="p-4 text-muted">{t('loading')}</p>}
           {state.status === 'failed' && <p className="p-4">{t('failed')}</p>}
-          {state.status === 'done' && fish.length === 0 && <p className="p-4">{t('empty', { query: state.query })}</p>}
+          {state.status === 'done' && found === 0 && <p className="p-4">{t('empty', { query: state.query })}</p>}
           <ul id={listId} role="listbox" aria-label={t('label')}>
             {fish.map((item, index) => (
               <li
@@ -160,11 +167,28 @@ export function SearchBox({
                 </span>
               </li>
             ))}
+            {legends.map((legend, index) => (
+              <li
+                key={legend.slug}
+                id={`${listId}-${fish.length + index}`}
+                role="option"
+                aria-selected={fish.length + index === active}
+                onPointerDown={(event) => event.preventDefault()}
+                onClick={() => pick(fish.length + index)}
+                className="flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 hover:bg-foam aria-selected:bg-foam"
+              >
+                {legend.image ? <Photo src={legend.image.url} alt="" width={64} height={36} className="h-9 w-16 shrink-0 rounded-lg object-cover" /> : <span className="w-16 shrink-0" />}
+                <span className="min-w-0">
+                  <span className="block truncate leading-tight font-medium">{legend.names[language(locale)]}</span>
+                  <span className="block truncate text-[0.95rem] leading-tight text-muted">{t('legend')}</span>
+                </span>
+              </li>
+            ))}
             {showAll && (
               <li
-                id={`${listId}-${fish.length}`}
+                id={`${listId}-${found}`}
                 role="option"
-                aria-selected={active === fish.length}
+                aria-selected={active === found}
                 onPointerDown={(event) => event.preventDefault()}
                 onClick={() => pick(-1)}
                 className="mt-1 cursor-pointer rounded-2xl px-3 py-3 font-semibold text-accent hover:bg-foam aria-selected:bg-foam"
