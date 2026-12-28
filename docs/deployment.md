@@ -33,6 +33,8 @@ docker build --target api -t aquafy-api .
 | `INTERNAL_API_KEY` | A generated key, shared with the site |
 | `ADMIN_API_KEY` | Only if species will be managed through the API |
 
+The API also runs as a function on Vercel, which needs no container. Import the repository as a second project with **Root Directory** set to `apps/api`. `apps/api/vercel.json` holds the rest. Use the pooled connection string of the database, and add `NODE_OPTIONS=--experimental-require-module`, because Vercel turns off a Node.js feature that NestJS 12 needs.
+
 Start with 512 MB of memory. The rate limit is counted in memory, so each extra instance multiplies it. Use a shared store before scaling out.
 
 ## 3. Site
