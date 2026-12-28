@@ -1,0 +1,710 @@
+[
+  {
+    "scientificName": "Balaenoptera musculus",
+    "names": {
+      "en": "Blue whale",
+      "pt": "Baleia-azul"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest animal known to have ever existed, dinosaurs included. An adult is usually longer than two buses in a row, and it lives on krill, shrimps the size of a finger.",
+        "pt": "O maior animal de que se tem notícia em toda a história, contando os dinossauros. Um adulto costuma ser mais comprido que dois ônibus em fila, e vive de krill, camarõezinhos do tamanho de um dedo."
+      },
+      "APPEARANCE": {
+        "en": "Long, slim body of a mottled blue grey, a flat head and a very small dorsal fin near the tail. Under the throat, dozens of grooves open like an accordion when it feeds.",
+        "pt": "Corpo comprido e esguio, de um azul-acinzentado manchado, cabeça chata e nadadeira dorsal bem pequena, perto da cauda. Sob a garganta, dezenas de pregas se abrem como uma sanfona quando ela come."
+      },
+      "DIET": {
+        "en": "It swims at speed into a swarm of krill with its mouth open and can take in more than 200 tonnes of water at once. Then it pushes the water out through the baleen plates and swallows what is left.",
+        "pt": "Avança em velocidade contra uma nuvem de krill com a boca aberta e pode engolir mais de 200 toneladas de água de uma vez. Depois empurra a água para fora pelas barbatanas e engole o que ficou."
+      },
+      "ECOLOGY": {
+        "en": "Most of them spend the summer in cold waters full of food and the winter in warm waters, where the calves are born. During a dive the heart can slow down to two beats per minute.",
+        "pt": "A maioria passa o verão em águas frias, cheias de alimento, e o inverno em águas quentes, onde nascem os filhotes. Durante um mergulho, o coração pode baixar para duas batidas por minuto."
+      },
+      "CONSERVATION": {
+        "en": "Whaling almost wiped it out in the 20th century, until it was banned worldwide in 1966. The numbers are slowly going up, but the IUCN still lists it as Endangered. Ship strikes and nets are the main dangers today.",
+        "pt": "A caça quase acabou com ela no século XX, até ser proibida no mundo todo em 1966. Os números sobem devagar, mas a IUCN ainda a lista como Em Perigo. Hoje, os maiores riscos são choques com navios e redes."
+      }
+    },
+    "size": {
+      "commonLengthCm": 2400,
+      "maxLengthCm": 3050,
+      "lengthType": "TL",
+      "maxWeightG": 200000000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Balaenoptera-musculus.html",
+      "https://en.wikipedia.org/wiki/Blue_whale"
+    ]
+  },
+  {
+    "scientificName": "Physeter macrocephalus",
+    "names": {
+      "en": "Sperm whale",
+      "pt": "Cachalote"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest animal with teeth and one of the deepest divers: it goes down more than 2 km to hunt squids in the dark. It is the whale of Moby-Dick.",
+        "pt": "O maior animal com dentes e um dos que mergulham mais fundo: desce mais de 2 km para caçar lulas no escuro. É a baleia de Moby Dick."
+      },
+      "APPEARANCE": {
+        "en": "The square head takes up to a third of the body. Only the lower jaw has visible teeth. Females are much smaller than males, with about 11 m.",
+        "pt": "A cabeça quadrada ocupa até um terço do corpo. Só a mandíbula de baixo tem dentes visíveis. As fêmeas são bem menores que os machos, com cerca de 11 m."
+      },
+      "BIOLOGY": {
+        "en": "The head holds the spermaceti organ, full of a waxy oil that helps to focus its clicks. They are among the loudest sounds made by an animal, and it uses them to find prey and to talk to the group.",
+        "pt": "A cabeça guarda o órgão de espermacete, cheio de um óleo parecido com cera que ajuda a concentrar os cliques. Eles estão entre os sons mais altos feitos por um animal e servem para achar presas e conversar com o grupo."
+      },
+      "DIET": {
+        "en": "Mostly squids of the deep sea, the giant squid included. Many whales carry round scars left by the suckers.",
+        "pt": "Principalmente lulas do fundo do mar, inclusive a lula-gigante. Muitos cachalotes têm cicatrizes redondas deixadas pelas ventosas."
+      },
+      "CONSERVATION": {
+        "en": "It was hunted for more than two centuries for its oil, which lit lamps and greased machines. The IUCN lists it as Vulnerable.",
+        "pt": "Foi caçado por mais de dois séculos por causa do óleo, que acendia lampiões e lubrificava máquinas. A IUCN o lista como Vulnerável."
+      }
+    },
+    "size": {
+      "commonLengthCm": 1600,
+      "maxLengthCm": 2070,
+      "lengthType": "TL",
+      "maxWeightG": 80000000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Physeter-macrocephalus.html",
+      "https://en.wikipedia.org/wiki/Sperm_whale"
+    ]
+  },
+  {
+    "scientificName": "Megaptera novaeangliae",
+    "names": {
+      "en": "Humpback whale",
+      "pt": "Baleia-jubarte"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The acrobat and singer of the whales. Every winter thousands of them come to the coast of Brazil to have their calves, mainly around the Abrolhos reefs, in Bahia.",
+        "pt": "A acrobata e cantora das baleias. Todo inverno, milhares delas vêm ao litoral do Brasil para ter filhotes, principalmente em volta dos recifes de Abrolhos, na Bahia."
+      },
+      "APPEARANCE": {
+        "en": "Very long flippers, about a third of the body, and small bumps on the head. The black and white pattern under the tail is different in each whale and works as a fingerprint.",
+        "pt": "Nadadeiras peitorais muito compridas, cerca de um terço do corpo, e pequenas saliências na cabeça. O desenho preto e branco sob a cauda é diferente em cada baleia e funciona como impressão digital."
+      },
+      "DIET": {
+        "en": "Krill and small fishes. In a group, it blows a ring of bubbles around the school and comes up through the middle with its mouth open.",
+        "pt": "Krill e peixes pequenos. Em grupo, solta um anel de bolhas em volta do cardume e sobe pelo meio com a boca aberta."
+      },
+      "REPRODUCTION": {
+        "en": "The males sing for hours, always with their head down. All the whales of a region sing the same song, which changes little by little from one year to the next.",
+        "pt": "Os machos cantam por horas, de cabeça para baixo. Todas as baleias de uma região cantam a mesma música, que muda um pouco de um ano para o outro."
+      },
+      "CONSERVATION": {
+        "en": "Hunting stopped and the species recovered in most oceans. The IUCN lists it as Least Concern, though some populations are still at risk.",
+        "pt": "A caça parou e a espécie se recuperou na maioria dos oceanos. A IUCN a lista como Pouco Preocupante, embora algumas populações ainda corram risco."
+      }
+    },
+    "size": {
+      "commonLengthCm": 1450,
+      "maxLengthCm": 1700,
+      "lengthType": "TL",
+      "maxWeightG": 40000000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Megaptera-novaeangliae.html",
+      "https://en.wikipedia.org/wiki/Humpback_whale"
+    ]
+  },
+  {
+    "scientificName": "Orcinus orca",
+    "names": {
+      "en": "Orca",
+      "pt": "Orca"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest of the dolphins and the top hunter of the sea. It lives in families led by the oldest female.",
+        "pt": "O maior dos golfinhos e o grande caçador do mar. Vive em famílias lideradas pela fêmea mais velha."
+      },
+      "APPEARANCE": {
+        "en": "Black above, white below, with a white patch behind each eye. The dorsal fin of an adult male is tall and straight and reaches about 1.8 m.",
+        "pt": "Preta em cima, branca embaixo, com uma mancha branca atrás de cada olho. A nadadeira dorsal do macho adulto é alta e reta e chega a cerca de 1,8 m."
+      },
+      "DIET": {
+        "en": "Each group has its own menu and its own methods. Some eat only fishes, others hunt seals, sharks or even large whales. The young learn from their mothers.",
+        "pt": "Cada grupo tem seu cardápio e seus métodos. Alguns só comem peixe, outros caçam focas, tubarões ou até baleias grandes. Os filhotes aprendem com as mães."
+      },
+      "ECOLOGY": {
+        "en": "It lives in every ocean, from the ice to the tropics. Families have dialects of their own, which are passed on from one generation to the next.",
+        "pt": "Vive em todos os oceanos, do gelo aos trópicos. As famílias têm dialetos próprios, que passam de uma geração para a outra."
+      }
+    },
+    "size": {
+      "commonLengthCm": 700,
+      "maxLengthCm": 980,
+      "lengthType": "TL"
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Orcinus-orca.html",
+      "https://en.wikipedia.org/wiki/Orca"
+    ]
+  },
+  {
+    "scientificName": "Tursiops truncatus",
+    "names": {
+      "en": "Common bottlenose dolphin",
+      "pt": "Golfinho-nariz-de-garrafa"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The best known dolphin in the world, found in almost all warm and temperate seas. In Laguna, in the south of Brazil, wild dolphins fish together with the fishermen.",
+        "pt": "O golfinho mais conhecido do mundo, presente em quase todos os mares quentes e temperados. Em Laguna, no sul do Brasil, golfinhos selvagens pescam junto com os pescadores."
+      },
+      "APPEARANCE": {
+        "en": "Grey, with a short thick beak and a curved dorsal fin. The curve of the mouth looks like a smile, but it is only its shape.",
+        "pt": "Cinza, com bico curto e grosso e nadadeira dorsal curva. A curva da boca parece um sorriso, mas é só o formato."
+      },
+      "BIOLOGY": {
+        "en": "It finds food by echo: it sends clicks and listens to what comes back. Each dolphin has a whistle of its own that works like a name.",
+        "pt": "Acha comida pelo eco: solta cliques e escuta o que volta. Cada golfinho tem um assobio próprio que funciona como nome."
+      },
+      "DIET": {
+        "en": "Fishes, squids and shrimps. In Laguna the dolphins push the mullets towards the beach and show the moment to throw the nets; in the confusion, they catch theirs.",
+        "pt": "Peixes, lulas e camarões. Em Laguna, os golfinhos empurram as tainhas para a praia e mostram a hora de jogar a tarrafa; na confusão, pegam as deles."
+      }
+    },
+    "size": {
+      "commonLengthCm": 300,
+      "maxLengthCm": 400,
+      "lengthType": "TL",
+      "maxWeightG": 650000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Tursiops-truncatus.html",
+      "https://en.wikipedia.org/wiki/Common_bottlenose_dolphin"
+    ]
+  },
+  {
+    "scientificName": "Delphinapterus leucas",
+    "names": {
+      "en": "Beluga",
+      "pt": "Beluga"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The white whale of the Arctic, nicknamed the canary of the sea because it never stops whistling, clicking and chirping.",
+        "pt": "A baleia branca do Ártico, apelidada de canário do mar porque não para de assobiar, estalar e piar."
+      },
+      "APPEARANCE": {
+        "en": "The adults are white and the calves are born grey. It has no dorsal fin, which lets it swim right under the ice, and it can change the shape of its forehead when it makes sounds.",
+        "pt": "Os adultos são brancos e os filhotes nascem cinzentos. Não tem nadadeira dorsal, o que a deixa nadar rente ao gelo, e consegue mudar a forma da testa quando emite sons."
+      },
+      "DIET": {
+        "en": "Fishes, squids, crabs and shrimps, many of them taken from the sea floor.",
+        "pt": "Peixes, lulas, caranguejos e camarões, muitos deles pegos no fundo do mar."
+      },
+      "ECOLOGY": {
+        "en": "It lives in groups of about ten. In summer hundreds or thousands gather in river mouths, where the water is warmer and they can rub off their old skin.",
+        "pt": "Vive em grupos de cerca de dez. No verão, centenas ou milhares se juntam na foz dos rios, onde a água é mais quente e elas podem esfregar a pele velha."
+      }
+    },
+    "size": {
+      "commonLengthCm": 430,
+      "maxLengthCm": 550,
+      "lengthType": "TL",
+      "maxWeightG": 1600000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Delphinapterus-leucas.html",
+      "https://en.wikipedia.org/wiki/Beluga_whale"
+    ]
+  },
+  {
+    "scientificName": "Monodon monoceros",
+    "names": {
+      "en": "Narwhal",
+      "pt": "Narval"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The unicorn of the sea. The horn is in fact a tooth, which grows in a spiral through the lip of the males.",
+        "pt": "O unicórnio do mar. O chifre, na verdade, é um dente, que cresce em espiral e atravessa o lábio dos machos."
+      },
+      "APPEARANCE": {
+        "en": "Mottled grey and white body, lighter with age, and no dorsal fin. The tusk is not counted in the length.",
+        "pt": "Corpo manchado de cinza e branco, mais claro com a idade, e sem nadadeira dorsal. A presa não entra na conta do comprimento."
+      },
+      "BIOLOGY": {
+        "en": "The tusk seems to show the rank of the male. In the Middle Ages it was sold in Europe as the horn of a unicorn, worth more than gold.",
+        "pt": "A presa parece mostrar a posição do macho no grupo. Na Idade Média, era vendida na Europa como chifre de unicórnio, mais cara que ouro."
+      },
+      "DIET": {
+        "en": "Fishes, squids and shrimps of the deep, hunted under the ice of the Arctic.",
+        "pt": "Peixes, lulas e camarões do fundo, caçados debaixo do gelo do Ártico."
+      }
+    },
+    "size": {
+      "commonLengthCm": 400,
+      "maxLengthCm": 550,
+      "lengthType": "TL",
+      "maxWeightG": 1600000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Monodon-monoceros.html",
+      "https://en.wikipedia.org/wiki/Narwhal"
+    ]
+  },
+  {
+    "scientificName": "Inia geoffrensis",
+    "names": {
+      "en": "Amazon river dolphin",
+      "pt": "Boto-cor-de-rosa"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest dolphin of fresh water, and the one that turns into a man in the legend of the boto. It lives in the rivers of the Amazon and the Orinoco.",
+        "pt": "O maior golfinho de água doce, e o que vira homem na lenda do boto. Vive nos rios da Amazônia e do Orinoco."
+      },
+      "APPEARANCE": {
+        "en": "It is born grey and turns pink as it grows, males above all, because of the scars on the skin. The neck bends 90 degrees, which helps it to swim among trees in the flooded forest.",
+        "pt": "Nasce cinza e fica rosado conforme cresce, principalmente os machos, por causa das cicatrizes na pele. O pescoço dobra 90 graus, o que ajuda a nadar entre as árvores na floresta alagada."
+      },
+      "DIET": {
+        "en": "At least 53 kinds of fishes, piranhas included, and also crabs and small turtles.",
+        "pt": "Pelo menos 53 tipos de peixe, inclusive piranhas, além de caranguejos e tartarugas pequenas."
+      },
+      "CONSERVATION": {
+        "en": "The IUCN lists it as Endangered. It dies in fishing nets, is killed to be used as bait and suffers with dams and with mercury from gold mining. In 2023, a drought heated Lake Tefé and more than 200 dolphins died.",
+        "pt": "A IUCN o lista como Em Perigo. Morre em redes de pesca, é morto para servir de isca e sofre com barragens e com o mercúrio do garimpo. Em 2023, uma seca aqueceu o lago Tefé e mais de 200 botos morreram."
+      }
+    },
+    "size": {
+      "commonLengthCm": 232,
+      "maxLengthCm": 255,
+      "lengthType": "TL",
+      "maxWeightG": 185000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Inia-geoffrensis.html",
+      "https://en.wikipedia.org/wiki/Amazon_river_dolphin"
+    ]
+  },
+  {
+    "scientificName": "Trichechus inunguis",
+    "names": {
+      "en": "Amazonian manatee",
+      "pt": "Peixe-boi-da-amazônia"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The only manatee that lives just in fresh water. Calm and shy, it spends the day eating water plants in the lakes and rivers of the Amazon.",
+        "pt": "O único peixe-boi que vive só em água doce. Calmo e discreto, passa o dia comendo plantas aquáticas nos lagos e rios da Amazônia."
+      },
+      "APPEARANCE": {
+        "en": "Smooth grey skin, usually with a white patch on the chest, a round tail and flippers without nails. It is the smallest of the manatees.",
+        "pt": "Pele lisa e cinzenta, quase sempre com uma mancha branca no peito, cauda redonda e nadadeiras sem unhas. É o menor dos peixes-bois."
+      },
+      "DIET": {
+        "en": "Grasses and floating plants. It eats a lot during the flood and can live on its fat for months in the dry season.",
+        "pt": "Capins e plantas flutuantes. Come muito na cheia e consegue viver da própria gordura por meses na seca."
+      },
+      "CONSERVATION": {
+        "en": "More than 140,000 were killed between 1935 and 1954 for meat and leather. Hunting is a crime in Brazil, but it still happens. The research institute INPA, in Manaus, raises orphan calves and returns them to the rivers.",
+        "pt": "Mais de 140 mil foram mortos entre 1935 e 1954 por causa da carne e do couro. A caça é crime no Brasil, mas ainda acontece. O INPA, em Manaus, cria filhotes órfãos e os devolve aos rios."
+      }
+    },
+    "size": {
+      "commonLengthCm": 225,
+      "maxLengthCm": 300,
+      "lengthType": "TL"
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Trichechus-inunguis.html",
+      "https://en.wikipedia.org/wiki/Amazonian_manatee"
+    ]
+  },
+  {
+    "scientificName": "Hydrodamalis gigas",
+    "names": {
+      "en": "Steller's sea cow",
+      "pt": "Vaca-marinha-de-steller"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "A giant relative of the manatees that lived in the icy sea between Russia and Alaska. People hunted it to extinction only 27 years after science described it.",
+        "pt": "Um parente gigante dos peixes-bois que vivia no mar gelado entre a Rússia e o Alasca. Foi caçado até a extinção apenas 27 anos depois de a ciência descrevê-lo."
+      },
+      "APPEARANCE": {
+        "en": "Up to 9 m and 10 tonnes, with thick skin like bark, a small head and a forked tail like that of a whale. It had no teeth: it chewed with hard plates.",
+        "pt": "Até 9 m e 10 toneladas, com pele grossa como casca de árvore, cabeça pequena e cauda em dois lobos como a de uma baleia. Não tinha dentes: mastigava com placas duras."
+      },
+      "DIET": {
+        "en": "Kelp, large seaweeds that it pulled up near the shore.",
+        "pt": "Kelp, algas grandes que arrancava perto da costa."
+      },
+      "CONSERVATION": {
+        "en": "Georg Steller saw it in 1741, when his ship was wrecked in the Bering Sea. Hunters of furs killed the last ones for their meat, and in 1768 there were none left.",
+        "pt": "Georg Steller a viu em 1741, quando seu navio naufragou no mar de Bering. Caçadores de peles mataram as últimas por causa da carne, e em 1768 não restava nenhuma."
+      }
+    },
+    "size": {
+      "commonLengthCm": 800,
+      "maxLengthCm": 900,
+      "lengthType": "TL",
+      "maxWeightG": 10000000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Hydrodamalis-gigas.html",
+      "https://en.wikipedia.org/wiki/Steller's_sea_cow"
+    ]
+  },
+  {
+    "scientificName": "Architeuthis dux",
+    "names": {
+      "en": "Giant squid",
+      "pt": "Lula-gigante"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The animal behind the Kraken. It lives so deep that nobody photographed one alive at home until 2004.",
+        "pt": "O animal por trás do Kraken. Vive tão fundo que ninguém fotografou uma viva em seu ambiente até 2004."
+      },
+      "APPEARANCE": {
+        "en": "Eight arms and two long tentacles with toothed suckers. The body with the arms has about 5 m; with the tentacles stretched, a female can pass 10 m. The eyes, as large as a plate, are among the largest of any animal.",
+        "pt": "Oito braços e dois tentáculos compridos com ventosas dentadas. O corpo com os braços tem cerca de 5 m; com os tentáculos esticados, a fêmea pode passar de 10 m. Os olhos, do tamanho de um prato, estão entre os maiores do reino animal."
+      },
+      "DIET": {
+        "en": "Fishes and other squids of the deep, caught with the two tentacles. In turn, it is food for the sperm whale.",
+        "pt": "Peixes e outras lulas do fundo, pegos com os dois tentáculos. Ela, por sua vez, é comida do cachalote."
+      },
+      "ECOLOGY": {
+        "en": "It probably lives between 300 and 1,000 m deep in all the oceans. The older reports of animals of 20 m do not hold up: dead squids stretch like rubber.",
+        "pt": "Provavelmente vive entre 300 e 1.000 m de profundidade em todos os oceanos. Os relatos antigos de animais de 20 m não se sustentam: lulas mortas esticam como borracha."
+      }
+    },
+    "size": {
+      "commonLengthCm": 500,
+      "maxLengthCm": 1050,
+      "lengthType": "TL"
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Architeuthis-dux.html",
+      "https://en.wikipedia.org/wiki/Giant_squid"
+    ]
+  },
+  {
+    "scientificName": "Octopus vulgaris",
+    "names": {
+      "en": "Common octopus",
+      "pt": "Polvo-comum"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "Eight arms, three hearts, blue blood and enough brains to open a jar from the inside or the outside.",
+        "pt": "Oito braços, três corações, sangue azul e inteligência de sobra para abrir um pote pela tampa."
+      },
+      "APPEARANCE": {
+        "en": "Soft body with no bones. It changes color and texture in less than a second to look like a rock or a seaweed.",
+        "pt": "Corpo mole, sem ossos. Muda de cor e de textura em menos de um segundo para parecer uma pedra ou uma alga."
+      },
+      "BIOLOGY": {
+        "en": "It has about 500 million neurons, close to the number of a dog, and most of them are in the arms. It learns mazes and recognizes people.",
+        "pt": "Tem cerca de 500 milhões de neurônios, perto do número de um cachorro, e a maioria fica nos braços. Aprende labirintos e reconhece pessoas."
+      },
+      "DIET": {
+        "en": "Crabs, lobsters and shellfish, hunted at dusk. The hard beak breaks the shells.",
+        "pt": "Caranguejos, lagostas e mariscos, caçados ao entardecer. O bico duro quebra as conchas."
+      },
+      "REPRODUCTION": {
+        "en": "The female lays thousands of eggs in a den and does not eat while she looks after them. She dies soon after they hatch. The whole life lasts one or two years.",
+        "pt": "A fêmea põe milhares de ovos em uma toca e não come enquanto cuida deles. Morre logo depois que os filhotes nascem. A vida inteira dura um ou dois anos."
+      }
+    },
+    "size": {
+      "maxLengthCm": 125,
+      "lengthType": "TL",
+      "maxWeightG": 9000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Octopus-vulgaris.html",
+      "https://en.wikipedia.org/wiki/Octopus_vulgaris"
+    ]
+  },
+  {
+    "scientificName": "Chelonia mydas",
+    "names": {
+      "en": "Green sea turtle",
+      "pt": "Tartaruga-verde"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The sea turtle most often seen on the coast of Brazil. It returns to lay its eggs on the same beach where it was born, sometimes after crossing an ocean.",
+        "pt": "A tartaruga-marinha mais vista no litoral do Brasil. Volta para pôr os ovos na mesma praia onde nasceu, às vezes depois de cruzar um oceano."
+      },
+      "APPEARANCE": {
+        "en": "Smooth shell in the shape of a drop, brown or greenish. The name comes from the green fat under the shell, not from the outside.",
+        "pt": "Casco liso em forma de gota, marrom ou esverdeado. O nome vem da gordura verde debaixo do casco, e não da cor de fora."
+      },
+      "DIET": {
+        "en": "The young eat small animals. The adults graze on seagrass and algae, which is rare among the sea turtles.",
+        "pt": "Os filhotes comem animais pequenos. Os adultos pastam algas e capins marinhos, algo raro entre as tartarugas-marinhas."
+      },
+      "REPRODUCTION": {
+        "en": "The female digs a nest in the sand at night and lays about a hundred eggs. The warmth of the sand decides the sex: the hotter, the more females.",
+        "pt": "A fêmea cava um ninho na areia à noite e põe cerca de cem ovos. O calor da areia decide o sexo: quanto mais quente, mais fêmeas."
+      },
+      "CONSERVATION": {
+        "en": "Decades of protection of the beaches worked. In 2025 the IUCN moved it from Endangered to Least Concern, but nets, plastic and lights on the beaches still kill many.",
+        "pt": "Décadas de proteção das praias deram resultado. Em 2025, a IUCN a passou de Em Perigo para Pouco Preocupante, mas redes, plástico e luzes nas praias ainda matam muitas."
+      }
+    },
+    "size": {
+      "commonLengthCm": 100,
+      "maxLengthCm": 150,
+      "lengthType": "CL",
+      "maxWeightG": 190000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Chelonia-mydas.html",
+      "https://en.wikipedia.org/wiki/Green_sea_turtle"
+    ]
+  },
+  {
+    "scientificName": "Dermochelys coriacea",
+    "names": {
+      "en": "Leatherback sea turtle",
+      "pt": "Tartaruga-de-couro"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest living turtle. It has no hard shell: its back is covered in skin like leather, with seven ridges.",
+        "pt": "A maior tartaruga viva. Não tem casco duro: as costas são cobertas por uma pele parecida com couro, com sete quilhas."
+      },
+      "DIET": {
+        "en": "Jellyfish, eaten in huge amounts. Plastic bags drifting in the water look like jellyfish and kill many turtles.",
+        "pt": "Águas-vivas, comidas em grande quantidade. Sacolas plásticas à deriva parecem águas-vivas e matam muitas tartarugas."
+      },
+      "ECOLOGY": {
+        "en": "It crosses whole oceans and dives deeper than 1,000 m. Its body keeps warm even in cold water. In Brazil it nests mainly on the coast of Espírito Santo.",
+        "pt": "Atravessa oceanos inteiros e mergulha a mais de 1.000 m. O corpo se mantém quente mesmo em água fria. No Brasil, desova principalmente no litoral do Espírito Santo."
+      }
+    },
+    "size": {
+      "commonLengthCm": 140,
+      "maxLengthCm": 256.5,
+      "lengthType": "CL",
+      "maxWeightG": 650000
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Dermochelys-coriacea.html",
+      "https://en.wikipedia.org/wiki/Leatherback_sea_turtle"
+    ]
+  },
+  {
+    "scientificName": "Aurelia aurita",
+    "names": {
+      "en": "Moon jelly",
+      "pt": "Água-viva-da-lua"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The most common jellyfish in aquariums, transparent, with four rings that look like a clover.",
+        "pt": "A água-viva mais comum em aquários, transparente, com quatro anéis que parecem um trevo."
+      },
+      "APPEARANCE": {
+        "en": "Clear disc of 25 to 40 cm with short, fine tentacles around it. The four rings in the middle are the reproductive organs.",
+        "pt": "Disco transparente de 25 a 40 cm, com tentáculos curtos e finos em volta. Os quatro anéis no meio são os órgãos reprodutores."
+      },
+      "DIET": {
+        "en": "Plankton, fish eggs and small animals that stick to its mucus. Its sting is barely felt by people.",
+        "pt": "Plâncton, ovos de peixe e animais pequenos que grudam no muco. A queimadura quase não é sentida pelas pessoas."
+      },
+      "REPRODUCTION": {
+        "en": "The egg becomes a polyp fixed to a rock, like a tiny flower. It can wait there for years until it splits into several baby jellyfish.",
+        "pt": "O ovo vira um pólipo preso a uma pedra, como uma florzinha. Ele pode esperar ali por anos até se dividir em várias águas-vivas bebês."
+      }
+    },
+    "size": {
+      "commonLengthCm": 32,
+      "maxLengthCm": 50,
+      "lengthType": "WD"
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Aurelia-aurita.html",
+      "https://en.wikipedia.org/wiki/Aurelia_aurita"
+    ]
+  },
+  {
+    "scientificName": "Cyanea capillata",
+    "names": {
+      "en": "Lion's mane jellyfish",
+      "pt": "Água-viva-juba-de-leão"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The largest jellyfish known. The bell can pass 2 m across and the tentacles can be longer than a blue whale.",
+        "pt": "A maior água-viva conhecida. O sino pode passar de 2 m de largura, e os tentáculos podem ser mais compridos que uma baleia-azul."
+      },
+      "APPEARANCE": {
+        "en": "Bell with eight lobes, red or yellow, and up to 1,200 fine sticky tentacles that look like a mane. In warmer waters it is smaller, around 50 cm.",
+        "pt": "Sino de oito lobos, vermelho ou amarelo, e até 1.200 tentáculos finos e pegajosos que parecem uma juba. Em águas menos frias, é menor, com cerca de 50 cm."
+      },
+      "DIET": {
+        "en": "Plankton, small fishes and other jellyfish.",
+        "pt": "Plâncton, peixes pequenos e outras águas-vivas."
+      },
+      "ECOLOGY": {
+        "en": "It lives in cold seas of the north, near the surface. Its sting hurts but rarely causes serious harm. Small fishes and shrimps shelter among the tentacles.",
+        "pt": "Vive em mares frios do norte, perto da superfície. A queimadura dói, mas raramente é grave. Peixes e camarões pequenos se abrigam entre os tentáculos."
+      }
+    },
+    "size": {
+      "commonLengthCm": 50,
+      "maxLengthCm": 210,
+      "lengthType": "WD"
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Cyanea-capillata.html",
+      "https://en.wikipedia.org/wiki/Lion's_mane_jellyfish"
+    ]
+  },
+  {
+    "scientificName": "Chironex fleckeri",
+    "names": {
+      "en": "Sea wasp",
+      "pt": "Vespa-do-mar"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "The most dangerous jellyfish in the world. It lives in the north of Australia and in Southeast Asia, and its venom can kill a person in minutes.",
+        "pt": "A água-viva mais perigosa do mundo. Vive no norte da Austrália e no Sudeste Asiático, e o veneno pode matar uma pessoa em minutos."
+      },
+      "APPEARANCE": {
+        "en": "Pale blue bell in the shape of a box, almost invisible in the water, with up to 15 tentacles of 3 m at each corner.",
+        "pt": "Sino azul-claro em forma de caixa, quase invisível na água, com até 15 tentáculos de 3 m em cada canto."
+      },
+      "BIOLOGY": {
+        "en": "It has 24 eyes in four groups and swims in the direction it wants, unlike most jellyfish, which drift.",
+        "pt": "Tem 24 olhos em quatro grupos e nada na direção que quer, ao contrário da maioria das águas-vivas, que ficam à deriva."
+      },
+      "DIET": {
+        "en": "Shrimps and small fishes, killed at once by the venom.",
+        "pt": "Camarões e peixes pequenos, mortos na hora pelo veneno."
+      }
+    },
+    "size": {
+      "commonLengthCm": 16,
+      "maxLengthCm": 35,
+      "lengthType": "WD"
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Chironex-fleckeri.html",
+      "https://en.wikipedia.org/wiki/Chironex_fleckeri"
+    ]
+  },
+  {
+    "scientificName": "Physalia physalis",
+    "names": {
+      "en": "Portuguese man o' war",
+      "pt": "Caravela-portuguesa"
+    },
+    "featured": true,
+    "texts": {
+      "SUMMARY": {
+        "en": "It looks like one jellyfish, but it is a colony of many animals that live joined together. It is common on Brazilian beaches in summer and its sting is very painful.",
+        "pt": "Parece uma água-viva só, mas é uma colônia de muitos animais que vivem unidos. É comum nas praias brasileiras no verão, e a queimadura dói muito."
+      },
+      "APPEARANCE": {
+        "en": "Blue and pink float of up to 30 cm, full of gas, that works as a sail. Under it hang tentacles that can reach 30 m. The size shown here is that of the float.",
+        "pt": "Flutuador azul e rosado de até 30 cm, cheio de gás, que funciona como vela. Embaixo dele pendem tentáculos que podem chegar a 30 m. O tamanho mostrado aqui é o do flutuador."
+      },
+      "BIOLOGY": {
+        "en": "Each member of the colony has one job: to float, to hunt, to digest or to reproduce. None of them could live alone.",
+        "pt": "Cada membro da colônia tem uma função: flutuar, caçar, digerir ou se reproduzir. Nenhum conseguiria viver sozinho."
+      },
+      "DIET": {
+        "en": "Small fishes and larvae, paralysed by the tentacles. Even dead on the sand it can still sting, so it should never be touched.",
+        "pt": "Peixes pequenos e larvas, paralisados pelos tentáculos. Mesmo morta na areia, ainda queima, e por isso nunca se deve tocar nela."
+      }
+    },
+    "size": {
+      "maxLengthCm": 30
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Physalia-physalis.html",
+      "https://en.wikipedia.org/wiki/Portuguese_man_o'_war"
+    ]
+  },
+  {
+    "scientificName": "Homarus gammarus",
+    "names": {
+      "en": "European lobster",
+      "pt": "Lavagante"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "A large lobster with claws from the coasts of Europe. Alive it is blue; it only turns red when it is cooked.",
+        "pt": "Uma lagosta grande com pinças, das costas da Europa. Viva, ela é azul; só fica vermelha quando é cozida."
+      },
+      "APPEARANCE": {
+        "en": "One claw crushes and the other cuts. It can reach 60 cm and 6 kg.",
+        "pt": "Uma pinça esmaga e a outra corta. Pode chegar a 60 cm e 6 kg."
+      },
+      "REPRODUCTION": {
+        "en": "The female carries the eggs under the tail for up to a year.",
+        "pt": "A fêmea carrega os ovos sob a cauda por até um ano."
+      }
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Homarus-gammarus.html",
+      "https://en.wikipedia.org/wiki/Homarus_gammarus"
+    ]
+  },
+  {
+    "scientificName": "Asterias rubens",
+    "names": {
+      "en": "Common starfish",
+      "pt": "Estrela-do-mar-comum"
+    },
+    "texts": {
+      "SUMMARY": {
+        "en": "The most familiar starfish of the North Atlantic. It has five arms and grows a new one when it loses one.",
+        "pt": "A estrela-do-mar mais conhecida do Atlântico Norte. Tem cinco braços e faz crescer outro quando perde um."
+      },
+      "APPEARANCE": {
+        "en": "Orange, brown or violet, usually from 10 to 30 cm across.",
+        "pt": "Laranja, marrom ou violeta, em geral de 10 a 30 cm de ponta a ponta."
+      },
+      "DIET": {
+        "en": "Mussels and other shellfish. It pulls the shells apart with its tube feet and pushes its stomach inside to digest the animal there.",
+        "pt": "Mexilhões e outros moluscos. Puxa as conchas com os pés em forma de tubo e empurra o estômago para dentro, para digerir o animal ali mesmo."
+      }
+    },
+    "size": {
+      "commonLengthCm": 20,
+      "maxLengthCm": 52,
+      "lengthType": "WD"
+    },
+    "sources": [
+      "https://www.sealifebase.org/summary/Asterias-rubens.html",
+      "https://en.wikipedia.org/wiki/Common_starfish"
+    ]
+  }
+]
