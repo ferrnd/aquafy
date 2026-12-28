@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
+import type { CSSProperties } from 'react';
 import type { FishCard } from '@/lib/client-api';
 import { displayName } from '@/lib/names';
 
@@ -11,6 +12,9 @@ const SHAPES = {
   SHORT_DEEP: 'M14 48C28 26 48 14 66 11c14-8 34-10 52-7-6 5-7 10-5 15 14 6 24 14 32 23l30-13c-5 12-5 28 0 40l-30-13c-9 9-20 16-33 20-1 5 1 9 6 12-18 2-36 0-48-8C48 77 28 69 14 48Z',
   OTHER: 'M8 48c8-17 30-29 58-30 34-1 60 10 78 24l44-7c-7 6-10 10-10 13s3 7 10 12l-44-6C126 68 100 79 66 78 38 77 16 65 8 48Z',
 };
+
+/** Sets the color that `tint` and other fish-colored parts read. */
+export const tintOf = (fish: FishCard) => (fish.cutout?.color ? ({ '--fish': fish.cutout.color } as CSSProperties) : undefined);
 
 /**
  * The reviewed cutout of the species, or an outline of its body shape. The
@@ -50,10 +54,10 @@ export function FishArt({
       role={decorative ? undefined : 'img'}
       aria-hidden={decorative || undefined}
       aria-label={decorative ? undefined : t('illustration')}
-      className={`h-auto w-full text-[#a9c2c4] ${className}`}
+      className={`h-auto w-full text-rule ${className}`}
     >
       <path d={SHAPES[fish.bodyShape ?? 'OTHER']} fill="currentColor" />
-      <circle cx={fish.bodyShape === 'EEL_LIKE' ? 18 : 30} cy={fish.bodyShape === 'EEL_LIKE' ? 40 : 42} r="2.4" fill="white" />
+      <circle cx={fish.bodyShape === 'EEL_LIKE' ? 18 : 30} cy={fish.bodyShape === 'EEL_LIKE' ? 40 : 42} r="2.4" className="fill-plate" />
     </svg>
   );
 }

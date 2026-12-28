@@ -1,3 +1,6 @@
+import type { useTranslations } from 'next-intl';
+import type { FishCard } from './client-api';
+
 type Format = (value: number, options?: { maximumSignificantDigits?: number }) => string;
 
 const rounded = { maximumSignificantDigits: 3 } as const;
@@ -37,6 +40,19 @@ export function scaleBar(lengthCm: number) {
  */
 export const widthPerLength = (cutout: { width: number | null; height: number | null } | null) =>
   cutout?.width && cutout.height && cutout.height > cutout.width * 1.5 ? cutout.width / cutout.height : 1;
+
+/** A curled eel is longer than its picture, so the picture tells nothing about its size. */
+export const isCurled = (fish: Pick<FishCard, 'bodyShape' | 'cutout'>) =>
+  fish.bodyShape === 'EEL_LIKE' && (fish.cutout?.width ?? 0) <= (fish.cutout?.height ?? 0) * 4;
+
+/** "about 2 m, record 4.5 m": the size people meet first, then the exception. */
+export function describeSize(fish: Pick<FishCard, 'maxLengthCm' | 'typicalLength'>, t: ReturnType<typeof useTranslations<'card'>>, format: Format) {
+  if (!fish.maxLengthCm) return null;
+  const max = formatLength(fish.maxLengthCm, format);
+  const typical = fish.typicalLength && formatLength(fish.typicalLength.cm, format);
+  if (!typical || typical === max) return t('upTo', { length: max });
+  return t(fish.typicalLength!.basis === 'COMMON' ? 'about' : 'adult', { length: typical, max });
+}
 
 /** Ocean zones by depth, for the depth gauge. */
 export const DEPTH_STOPS = [0, 200, 1000, 4000, 6000, 11000];

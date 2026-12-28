@@ -1,21 +1,20 @@
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { Diver } from '@/components/body-scale';
-import { FishArt } from '@/components/fish-art';
+import { SizeScene } from '@/components/body-scale';
+import { FishArt, tintOf } from '@/components/fish-art';
 import { IucnBadge } from '@/components/iucn-badge';
 import { PageHeader } from '@/components/section';
 import { SpeciesPicker } from '@/components/species-picker';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { data, type FishDetail } from '@/lib/api';
-import { formatDepth, formatLength, formatRange, formatWeight, widthPerLength } from '@/lib/measure';
+import { formatDepth, formatLength, formatRange, formatWeight } from '@/lib/measure';
 import { pageMetadata } from '@/lib/metadata';
 import { commonName, displayName } from '@/lib/names';
 import { parseIds, selectedFish } from '@/lib/selection';
 
 type Props = { params: Promise<{ locale: AppLocale }>; searchParams: Promise<{ ids?: string | string[] }> };
 
-const DIVER_CM = 175;
 // Neon and cardinal tetra, great sharks, food fishes of the Amazon.
 const SUGGESTIONS = [
   ['paracheirodon-innesi', 'paracheirodon-axelrodi'],
@@ -39,10 +38,10 @@ export default async function ComparePage({ params, searchParams }: Props) {
     ? []
     : await Promise.all(SUGGESTIONS.map((slugs) => Promise.all(slugs.map((slug) => data<FishDetail>(`/fish/slug/${slug}`, { locale })))));
   const number = format.number;
-  const largest = Math.max(DIVER_CM, ...fishes.map((fish) => fish.maxLengthCm ?? 0));
 
   const rows: [string, (fish: FishDetail) => ReactNode][] = [
     [t('length'), (fish) => fish.maxLengthCm && formatLength(fish.maxLengthCm, number)],
+    [f('body.commonLength'), (fish) => fish.commonLengthCm && formatLength(fish.commonLengthCm, number)],
     [t('weight'), (fish) => fish.maxWeightG && formatWeight(fish.maxWeightG, number)],
     [f('identity.family'), (fish) => fish.family.name],
     [f('habitat.waters'), (fish) => fish.waters.length > 0 && e(`water.${fish.waters.join('+') as 'FRESH'}`)],
@@ -72,13 +71,13 @@ export default async function ComparePage({ params, searchParams }: Props) {
             <h2 className="mt-14 text-2xl">{t('suggestions')}</h2>
             <ul className="mt-5 grid gap-4 md:grid-cols-3">
               {suggestions.map((group) => (
-                <li key={group[0]!.id} className="relative rounded-[3px] bg-plate p-5 hover:bg-foam">
+                <li key={group[0]!.id} className="tint panel group relative p-6" style={tintOf(group[0]!)}>
                   <div className="flex h-24 items-center gap-3">
                     {group.map((fish) => (
                       <FishArt key={fish.id} fish={fish} sizes="140px" decorative className="max-h-20 min-w-0 flex-1" />
                     ))}
                   </div>
-                  <Link href={`/compare?ids=${group.map((fish) => fish.id).join(',')}`} className="mt-4 block font-medium after:absolute after:inset-0">
+                  <Link href={`/compare?ids=${group.map((fish) => fish.id).join(',')}`} className="mt-4 block font-semibold after:absolute after:inset-0">
                     {format.list(group.map((fish) => displayName(fish, locale)))}
                   </Link>
                 </li>
@@ -91,24 +90,8 @@ export default async function ComparePage({ params, searchParams }: Props) {
               <h2 id="scale" className="text-2xl">
                 {t('scale')}
               </h2>
-              <div className="mt-4 space-y-6 overflow-hidden rounded-[3px] bg-plate p-5 md:p-8">
-                {fishes.map(
-                  (fish) =>
-                    fish.maxLengthCm && (
-                      <div key={fish.id}>
-                        <div style={{ width: `${((fish.maxLengthCm * widthPerLength(fish.cutout)) / largest) * 100}%` }} className="min-w-1.5">
-                          <FishArt fish={fish} sizes="(min-width: 1024px) 1100px, 90vw" decorative className="w-full!" />
-                        </div>
-                        <p className="mt-1.5 text-[0.95rem]">
-                          {displayName(fish, locale)}, {formatLength(fish.maxLengthCm, number)}
-                        </p>
-                      </div>
-                    ),
-                )}
-                <div>
-                  <Diver className="text-[#7d959f]" style={{ width: `${(DIVER_CM / largest) * 100}%` }} />
-                  <p className="mt-1.5 text-[0.95rem] text-muted">{t('diver')}</p>
-                </div>
+              <div className="mt-5">
+                <SizeScene fishes={fishes} labels />
               </div>
             </section>
             <div className="mt-12 overflow-x-auto" tabIndex={0} role="region" aria-label={t('table')}>
@@ -116,12 +99,12 @@ export default async function ComparePage({ params, searchParams }: Props) {
                 <caption className="sr-only">{t('table')}</caption>
                 <thead>
                   <tr className="align-bottom">
-                    <th scope="col" className="sticky left-0 w-36 bg-white pb-3 font-normal text-muted md:w-52">
+                    <th scope="col" className="sticky left-0 w-36 bg-ground pb-3 font-normal text-muted md:w-52">
                       {t('trait')}
                     </th>
                     {fishes.map((fish) => (
                       <th key={fish.id} scope="col" className="px-3 pb-3 font-normal">
-                        <Link href={`/fish/${fish.slug}`} className="font-serif text-xl leading-tight font-medium hover:text-teal">
+                        <Link href={`/fish/${fish.slug}`} className="title text-xl leading-tight hover:text-accent">
                           {displayName(fish, locale)}
                         </Link>
                         {commonName(fish, locale) && <span className="binomial block text-muted">{fish.scientificName}</span>}
@@ -132,7 +115,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
                 <tbody>
                   {rows.map(([label, value]) => (
                     <tr key={label} className="border-t border-line align-top">
-                      <th scope="row" className="sticky left-0 bg-white py-3 pr-3 font-normal text-muted">
+                      <th scope="row" className="sticky left-0 bg-ground py-3 pr-3 font-normal text-muted">
                         {label}
                       </th>
                       {fishes.map((fish) => (
