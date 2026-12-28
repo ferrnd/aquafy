@@ -6,6 +6,10 @@ export const FILTERS = [
 export type Filter = (typeof FILTERS)[number];
 export const SORTS = ['popularity', 'name', 'scientificName', '-length', 'length', 'recent', 'price', '-price'] as const;
 
+/** Value of the chip for extinct animals. */
+export const EXTINCT = 'EXTINCT';
+export const chosenGroup = (query: { get(name: string): string | null; has(name: string): boolean }) => (query.has('extinct') ? EXTINCT : (query.get('group') ?? ''));
+
 type SearchParams = Record<string, string | string[] | undefined>;
 
 /** Known, filled parameters only, in a stable order. Repeated ones become a list. */
@@ -14,6 +18,11 @@ export function catalogueQuery(params: SearchParams) {
   for (const key of [...FILTERS, 'sort', 'page']) {
     const values = [params[key]].flat().flatMap((value) => value?.trim() || []);
     if (values.length) query.set(key, values.join(','));
+  }
+  // The animal chips are one choice, and one of them is a filter of its own in the API.
+  if (query.get('group') === EXTINCT) {
+    query.delete('group');
+    query.set('extinct', 'true');
   }
   if (query.get('sort') === 'popularity') query.delete('sort');
   if (query.get('page') === '1') query.delete('page');

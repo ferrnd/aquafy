@@ -8,7 +8,7 @@ import { Link, redirect } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { api, ApiFailure, data, type Country, type FishCard, type Habitat, type Page } from '@/lib/api';
 import { allFamilies } from '@/lib/families';
-import { catalogueQuery, FILTERS, SORTS, without, type Filter } from '@/lib/filters';
+import { catalogueQuery, chosenGroup, EXTINCT, FILTERS, SORTS, without, type Filter } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import { language } from '@/lib/names';
 import en from '../../../../messages/en.json';
@@ -169,10 +169,9 @@ export default async function CataloguePage({ params, searchParams }: Props) {
       <fieldset className="mt-4 min-w-0">
         <legend className="sr-only">{t('group')}</legend>
         <div className="-mx-[clamp(1rem,3.5vw,3rem)] flex gap-2 overflow-x-auto px-[clamp(1rem,3.5vw,3rem)] py-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
-          {['', ...options('group')].map((value) => (
-            <Pill key={value} type="radio" name="group" value={value} checked={(query.get('group') ?? '') === value} label={value ? enumLabel('group', value) : t('allGroups')} />
+          {['', ...options('group'), EXTINCT].map((value) => (
+            <Pill key={value} name="group" value={value} checked={chosenGroup(query) === value} label={!value ? t('allGroups') : value === EXTINCT ? t('extinct') : enumLabel('group', value)} />
           ))}
-          <Pill type="checkbox" name="extinct" value="true" checked={query.has('extinct')} label={t('extinct')} />
           <Link href="/legends" className="chip shrink-0">
             {t('legends')}
           </Link>
@@ -252,10 +251,10 @@ function Field({ label, id, children }: { label: string; id: string; children: R
 }
 
 /** A chip that joins the filter form from outside it. */
-function Pill({ label, checked, ...input }: { type: 'radio' | 'checkbox'; name: string; value: string; label: string; checked: boolean }) {
+function Pill({ label, checked, ...input }: { name: string; value: string; label: string; checked: boolean }) {
   return (
     <label className="chip relative shrink-0 cursor-pointer has-checked:bg-ink has-checked:text-ground has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
-      <input {...input} form="filters" defaultChecked={checked} className="sr-only" />
+      <input {...input} type="radio" form="filters" defaultChecked={checked} className="sr-only" />
       {label}
     </label>
   );

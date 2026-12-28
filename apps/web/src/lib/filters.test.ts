@@ -6,6 +6,11 @@ it('keeps known parameters, joins repeated ones and drops defaults', () => {
   expect(Object.fromEntries(query)).toEqual({ q: 'neon', water: 'FRESH,SALT' });
 });
 
+it('turns the chip of extinct animals into the filter of the API', () => {
+  expect(catalogueQuery({ group: 'EXTINCT' }).toString()).toBe('extinct=true');
+  expect(catalogueQuery({ group: 'MAMMAL' }).toString()).toBe('group=MAMMAL');
+});
+
 it('removes one value of a list and returns to the first page', () => {
   const query = new URLSearchParams('water=FRESH,SALT&page=3');
   expect(without(query, 'water', 'SALT').toString()).toBe('water=FRESH');

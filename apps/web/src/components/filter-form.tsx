@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { useEffect, useEffectEvent, useRef, useState, useTransition, type ReactNode } from 'react';
 import { useRouter } from '@/i18n/navigation';
-import { catalogueQuery } from '@/lib/filters';
+import { catalogueQuery, chosenGroup } from '@/lib/filters';
 
 const isText = (field: Element): field is HTMLInputElement => field instanceof HTMLInputElement && field.type !== 'checkbox' && field.type !== 'radio';
 
@@ -29,7 +29,7 @@ export function FilterForm({ id, label, children, className }: { id: string; lab
       if (field instanceof HTMLInputElement && field.type === 'checkbox') {
         field.checked = params.getAll(field.name).flatMap((value) => value.split(',')).includes(field.value);
       } else if (field instanceof HTMLInputElement && field.type === 'radio') {
-        field.checked = field.value === (params.get(field.name) ?? '');
+        field.checked = field.value === (field.name === 'group' ? chosenGroup(params) : (params.get(field.name) ?? ''));
       } else if ((field instanceof HTMLInputElement || field instanceof HTMLSelectElement) && field.name) {
         field.value = params.get(field.name) ?? (field.name === 'sort' ? 'popularity' : '');
       }

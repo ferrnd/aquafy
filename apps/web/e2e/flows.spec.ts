@@ -240,7 +240,9 @@ test('extinct animals and other groups have a filter of their own', async ({ pag
   await expect(page).toHaveURL(/extinct=true/);
   await page.getByRole('main').getByRole('link', { name: 'Megalodon' }).click();
   await expect(page.getByRole('main')).toContainText('Extinct for about 3.6 million years');
-  await page.goto('/en/species');
+  await page.goBack();
+  await page.locator('label.chip', { hasText: /^All$/ }).click();
+  await expect(page).toHaveURL(/\/en\/species$/);
   await page.locator('label.chip', { hasText: /^Jellyfishes$/ }).click();
   await expect(page).toHaveURL(/group=JELLYFISH/);
   await expect(page.getByRole('main').getByRole('link', { name: 'Moon jelly' })).toBeVisible();
