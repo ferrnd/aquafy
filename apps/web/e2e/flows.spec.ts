@@ -40,6 +40,17 @@ test('a search typed before the page finishes loading still gets suggestions', a
   await expect(page.getByRole('option').first()).toBeVisible({ timeout: 10_000 });
 });
 
+test('a filter chosen before the page finishes loading is applied', async ({ page }) => {
+  await page.route('**/_next/static/**/*.js', async (route) => {
+    await new Promise((done) => setTimeout(done, 1000));
+    await route.continue();
+  });
+  await page.goto('/en/species?water=FRESH', { waitUntil: 'commit' });
+  await page.getByLabel('Country', { exact: true }).selectOption('BR');
+  await expect(page).toHaveURL(/water=FRESH/, { timeout: 10_000 });
+  await expect(page).toHaveURL(/country=BR/, { timeout: 10_000 });
+});
+
 test('filters combine, stay in the address and can be removed', async ({ page }) => {
   await page.goto('/en/species');
   const count = async () => Number((await page.getByText(/^[\d,]+ species$/).first().innerText()).replace(/\D/g, ''));

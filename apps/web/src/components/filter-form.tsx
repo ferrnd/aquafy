@@ -8,6 +8,13 @@ import { catalogueQuery, chosenGroup } from '@/lib/filters';
 
 const isText = (field: Element): field is HTMLInputElement => field instanceof HTMLInputElement && field.type !== 'checkbox' && field.type !== 'radio';
 
+/** Whether someone changed the field since the server wrote it. */
+function isTouched(field: Element) {
+  if (field instanceof HTMLSelectElement) return field.selectedIndex !== Math.max(0, [...field.options].findIndex((option) => option.defaultSelected));
+  // The value of a checkbox never changes, nor does the mark of a text field.
+  return field instanceof HTMLInputElement && (field.value !== field.defaultValue || field.checked !== field.defaultChecked);
+}
+
 /**
  * Native GET form that also works without JavaScript. With it, every field
  * applies while it changes and empty ones stay out of the address. Fields
@@ -20,9 +27,15 @@ export function FilterForm({ id, label, children, className }: { id: string; lab
   const locale = useLocale();
   const [pending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
+  const loaded = useRef(false);
 
   // A removed filter chip or the back button changes the address, not the fields.
   useEffect(() => {
+    // The server already wrote the fields of the first address.
+    if (!loaded.current) {
+      loaded.current = true;
+      return;
+    }
     for (const field of form.current?.elements ?? []) {
       // The answer to "sha" must not undo the "shark" typed meanwhile.
       if (field === document.activeElement && isText(field)) continue;
@@ -55,6 +68,8 @@ export function FilterForm({ id, label, children, className }: { id: string; lab
       timer = setTimeout(() => onFieldInput('replace'), 250);
     };
     document.addEventListener('input', onInput);
+    // Someone can choose a filter before the page finishes loading.
+    if ([...form.current!.elements].some(isTouched)) onFieldInput('push');
     return () => {
       clearTimeout(timer);
       document.removeEventListener('input', onInput);
