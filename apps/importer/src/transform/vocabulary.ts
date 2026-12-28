@@ -21,6 +21,8 @@ export const waterZone = mapper({
   'pelagic-oceanic': 'PELAGIC_OCEANIC',
   benthopelagic: 'BENTHOPELAGIC',
   demersal: 'DEMERSAL',
+  // SeaLifeBase: lives on the bottom, a narrower case of the same zone.
+  benthic: 'DEMERSAL',
   'reef-associated': 'REEF_ASSOCIATED',
   bathypelagic: 'BATHYPELAGIC',
   bathydemersal: 'BATHYDEMERSAL',

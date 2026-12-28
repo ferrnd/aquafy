@@ -2,6 +2,8 @@
 export function cleanNote(value: unknown): string | null {
   const text = String(value ?? '')
     .replace(/<[^>]*>/g, '')
+    // "Minimum depth from Ref. 58018." tells a reader nothing without the reference list of FishBase.
+    .replace(/(?<=^|[.;] )(?:min|max|also|depth|common|shallow|size|length)[^.;]{0,80}\bRefs?\. ?\d+(?:, ?\d+)*\.?(?= |$)/gi, '')
     .replace(/\s*[([]\s*(?:see\s+)?Refs?\.?\s*[\d\s,;.&andRef]*[)\]]/gi, '')
     .replace(/\s*\((?:https?:\/\/|www\.)[^)]*\)/g, '')
     .replace(/\s+/g, ' ')

@@ -7,7 +7,10 @@ export const snapshotDir = resolve(import.meta.dirname, '../../../packages/datab
 /** PostgreSQL CSV: an unquoted empty field is NULL, a quoted one is ''. */
 export function csvField(value: unknown): string {
   if (value === null || value === undefined) return '';
-  if (Array.isArray(value)) return `"{${value.join(',')}}"`;
+  if (Array.isArray(value)) {
+    const items = value.map((item) => (typeof item === 'string' ? `"${item.replace(/["\\]/g, '\\$&')}"` : String(item)));
+    return `"${`{${items.join(',')}}`.replaceAll('"', '""')}"`;
+  }
   if (value instanceof Date) return value.toISOString();
   if (typeof value === 'string') return `"${value.replaceAll('"', '""')}"`;
   return String(value);
