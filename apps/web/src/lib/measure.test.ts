@@ -34,10 +34,11 @@ describe('measures', () => {
 
   it('gives the usual size first and the record after it', () => {
     const t = ((key: string, values: Record<string, string>) => [key, ...Object.values(values)].join(' ')) as unknown as Parameters<typeof describeSize>[1];
-    expect(describeSize({ maxLengthCm: 450, typicalLength: { cm: 200, basis: 'COMMON' } }, t, format)).toBe('about 2 m 4.5 m');
-    expect(describeSize({ maxLengthCm: 640, typicalLength: { cm: 390, basis: 'MATURITY' } }, t, format)).toBe('adult 3.9 m 6.4 m');
-    expect(describeSize({ maxLengthCm: 250, typicalLength: { cm: 250, basis: 'MAXIMUM' } }, t, format)).toBe('upTo 2.5 m');
-    expect(describeSize({ maxLengthCm: null, typicalLength: null }, t, format)).toBeNull();
+    expect(describeSize({ lived: null, maxLengthCm: 450, typicalLength: { cm: 200, basis: 'COMMON' } }, t, format)).toBe('about 2 m 4.5 m');
+    expect(describeSize({ lived: null, maxLengthCm: 640, typicalLength: { cm: 390, basis: 'MATURITY' } }, t, format)).toBe('adult 3.9 m 6.4 m');
+    expect(describeSize({ lived: null, maxLengthCm: 250, typicalLength: { cm: 250, basis: 'MAXIMUM' } }, t, format)).toBe('upTo 2.5 m');
+    expect(describeSize({ lived: null, maxLengthCm: null, typicalLength: null }, t, format)).toBeNull();
+    expect(describeSize({ lived: { fromMa: 23, toMa: 3.6 }, maxLengthCm: 2430, typicalLength: { cm: 1050, basis: 'COMMON' } }, t, format)).toBe('estimated 10.5 m 24.3 m');
   });
 
   it('does not measure a curled eel by its picture', () => {

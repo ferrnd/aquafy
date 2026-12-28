@@ -45,12 +45,17 @@ export const widthPerLength = (cutout: { width: number | null; height: number | 
 export const isCurled = (fish: Pick<FishCard, 'bodyShape' | 'cutout'>) =>
   fish.bodyShape === 'EEL_LIKE' && (fish.cutout?.width ?? 0) <= (fish.cutout?.height ?? 0) * 4;
 
+/** What the picture is when it is not a photo of the living animal. */
+export const pictureKind = ({ cutout, lived }: Pick<FishCard, 'cutout' | 'lived'>) =>
+  cutout?.isDrawing ? (lived ? 'reconstruction' : 'drawing') : cutout && lived ? 'fossil' : null;
+
 /** "about 2 m, record 4.5 m": the size people meet first, then the exception. */
-export function describeSize(fish: Pick<FishCard, 'maxLengthCm' | 'typicalLength'>, t: ReturnType<typeof useTranslations<'card'>>, format: Format) {
+export function describeSize(fish: Pick<FishCard, 'maxLengthCm' | 'typicalLength' | 'lived'>, t: ReturnType<typeof useTranslations<'card'>>, format: Format) {
   if (!fish.maxLengthCm) return null;
   const max = formatLength(fish.maxLengthCm, format);
   const typical = fish.typicalLength && formatLength(fish.typicalLength.cm, format);
   if (!typical || typical === max) return t('upTo', { length: max });
+  if (fish.lived) return t('estimated', { length: typical, max });
   return t(fish.typicalLength!.basis === 'COMMON' ? 'about' : 'adult', { length: typical, max });
 }
 
