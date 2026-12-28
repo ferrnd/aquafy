@@ -1,5 +1,5 @@
 # Cutouts approved by eye. A species is listed only when the whole animal is
-# visible, alone, and is a photo rather than a drawing.
+# visible and alone. It is a photo, unless it comes from editorial/artwork.json.
 #
 # species | photo address | side it faces (L, R, or = to keep it as is) | rotation in degrees, clockwise
 Carassius auratus|https://inaturalist-open-data.s3.amazonaws.com/photos/555919820/large.jpg|L

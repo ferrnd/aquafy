@@ -3,7 +3,8 @@
 Usage: python publish.py <folder with the output of one or more segment.py runs>
 
 Fishes are turned to face left, as in scientific plates, trimmed and saved as
-WebP. Author and license come from the photo list of the snapshot.
+WebP. Author and license come from the photo list of the snapshot, or from
+editorial/artwork.json for drawings.
 """
 
 import colorsys
@@ -30,7 +31,11 @@ def read_photos():
     """Photos by address, with the accepted name of the species, which can differ from the one on iNaturalist."""
     csv.field_size_limit(10**7)
     names = {row["id"]: row["scientificName"] for row in read_table("FishSpecies")}
+    drawings = json.loads((HERE.parent / "editorial/artwork.json").read_text(encoding="utf-8"))
     return {
+        work["url"]: {**work, "accepted": work["scientificName"], "sourceName": "Wikimedia Commons", "isDrawing": not work.get("isFossil")}
+        for work in drawings
+    } | {
         row["url"]: {**row, "accepted": names[row["speciesId"]]}
         for row in read_table("SpeciesImage")
         if row["kind"] == "PHOTO"
@@ -89,6 +94,7 @@ def main(source: Path):
                 "height": image.height,
                 "color": main_color(image),
                 **{key: photo[key] or None for key in ("author", "sourceName", "sourceUrl", "license", "licenseUrl")},
+                **({"isDrawing": True} if photo.get("isDrawing") else {}),
             }
         )
     text = ",\n".join(json.dumps(item, ensure_ascii=False) for item in published)
