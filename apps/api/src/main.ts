@@ -10,4 +10,8 @@ import { createDocument, setup } from './setup.js';
 const app = setup(await NestFactory.create<NestExpressApplication>(AppModule, { bufferLogs: true }));
 app.useLogger(app.get(Logger));
 SwaggerModule.setup('api/docs', app, createDocument(app), { jsonDocumentUrl: 'api/docs/openapi.json' });
-await app.listen(config.API_PORT);
+// Vercel calls the handler below instead of opening a port.
+if (process.env.VERCEL) await app.init();
+else await app.listen(config.API_PORT);
+
+export default app.getHttpAdapter().getInstance() as unknown;

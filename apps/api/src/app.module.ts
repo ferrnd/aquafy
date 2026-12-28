@@ -29,7 +29,7 @@ import { TaxonomyController } from './taxonomy/taxonomy.controller.js';
       pinoHttp: {
         level: config.LOG_LEVEL,
         genReqId: () => randomUUID(),
-        redact: ['req.headers["x-api-key"]', 'req.headers["x-internal-key"]', 'req.headers.authorization', 'req.headers.cookie'],
+        redact: ['req.headers["x-api-key"]', 'req.headers["x-internal-key"]', 'req.headers["x-vercel-oidc-token"]', 'req.headers.authorization', 'req.headers.cookie'],
       },
     }),
   ],
