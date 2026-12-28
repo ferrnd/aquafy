@@ -252,6 +252,7 @@
       "sizeCOMMON": "Tamanho comum: {length}",
       "sizeMATURITY": "Adulto a partir de {length}",
       "record": "Maior já registrado: {length}",
+      "ruler": "A linha mostra só a medida. Nesta escala, a foto daria uma ideia errada do tamanho.",
       "onlyRecord": "Desenhado no maior tamanho já registrado, {length}, o único conhecido. A maioria é menor.",
       "lowEstimate": "Menor estimativa: {length}",
       "highEstimate": "Maior estimativa: {length}",

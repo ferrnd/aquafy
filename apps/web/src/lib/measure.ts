@@ -36,14 +36,20 @@ export function scaleBar(lengthCm: number) {
 
 /**
  * Width of a cutout for each unit of body length. Fishes lie along the picture,
- * so it is 1, except for those that stand, as seahorses do.
+ * so it is 1, except for those that stand, as seahorses and penguins do.
  */
-export const widthPerLength = (cutout: { width: number | null; height: number | null } | null) =>
-  cutout?.width && cutout.height && cutout.height > cutout.width * 1.5 ? cutout.width / cutout.height : 1;
+export const widthPerLength = ({ cutout, group }: Pick<FishCard, 'cutout' | 'group'>) =>
+  cutout?.width && cutout.height && cutout.height > cutout.width * (group === 'BIRD' ? 1 : 1.5) ? cutout.width / cutout.height : 1;
 
-/** A curled eel is longer than its picture, so the picture tells nothing about its size. */
-export const isCurled = (fish: Pick<FishCard, 'bodyShape' | 'cutout'>) =>
-  fish.bodyShape === 'EEL_LIKE' && (fish.cutout?.width ?? 0) <= (fish.cutout?.height ?? 0) * 4;
+const SNAKES = ['Acrochordidae', 'Boidae', 'Elapidae', 'Homalopsidae'];
+
+/**
+ * Whether the picture can be drawn at the size of the animal. A curled eel or snake is
+ * longer than its picture. The length of a shell or mantle leaves out the legs or arms.
+ */
+export const fitsPicture = ({ bodyShape, cutout, family, lengthType }: Pick<FishCard, 'bodyShape' | 'cutout' | 'family' | 'lengthType'>) =>
+  !['CL', 'CW', 'ML'].includes(lengthType ?? '') &&
+  !((bodyShape === 'EEL_LIKE' || SNAKES.includes(family.name)) && (cutout?.width ?? 0) <= (cutout?.height ?? 0) * 4);
 
 /** What the picture is when it is not a photo of the living animal. */
 export const pictureKind = ({ cutout, lived }: Pick<FishCard, 'cutout' | 'lived'>) =>

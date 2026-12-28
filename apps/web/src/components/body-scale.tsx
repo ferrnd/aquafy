@@ -3,7 +3,7 @@
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useId, useState, type CSSProperties } from 'react';
 import type { FishCard } from '@/lib/client-api';
-import { formatLength, isCurled, widthPerLength } from '@/lib/measure';
+import { fitsPicture, formatLength, widthPerLength } from '@/lib/measure';
 import { displayName } from '@/lib/names';
 import { FishArt } from './fish-art';
 
@@ -41,10 +41,10 @@ export function SizeScene({ fishes, labels = false, drawn }: { fishes: FishCard[
     if (!fish.typicalLength) return [];
     const cm = drawn ?? fish.typicalLength.cm;
     const room = drawn ? fish.maxLengthCm! : cm;
-    // A curled eel is longer than its picture, so its outline stands in for it.
-    const shown = { ...fish, cutout: isCurled(fish) ? null : fish.cutout, photo: null };
+    // An outline or a plain ruler stands in for a picture that tells nothing about the size.
+    const shown = { ...fish, cutout: fitsPicture(fish) ? fish.cutout : null, photo: null };
     // The bell of a jellyfish is measured across, whatever hangs below it.
-    const perLength = fish.lengthType === 'WD' ? 1 : widthPerLength(shown.cutout);
+    const perLength = fish.lengthType === 'WD' ? 1 : widthPerLength(shown);
     const roomWidth = room * perLength;
     const roomHeight = (roomWidth * (shown.cutout?.height ?? 92)) / (shown.cutout?.width ?? 200);
     return [{ fish: shown, cm, room, width: cm * perLength, roomWidth, roomHeight }];
@@ -84,7 +84,10 @@ export function SizeScene({ fishes, labels = false, drawn }: { fishes: FishCard[
           </div>
         </div>
       </div>
-      <figcaption className="mt-3 text-[0.95rem] text-muted">{t(isSmall ? 'scaleCard' : 'scalePerson', { square: formatLength(square, format) })}</figcaption>
+      <figcaption className="mt-3 text-[0.95rem] text-muted">
+        {t(isSmall ? 'scaleCard' : 'scalePerson', { square: formatLength(square, format) })}
+        {fishes.some((fish) => fish.group !== 'FISH' && fish.cutout && !fitsPicture(fish)) && ` ${t('ruler')}`}
+      </figcaption>
     </figure>
   );
 }

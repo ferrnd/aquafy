@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { depthPosition, describeSize, formatLength, formatRange, formatWeight, isCurled, scaleBar, widthPerLength } from './measure';
+import type { FishCard } from './client-api';
+import { depthPosition, describeSize, fitsPicture, formatLength, formatRange, formatWeight, scaleBar, widthPerLength } from './measure';
 import { photoLoader } from './photo';
 
 const format = (value: number, options?: Intl.NumberFormatOptions) => new Intl.NumberFormat('en', options).format(value);
@@ -25,11 +26,15 @@ describe('measures', () => {
     expect(scaleBar(1700).cm).toBe(500);
   });
 
-  it('measures standing fishes by their height', () => {
-    expect(widthPerLength({ width: 560, height: 200 })).toBe(1);
-    expect(widthPerLength({ width: 252, height: 360 })).toBe(1); // Pterophyllum altum
-    expect(widthPerLength({ width: 180, height: 360 })).toBe(0.5);
-    expect(widthPerLength(null)).toBe(1);
+  const animal = (width: number, height: number, rest = {}) =>
+    ({ group: 'FISH', bodyShape: null, lengthType: 'TL', family: { name: 'Cichlidae' }, cutout: { width, height }, ...rest }) as FishCard;
+
+  it('measures standing animals by their height', () => {
+    expect(widthPerLength(animal(560, 200))).toBe(1);
+    expect(widthPerLength(animal(252, 360))).toBe(1); // Pterophyllum altum
+    expect(widthPerLength(animal(180, 360))).toBe(0.5);
+    expect(widthPerLength(animal(450, 600, { group: 'BIRD' }))).toBe(0.75);
+    expect(widthPerLength(animal(0, 0, { cutout: null }))).toBe(1);
   });
 
   it('gives the usual size first and the record after it', () => {
@@ -41,11 +46,12 @@ describe('measures', () => {
     expect(describeSize({ lived: { fromMa: 23, toMa: 3.6 }, maxLengthCm: 2430, typicalLength: { cm: 1050, basis: 'COMMON' } }, t, format)).toBe('estimated 10.5 m 24.3 m');
   });
 
-  it('does not measure a curled eel by its picture', () => {
-    const cutout = (width: number, height: number) => ({ width, height }) as Parameters<typeof isCurled>[0]['cutout'];
-    expect(isCurled({ bodyShape: 'EEL_LIKE', cutout: cutout(400, 300) })).toBe(true);
-    expect(isCurled({ bodyShape: 'EEL_LIKE', cutout: cutout(900, 100) })).toBe(false);
-    expect(isCurled({ bodyShape: 'FUSIFORM', cutout: cutout(400, 300) })).toBe(false);
+  it('does not measure a curled or partly measured animal by its picture', () => {
+    expect(fitsPicture(animal(400, 300))).toBe(true);
+    expect(fitsPicture(animal(900, 100, { bodyShape: 'EEL_LIKE' }))).toBe(true);
+    expect(fitsPicture(animal(400, 300, { bodyShape: 'EEL_LIKE' }))).toBe(false);
+    expect(fitsPicture(animal(400, 300, { family: { name: 'Boidae' } }))).toBe(false); // Titanoboa
+    expect(fitsPicture(animal(400, 300, { lengthType: 'CW' }))).toBe(false); // a spider crab, measured without its legs
   });
 
   it('places depths between the surface and the deepest trench', () => {

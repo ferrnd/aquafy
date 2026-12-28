@@ -252,6 +252,7 @@
       "sizeCOMMON": "Common length: {length}",
       "sizeMATURITY": "Adult from {length}",
       "record": "Largest on record: {length}",
+      "ruler": "The line shows the measure alone. At this scale the photo would give a wrong idea of the size.",
       "onlyRecord": "Drawn at the largest size on record, {length}, the only one known. Most are smaller.",
       "lowEstimate": "Lowest estimate: {length}",
       "highEstimate": "Highest estimate: {length}",

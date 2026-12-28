@@ -1,7 +1,7 @@
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { FishCard as Fish } from '@/lib/client-api';
-import { describeSize, formatLength, isCurled, pictureKind, scaleBar, widthPerLength } from '@/lib/measure';
+import { describeSize, fitsPicture, formatLength, pictureKind, scaleBar, widthPerLength } from '@/lib/measure';
 import { commonName } from '@/lib/names';
 import { FavoriteButton } from './favorite-button';
 import { FishArt, tintOf } from './fish-art';
@@ -16,7 +16,7 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
   const format = useFormatter().number;
   const name = commonName(fish, locale);
   const ratio = (fish.cutout?.width ?? 0) / (fish.cutout?.height ?? 1);
-  const bar = fish.typicalLength && ratio && !isCurled(fish) ? scaleBar(fish.typicalLength.cm) : null;
+  const bar = fish.typicalLength && ratio && fitsPicture(fish) ? scaleBar(fish.typicalLength.cm) : null;
   const picture = pictureKind(fish);
 
   return (
@@ -45,7 +45,7 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
           {bar && (
             <div className="absolute -bottom-6.5 -left-2 text-[0.8rem] leading-none" aria-hidden="true">
               {/* The picture fills the frame in one direction, so its size follows from the frame. */}
-              <div className="mb-1 h-1.5 border-x border-b border-current" style={{ width: `calc(min(100cqw, 100cqh * ${ratio}) * ${bar.share / widthPerLength(fish.cutout)})` }} />
+              <div className="mb-1 h-1.5 border-x border-b border-current" style={{ width: `calc(min(100cqw, 100cqh * ${ratio}) * ${bar.share / widthPerLength(fish)})` }} />
               {formatLength(bar.cm, format)}
             </div>
           )}
