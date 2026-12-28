@@ -54,20 +54,18 @@ export class FishService {
     if (!terms.length) return [];
     const q = cleanQuery(query);
     const start = terms.join(' ');
+    const find = (where: Prisma.Sql, order: Prisma.Sql) => this.prisma.$queryRaw<{ id: number }[]>`
+      SELECT id FROM "FishSpecies" WHERE ${where} ORDER BY ${order}, id LIMIT ${limit}`;
+    const names = Prisma.sql`('| ' || replace("searchText", '-', ' ') || ' |')`;
+    // The trigram index serves either search, but neither of them once they are joined with OR.
+    let rows = await find(
+      Prisma.join(terms.map((word) => Prisma.sql`"searchText" LIKE ${`%${word}%`}`), ' AND '),
+      Prisma.sql`${names} LIKE ${`%| ${q} |%`} DESC, ${names} LIKE ${`%| ${start}%`} DESC, ${names} LIKE ${`% ${q} %`} DESC, popularity DESC`,
+    );
     // Every name is close to one or two letters.
-    const spelling = q.length > 2 ? Prisma.sql`OR ${q} <% "searchText"` : Prisma.empty;
-    const words = terms.map((word) => `%${word}%`);
-    const rows = await this.prisma.$queryRaw<{ id: number }[]>`
-      SELECT id
-      FROM "FishSpecies"
-      WHERE "searchText" LIKE ALL (${words}) ${spelling}
-      ORDER BY
-        ('| ' || replace("searchText", '-', ' ') || ' |') LIKE ${`%| ${q} |%`} DESC,
-        ('| ' || replace("searchText", '-', ' ')) LIKE ${`%| ${start}%`} DESC,
-        "searchText" LIKE ALL (${words}) DESC,
-        word_similarity(${q}, "searchText") + popularity / 400.0 DESC,
-        id
-      LIMIT ${limit}`;
+    if (!rows.length && q.length > 2) {
+      rows = await find(Prisma.sql`${q} <% "searchText"`, Prisma.sql`word_similarity(${q}, "searchText") + popularity / 400.0 DESC`);
+    }
     return this.cards(rows.map((row) => row.id));
   }
 
