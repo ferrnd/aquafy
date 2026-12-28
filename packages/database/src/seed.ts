@@ -29,6 +29,7 @@ const SHARED_TABLES: [table: string, key: string[]][] = [
   ['GlossaryTranslation', ['termId', 'locale']],
   ['Reference', ['id']],
   ['FishSpecies', ['id']],
+  ['Legend', ['id']],
 ];
 
 const SPECIES_TABLES = [
@@ -100,6 +101,8 @@ export async function seed(connectionString: string) {
        OR "preyId" IN (SELECT "id" FROM "staging_FishSpecies")`,
     );
     await copy(client, 'FeedingInteraction', 'FeedingInteraction');
+    await client.query('DELETE FROM "LegendSpecies"');
+    await copy(client, 'LegendSpecies', 'LegendSpecies');
     await client.query('COMMIT');
     await client.query('ANALYZE');
     const { rows } = await client.query<{ species: string; images: string }>(

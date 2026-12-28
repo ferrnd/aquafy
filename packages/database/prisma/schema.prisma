@@ -24,6 +24,21 @@ enum Continent {
   SOUTH_AMERICA
 }
 
+/// The groups people look for. Every species of FishBase is a FISH.
+enum AnimalGroup {
+  FISH
+  MAMMAL
+  REPTILE
+  AMPHIBIAN
+  BIRD
+  JELLYFISH
+  CORAL
+  MOLLUSC
+  CRUSTACEAN
+  ECHINODERM
+  OTHER
+}
+
 enum BodyShape {
   FUSIFORM
   ELONGATED
@@ -240,6 +255,7 @@ enum TextProvenance {
   EDITORIAL
   WIKIPEDIA
   FISHBASE
+  SEALIFEBASE
   MACHINE_TRANSLATION
 }
 
@@ -339,9 +355,11 @@ model Family {
 
 // ------------------------------------------------------------------- species
 
+/// Every aquatic animal of the catalogue. Most of them are fishes.
 model FishSpecies {
-  /// Equal to the FishBase SpecCode for imported species, which makes imports
-  /// idempotent. Species created through the API start at 10,000,000.
+  /// Equal to the FishBase SpecCode for fishes, which makes imports idempotent.
+  /// Species of SeaLifeBase are their SpecCode plus 5,000,000, prehistoric ones
+  /// start at 9,000,000 and those created through the API at 10,000,000.
   id             Int     @id @default(autoincrement())
   slug           String  @unique
   scientificName String  @unique
@@ -354,6 +372,11 @@ model FishSpecies {
 
   nameEn String?
   namePt String?
+
+  group       AnimalGroup @default(FISH)
+  /// Prehistoric species only: first and last fossils, in millions of years ago.
+  livedFromMa Float?
+  livedToMa   Float?
 
   bodyShape         BodyShape?
   maxLengthCm       Float?
@@ -426,12 +449,14 @@ model FishSpecies {
   prices       PriceEstimate[]
   images       SpeciesImage[]
   references   SpeciesReference[]
+  legends      LegendSpecies[]
 
   @@index([familyId])
   @@index([popularity(sort: Desc), id])
   @@index([maxLengthCm])
   @@index([createdAt])
   @@index([genus])
+  @@index([group])
   @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin, map: "FishSpecies_searchText_trgm_idx")
 }
 
@@ -738,9 +763,56 @@ model SpeciesImage {
   lifeStage   LifeStage?
   /// Main color of a cutout, as #rrggbb. Null for photos.
   color       String?
+  /// A drawing, such as the reconstruction of a prehistoric animal.
+  isDrawing   Boolean     @default(false)
 
   @@unique([speciesId, url])
   @@index([speciesId, kind, position])
+}
+
+// ------------------------------------------------------------------- legends
+
+/// A creature of folklore. Never a species, and never listed among them.
+model Legend {
+  id              Int             @id
+  slug            String          @unique
+  nameEn          String
+  namePt          String
+  /// Other names people search for, in any language.
+  aliases         String[]
+  placeEn         String
+  placePt         String
+  /// Null for legends of the open sea.
+  continent       Continent?
+  leadEn          String
+  leadPt          String
+  storyEn         String
+  storyPt         String
+  /// What may have started the legend.
+  originEn        String
+  originPt        String
+  sources         String[]
+  imageUrl        String?
+  imageWidth      Int?
+  imageHeight     Int?
+  imageTitleEn    String?
+  imageTitlePt    String?
+  imageAuthor     String?
+  imageLicense    String?
+  imageLicenseUrl String?
+  imageSourceUrl  String?
+  species         LegendSpecies[]
+}
+
+/// Real animals behind a legend.
+model LegendSpecies {
+  legendId  Int
+  legend    Legend      @relation(fields: [legendId], references: [id], onDelete: Cascade)
+  speciesId Int
+  species   FishSpecies @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+
+  @@id([legendId, speciesId])
+  @@index([speciesId])
 }
 
 // ------------------------------------------------------------------- sources
