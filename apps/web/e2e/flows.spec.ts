@@ -30,6 +30,16 @@ test('search finds a species by a Portuguese name and changing the language keep
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/neon tetra/i);
 });
 
+test('a search typed before the page finishes loading still gets suggestions', async ({ page }) => {
+  await page.route('**/_next/static/**/*.js', async (route) => {
+    await new Promise((done) => setTimeout(done, 1000));
+    await route.continue();
+  });
+  await page.goto('/en', { waitUntil: 'commit' });
+  await page.getByRole('banner').getByRole('combobox').fill('arapaima');
+  await expect(page.getByRole('option').first()).toBeVisible({ timeout: 10_000 });
+});
+
 test('filters combine, stay in the address and can be removed', async ({ page }) => {
   await page.goto('/en/fish');
   const count = async () => Number((await page.getByText(/^[\d,]+ species$/).first().innerText()).replace(/\D/g, ''));
@@ -146,4 +156,31 @@ test('search engines get sitemaps, structured data and a canonical address', asy
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/en\/fish\/paracheirodon-innesi$/);
   const data = JSON.parse(await page.locator('script[type="application/ld+json"]').first().innerText());
   expect(JSON.stringify(data)).toContain('Paracheirodon innesi');
+});
+
+test('the chosen theme stays after a reload and a change of language', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/en/about');
+  const root = page.locator('html');
+  const toggle = page.getByRole('button', { name: 'Dark mode' });
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await toggle.click();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('banner').getByRole('link', { name: 'Português' }).click();
+  await expect(root).toHaveAttribute('lang', 'pt-BR');
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+});
+
+test('a fish is drawn at its common length next to a person', async ({ page }) => {
+  await page.goto('/en/fish/arapaima-gigas');
+  const scene = page.locator('#body figure').first();
+  await scene.scrollIntoViewIfNeeded();
+  const person = (await scene.locator('svg').boundingBox())!;
+  const fish = (await scene.locator('img').boundingBox())!;
+  // 2 m of arapaima, not the record of 4.5 m, against 1.75 m of person.
+  expect(fish.width / person.height).toBeCloseTo(200 / 175, 1);
+  await expect(page.locator('#body')).toContainText('Largest on record: 4.5 m');
 });
