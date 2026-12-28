@@ -5704,7 +5704,31 @@
           },
           "maxLengthCm": {
             "nullable": true,
+            "description": "Largest individual on record",
             "type": "number"
+          },
+          "typicalLength": {
+            "nullable": true,
+            "description": "Size to draw the species at: the common length, or the length at maturity when that is larger or the only one known. MAXIMUM means that only the record is known",
+            "type": "object",
+            "properties": {
+              "cm": {
+                "type": "number"
+              },
+              "basis": {
+                "type": "string",
+                "enum": [
+                  "COMMON",
+                  "MATURITY",
+                  "MAXIMUM"
+                ]
+              }
+            },
+            "required": [
+              "cm",
+              "basis"
+            ],
+            "additionalProperties": false
           },
           "lengthType": {
             "nullable": true,
@@ -5766,6 +5790,7 @@
           "climate",
           "zone",
           "maxLengthCm",
+          "typicalLength",
           "lengthType",
           "iucn",
           "suitability",
@@ -5831,6 +5856,11 @@
               "ADULT",
               "JUVENILE"
             ]
+          },
+          "color": {
+            "nullable": true,
+            "description": "Main color of a cutout, as #rrggbb. Null for photos",
+            "type": "string"
           }
         },
         "required": [
@@ -5846,7 +5876,8 @@
           "latitude",
           "longitude",
           "takenAt",
-          "lifeStage"
+          "lifeStage",
+          "color"
         ],
         "additionalProperties": false
       },
@@ -6076,7 +6107,31 @@
           },
           "maxLengthCm": {
             "nullable": true,
+            "description": "Largest individual on record",
             "type": "number"
+          },
+          "typicalLength": {
+            "nullable": true,
+            "description": "Size to draw the species at: the common length, or the length at maturity when that is larger or the only one known. MAXIMUM means that only the record is known",
+            "type": "object",
+            "properties": {
+              "cm": {
+                "type": "number"
+              },
+              "basis": {
+                "type": "string",
+                "enum": [
+                  "COMMON",
+                  "MATURITY",
+                  "MAXIMUM"
+                ]
+              }
+            },
+            "required": [
+              "cm",
+              "basis"
+            ],
+            "additionalProperties": false
           },
           "lengthType": {
             "nullable": true,
@@ -7250,6 +7305,7 @@
           "climate",
           "zone",
           "maxLengthCm",
+          "typicalLength",
           "lengthType",
           "iucn",
           "suitability",

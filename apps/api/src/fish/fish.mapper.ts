@@ -14,6 +14,8 @@ export const CARD = {
   climate: true,
   zone: true,
   maxLengthCm: true,
+  commonLengthCm: true,
+  reproduction: { select: { maturityLengthCm: true } },
   lengthType: true,
   family: { select: { name: true, nameEn: true, namePt: true } },
   conservation: { select: { category: true } },
@@ -52,6 +54,20 @@ export function toImage(row: SpeciesImage) {
   return { ...image, takenAt: day(takenAt) };
 }
 
+/**
+ * Records are often twice the size of the fishes people meet, so drawings use
+ * the common length. Some of those come from samples of young fishes: an adult
+ * is at least as long as the species is at maturity.
+ */
+export function typicalLength(max: number | null, common: number | null, maturity: number | null): FishCard['typicalLength'] {
+  const known = [
+    { cm: common, basis: 'COMMON' as const },
+    { cm: maturity, basis: 'MATURITY' as const },
+  ].flatMap(({ cm, basis }) => (cm && (!max || cm <= max) ? [{ cm, basis }] : []));
+  if (known.length) return known.reduce((largest, item) => (item.cm > largest.cm ? item : largest));
+  return max ? { cm: max, basis: 'MAXIMUM' } : null;
+}
+
 export function toCard(row: CardRow): FishCard {
   const cutout = row.images[0];
   return {
@@ -70,6 +86,7 @@ export function toCard(row: CardRow): FishCard {
     climate: row.climate,
     zone: row.zone,
     maxLengthCm: row.maxLengthCm,
+    typicalLength: typicalLength(row.maxLengthCm, row.commonLengthCm, row.reproduction?.maturityLengthCm ?? null),
     lengthType: row.lengthType,
     iucn: row.conservation?.category ?? 'NE',
     suitability: row.aquarium?.suitability ?? null,

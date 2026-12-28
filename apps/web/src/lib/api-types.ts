@@ -511,7 +511,14 @@ export interface components {
             climate: "TROPICAL" | "SUBTROPICAL" | "TEMPERATE" | "BOREAL" | "POLAR" | "DEEP_WATER" | "HIGH_ALTITUDE" | null;
             /** @enum {string|null} */
             zone: "PELAGIC" | "PELAGIC_NERITIC" | "PELAGIC_OCEANIC" | "BENTHOPELAGIC" | "DEMERSAL" | "REEF_ASSOCIATED" | "BATHYPELAGIC" | "BATHYDEMERSAL" | null;
+            /** @description Largest individual on record */
             maxLengthCm: number | null;
+            /** @description Size to draw the species at: the common length, or the length at maturity when that is larger or the only one known. MAXIMUM means that only the record is known */
+            typicalLength: {
+                cm: number;
+                /** @enum {string} */
+                basis: "COMMON" | "MATURITY" | "MAXIMUM";
+            } | null;
             lengthType: string | null;
             /** @enum {string} */
             iucn: "EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE";
@@ -537,6 +544,8 @@ export interface components {
             takenAt: string | null;
             /** @enum {string|null} */
             lifeStage: "ADULT" | "JUVENILE" | null;
+            /** @description Main color of a cutout, as #rrggbb. Null for photos */
+            color: string | null;
         };
         PageMeta: {
             page: number;
@@ -585,7 +594,14 @@ export interface components {
             climate: "TROPICAL" | "SUBTROPICAL" | "TEMPERATE" | "BOREAL" | "POLAR" | "DEEP_WATER" | "HIGH_ALTITUDE" | null;
             /** @enum {string|null} */
             zone: "PELAGIC" | "PELAGIC_NERITIC" | "PELAGIC_OCEANIC" | "BENTHOPELAGIC" | "DEMERSAL" | "REEF_ASSOCIATED" | "BATHYPELAGIC" | "BATHYDEMERSAL" | null;
+            /** @description Largest individual on record */
             maxLengthCm: number | null;
+            /** @description Size to draw the species at: the common length, or the length at maturity when that is larger or the only one known. MAXIMUM means that only the record is known */
+            typicalLength: {
+                cm: number;
+                /** @enum {string} */
+                basis: "COMMON" | "MATURITY" | "MAXIMUM";
+            } | null;
             lengthType: string | null;
             /** @enum {string} */
             iucn: "EX" | "EW" | "CR" | "EN" | "VU" | "NT" | "LC" | "DD" | "NE";

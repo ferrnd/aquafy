@@ -113,6 +113,7 @@ export const image = z
     longitude: nullable,
     takenAt: z.string().nullable(),
     lifeStage: z.enum(LifeStage).nullable(),
+    color: z.string().nullable().describe('Main color of a cutout, as #rrggbb. Null for photos'),
   })
   .meta({ id: 'Image' });
 
@@ -130,7 +131,11 @@ export const fishCard = z
     bodyShape: z.enum(BodyShape).nullable(),
     climate: z.enum(Climate).nullable(),
     zone: z.enum(WaterZone).nullable(),
-    maxLengthCm: nullable,
+    maxLengthCm: nullable.describe('Largest individual on record'),
+    typicalLength: z
+      .object({ cm: z.number(), basis: z.enum(['COMMON', 'MATURITY', 'MAXIMUM']) })
+      .nullable()
+      .describe('Size to draw the species at: the common length, or the length at maturity when that is larger or the only one known. MAXIMUM means that only the record is known'),
     lengthType: z.string().nullable(),
     iucn: z.enum(IucnCategory),
     suitability: z.enum(AquariumSuitability).nullable(),
