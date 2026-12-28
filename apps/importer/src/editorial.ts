@@ -102,6 +102,8 @@ export const editorialSpecies = () =>
 export const seaLife = () => readJson<Record<string, string[]>>('sea-life.json');
 export const extinctSpecies = () => readJson<ExtinctSpecies[]>('extinct.json');
 export const artwork = () => readJson<Artwork[]>('artwork.json');
+/** Species whose length in the source is ten times too big, or a tenth of the real one, as millimetres typed as centimetres. */
+export const wrongLengths = () => readJson<string[]>('wrong-lengths.json');
 export const legends = () => readJson<EditorialLegend[]>('legends.json');
 export const familyNames = () => readJson<Record<string, string>>('family-names.json');
 export const portugueseNames = () => readJson<Record<string, string>>('portuguese-names.json');

@@ -183,12 +183,14 @@ export async function build() {
   const translations = editorial.translations();
   const cutouts = Map.groupBy(editorial.cutouts(), (cutout) => cutout.scientificName);
   const prices = editorial.prices();
+  const wrongLengths = new Set(editorial.wrongLengths());
   const groupOf = new Map(Object.entries(editorial.seaLife()).flatMap(([group, names]) => names.map((name) => [name, group])));
   for (const name of [
     ...Object.keys(portugueseNames),
     ...profiles.keys(),
     ...cutouts.keys(),
     ...prices.map((price) => price.scientificName),
+    ...wrongLengths,
   ]) {
     if (!idByName.has(name)) throw new Error(`Editorial data names an unknown species: ${name}`);
   }
@@ -290,15 +292,16 @@ export async function build() {
     }
 
     // ----------------------------------------------------------- body, water
+    const wrongLength = wrongLengths.has(scientificName);
     const lengths = [
-      [positive(row.Length), text(row.LTypeMaxM)],
-      [positive(row.LengthFemale), text(row.LTypeMaxF)],
+      [wrongLength ? null : positive(row.Length), text(row.LTypeMaxM)],
+      [wrongLength ? null : positive(row.LengthFemale), text(row.LTypeMaxF)],
     ] as const;
     const [longest, longestType] = (lengths[1][0] ?? 0) > (lengths[0][0] ?? 0) ? lengths[1] : lengths[0];
     const maxLengthCm = profile?.size?.maxLengthCm ?? longest;
     const lengthType = profile?.size?.lengthType ?? longestType;
     // SeaLifeBase gives the leatherback turtle a usual length of 9 km.
-    const common = positive(row.CommonLength);
+    const common = wrongLength ? null : positive(row.CommonLength);
     const commonLengthCm = common && maxLengthCm && common > maxLengthCm ? null : common;
     const saltwater = Boolean(row.Saltwater);
     const zone = vocabulary.waterZone(row.DemersPelag);
