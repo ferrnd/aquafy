@@ -11,9 +11,9 @@ Aquafy covers the fishes of the world and the best known whales, dolphins, turtl
 
 | Catalogue | Species page |
 | --- | --- |
-| ![Catalogue with combined filters](docs/images/catalogue.jpg) | ![Page of the arapaima](docs/images/species.jpg) |
+| ![Catalogue filtered to mammals of salt water](docs/images/catalogue.jpg) | ![Page of the orca](docs/images/species.jpg) |
 
-![Four species drawn to the same scale](docs/images/compare.jpg)
+![Blue whale, megalodon, orca and great white shark drawn to the same scale](docs/images/compare.jpg)
 
 ## Features
 
