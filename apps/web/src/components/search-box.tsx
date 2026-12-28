@@ -13,8 +13,7 @@ type State = { status: 'idle' | 'loading' | 'failed' } | { status: 'done'; query
 
 /**
  * Combobox with species suggestions. Without onPick it is the site search, which
- * also finds legends:
- * a suggestion opens its page and Enter opens the full results.
+ * also finds legends: a suggestion opens its page and Enter opens the full results.
  */
 export function SearchBox({
   id,
@@ -105,7 +104,8 @@ export function SearchBox({
       onSubmit={(event) => {
         event.preventDefault();
         if (active >= 0) pick(active);
-        else if (onPick && fish[0]) pick(0);
+        // Not the first answer to what was typed a moment before.
+        else if (onPick && fish[0] && state.status === 'done' && state.query === query) pick(0);
         else if (!onPick && query) pick(-1);
       }}
       onBlur={(event) => event.currentTarget.contains(event.relatedTarget) || setOpen(false)}
