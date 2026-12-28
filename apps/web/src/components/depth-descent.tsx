@@ -33,11 +33,16 @@ export async function DepthDescent({ locale }: { locale: AppLocale }) {
         <div className="column relative mt-10 h-[92rem] md:h-[88rem]">
           <p aria-hidden="true" className="depth-meter title sticky top-1/2 z-1 ml-auto w-fit -translate-y-1/2 rounded-full bg-signal px-5 py-2 text-xl text-carbon tabular-nums" />
           <div aria-hidden="true">
-            {DEPTH_STOPS.slice(1).map((stop) => (
-              <span key={stop} className="absolute inset-x-0 border-t border-white/25 text-sm" style={{ top: `${depthPosition(stop) * 100}%` }}>
-                {formatDepth(stop, format.number)}
-              </span>
-            ))}
+            {DEPTH_STOPS.slice(1).map((stop) => {
+              const distance = fishes.map((fish) => Math.abs(depthPosition(fish.depthM.max!) - depthPosition(stop)));
+              // On a phone the mark stays short, on the side away from the closest name.
+              const nearLeft = distance.indexOf(Math.min(...distance)) % 2 === 0;
+              return (
+                <span key={stop} className={`absolute w-14 border-t border-white/25 text-sm md:inset-x-0 md:w-auto md:text-left ${nearLeft ? 'right-0 text-right' : 'left-0'}`} style={{ top: `${depthPosition(stop) * 100}%` }}>
+                  {formatDepth(stop, format.number)}
+                </span>
+              );
+            })}
           </div>
           <ol>
             {fishes.map((fish, index) => (

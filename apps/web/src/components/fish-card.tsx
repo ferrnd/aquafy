@@ -74,19 +74,22 @@ export function FishCard({ fish, priority = false, heading: Heading = 'h3' }: { 
   );
 }
 
+/** A grid of cards. As a shelf, phones get one row to swipe instead of a long column. */
 export function FishGrid({
   fish,
   priority = 0,
   heading,
   columns = 'xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4',
+  shelf = false,
 }: {
   fish: Fish[];
   priority?: number;
   heading?: 'h2' | 'h3' | 'h4';
   columns?: string;
+  shelf?: boolean;
 }) {
   return (
-    <ul className={`grid gap-x-5 gap-y-10 ${columns}`}>
+    <ul className={`grid gap-x-5 gap-y-10 ${columns} ${shelf ? 'shelf' : ''}`}>
       {fish.map((item, index) => (
         <li key={item.id} className="rise">
           <FishCard fish={item} priority={index < priority} heading={heading} />

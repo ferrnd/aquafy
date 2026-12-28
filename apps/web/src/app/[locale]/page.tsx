@@ -117,7 +117,7 @@ export default async function HomePage({ params }: Props) {
 
       <section className="wrap pb-16 md:pb-24">
         <SectionHeading title={t('featured')} text={t('featuredText')} action={<Link href="/species" className="button-quiet">{t('seeAll')}</Link>} />
-        <FishGrid fish={featured} />
+        <FishGrid fish={featured} shelf />
       </section>
 
       <section className="wrap pb-16 md:pb-24">
@@ -147,12 +147,12 @@ export default async function HomePage({ params }: Props) {
           text={t('extinctText', { count: totals.prehistoric })}
           action={<Link href="/species?extinct=true" className="button-quiet">{t('extinctLink')}</Link>}
         />
-        <FishGrid fish={prehistoric} />
+        <FishGrid fish={prehistoric} shelf />
       </section>
 
       <section className="wrap pb-16 md:pb-24">
         <SectionHeading title={t('legends')} text={t('legendsText')} action={<Link href="/legends" className="button-quiet">{t('legendsLink')}</Link>} />
-        <LegendGrid legends={HOME_LEGENDS.flatMap((slug) => legends.filter((legend) => legend.slug === slug))} />
+        <LegendGrid legends={HOME_LEGENDS.flatMap((slug) => legends.filter((legend) => legend.slug === slug))} shelf />
       </section>
 
       <section className="wrap pb-16 md:pb-24">
@@ -173,7 +173,7 @@ export default async function HomePage({ params }: Props) {
 
       <section className="wrap pb-16 md:pb-24">
         <SectionHeading title={t('habitats')} action={<Link href="/habitats" className="button-quiet">{t('allHabitats')}</Link>} />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="shelf grid gap-4 xs:grid-cols-2 lg:grid-cols-4">
           {HOME_HABITATS.flatMap((slug) => habitats.filter((habitat) => habitat.slug === slug)).map((habitat, index) => (
             <li key={habitat.slug} className={`rise ${index === 0 || index === 5 ? 'lg:col-span-2' : ''}`}>
               <HabitatTile habitat={habitat} />
@@ -190,7 +190,7 @@ export default async function HomePage({ params }: Props) {
           text={t('brazilText', { count: totals.brazilian, endemic: totals.brazilianEndemic })}
           action={<Link href="/species?country=BR&native=true" className="button-quiet">{t('brazilLink')}</Link>}
         />
-        <FishGrid fish={brazilian} />
+        <FishGrid fish={brazilian} shelf />
       </section>
 
       <section className="wrap pb-16 md:pb-24">
@@ -200,7 +200,7 @@ export default async function HomePage({ params }: Props) {
           action={<Link href="/conservation" className="button-quiet">{t('conservationLink')}</Link>}
         />
         <h3 className="mb-6 text-2xl">{t('threatened')}</h3>
-        <FishGrid fish={threatened} heading="h4" />
+        <FishGrid fish={threatened} heading="h4" shelf />
       </section>
 
       <section className="wrap grid grid-cols-1 gap-4 pb-16 md:pb-24 lg:grid-cols-2">

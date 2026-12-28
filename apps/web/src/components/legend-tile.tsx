@@ -5,11 +5,11 @@ import { language } from '@/lib/names';
 import { Photo } from './photo';
 
 /** Historical artwork with the name over it. Folklore never uses the plates of the real species. */
-export function LegendGrid({ legends, heading: Heading = 'h3' }: { legends: Legend[]; heading?: 'h2' | 'h3' }) {
+export function LegendGrid({ legends, heading: Heading = 'h3', shelf = false }: { legends: Legend[]; heading?: 'h2' | 'h3'; shelf?: boolean }) {
   const t = useTranslations('legends');
   const lang = language(useLocale());
   return (
-    <ul className="grid gap-4 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <ul className={`grid gap-4 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${shelf ? 'shelf' : ''}`}>
       {legends.map((legend) => (
         <li key={legend.slug} className="rise">
           <article className="on-dark panel group relative isolate flex h-full min-h-80 flex-col justify-end overflow-hidden bg-night p-5 text-ink sm:min-h-104 sm:p-6">
