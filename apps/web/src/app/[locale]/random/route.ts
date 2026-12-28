@@ -5,5 +5,5 @@ import { data, type FishCard } from '@/lib/api';
 export async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const fish = await data<FishCard>('/fish/random?withPhotos=true', { noStore: true });
-  redirect(`/${locale}/fish/${fish.slug}`);
+  redirect(`/${locale}/species/${fish.slug}`);
 }

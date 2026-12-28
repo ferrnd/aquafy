@@ -415,6 +415,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/legends": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Creatures of folklore, which are never listed among the species */
+        get: operations["LegendsController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/legends/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One legend, its possible origin and the animals behind it */
+        get: operations["LegendsController_read_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/quiz": {
         parameters: {
             query?: never;
@@ -504,6 +538,13 @@ export interface components {
                     pt: string | null;
                 };
             };
+            /** @enum {string} */
+            group: "FISH" | "MAMMAL" | "REPTILE" | "AMPHIBIAN" | "BIRD" | "JELLYFISH" | "CORAL" | "MOLLUSC" | "CRUSTACEAN" | "ECHINODERM" | "OTHER";
+            /** @description Prehistoric species only: first and last fossils, in millions of years ago */
+            lived: {
+                fromMa: number;
+                toMa: number;
+            } | null;
             waters: ("FRESH" | "BRACKISH" | "SALT")[];
             /** @enum {string|null} */
             bodyShape: "FUSIFORM" | "ELONGATED" | "EEL_LIKE" | "SHORT_DEEP" | "OTHER" | null;
@@ -526,8 +567,10 @@ export interface components {
             suitability: "SUITABLE" | "EXPERT_ONLY" | "PUBLIC_AQUARIUM" | "UNSUITABLE" | null;
             /** @enum {string|null} */
             difficulty: "EASY" | "MODERATE" | "HARD" | "EXPERT" | null;
-            /** @description Transparent photo of the fish. Null when no reliable one exists */
+            /** @description Transparent picture of the animal: a photo, or a reconstruction of a prehistoric species. Null when no reliable one exists */
             cutout: components["schemas"]["Image"] | null;
+            /** @description Best photo of a species without a cutout */
+            photo: components["schemas"]["Image"] | null;
         };
         Image: {
             url: string;
@@ -546,6 +589,8 @@ export interface components {
             lifeStage: "ADULT" | "JUVENILE" | null;
             /** @description Main color of a cutout, as #rrggbb. Null for photos */
             color: string | null;
+            /** @description True for drawings, such as the reconstruction of a prehistoric animal */
+            isDrawing: boolean;
         };
         PageMeta: {
             page: number;
@@ -587,6 +632,13 @@ export interface components {
                     pt: string | null;
                 };
             };
+            /** @enum {string} */
+            group: "FISH" | "MAMMAL" | "REPTILE" | "AMPHIBIAN" | "BIRD" | "JELLYFISH" | "CORAL" | "MOLLUSC" | "CRUSTACEAN" | "ECHINODERM" | "OTHER";
+            /** @description Prehistoric species only: first and last fossils, in millions of years ago */
+            lived: {
+                fromMa: number;
+                toMa: number;
+            } | null;
             waters: ("FRESH" | "BRACKISH" | "SALT")[];
             /** @enum {string|null} */
             bodyShape: "FUSIFORM" | "ELONGATED" | "EEL_LIKE" | "SHORT_DEEP" | "OTHER" | null;
@@ -609,8 +661,10 @@ export interface components {
             suitability: "SUITABLE" | "EXPERT_ONLY" | "PUBLIC_AQUARIUM" | "UNSUITABLE" | null;
             /** @enum {string|null} */
             difficulty: "EASY" | "MODERATE" | "HARD" | "EXPERT" | null;
-            /** @description Transparent photo of the fish. Null when no reliable one exists */
+            /** @description Transparent picture of the animal: a photo, or a reconstruction of a prehistoric species. Null when no reliable one exists */
             cutout: components["schemas"]["Image"] | null;
+            /** @description Best photo of a species without a cutout */
+            photo: components["schemas"]["Image"] | null;
             authorship: string | null;
             taxonomy: {
                 class: string;
@@ -677,10 +731,18 @@ export interface components {
                  */
                 locale: "en" | "pt";
                 /** @enum {string} */
-                provenance: "EDITORIAL" | "WIKIPEDIA" | "FISHBASE" | "MACHINE_TRANSLATION";
+                provenance: "EDITORIAL" | "WIKIPEDIA" | "FISHBASE" | "SEALIFEBASE" | "MACHINE_TRANSLATION";
                 body: string;
                 sourceUrl: string | null;
                 license: string | null;
+                /** @description The text that a machine translation was made from */
+                original: {
+                    /** @enum {string} */
+                    provenance: "EDITORIAL" | "WIKIPEDIA" | "FISHBASE" | "SEALIFEBASE" | "MACHINE_TRANSLATION";
+                    /** @enum {string} */
+                    locale: "en" | "pt";
+                    body: string;
+                } | null;
             }[];
             habitats: {
                 slug: string;
@@ -757,7 +819,7 @@ export interface components {
             };
             aquarium: {
                 /** @enum {string} */
-                provenance: "EDITORIAL" | "WIKIPEDIA" | "FISHBASE" | "MACHINE_TRANSLATION";
+                provenance: "EDITORIAL" | "WIKIPEDIA" | "FISHBASE" | "SEALIFEBASE" | "MACHINE_TRANSLATION";
                 /** @enum {string|null} */
                 trade: "HIGHLY_COMMERCIAL" | "COMMERCIAL" | "PUBLIC_AQUARIUM" | "POTENTIAL" | null;
                 /** @enum {string|null} */
@@ -801,6 +863,14 @@ export interface components {
                 /** @enum {string|null} */
                 breedingDifficulty: "EASY" | "MODERATE" | "HARD" | "EXPERT" | null;
             } | null;
+            /** @description Legends this animal may have inspired */
+            legends: {
+                slug: string;
+                names: {
+                    en: string;
+                    pt: string;
+                };
+            }[];
             prices: components["schemas"]["Price"][];
             /** @description Legal and safety warnings that apply to keeping or trading the species */
             notices: ("CITES" | "THREATENED" | "INVASIVE" | "DANGEROUS")[];
@@ -823,6 +893,7 @@ export interface components {
             };
             externalIds: {
                 fishbase: number | null;
+                sealifebase: number | null;
                 gbif: number | null;
                 inaturalist: number | null;
                 worms: number | null;
@@ -920,6 +991,62 @@ export interface components {
             name: string;
             definition: string;
         };
+        Legend: {
+            slug: string;
+            names: {
+                en: string | null;
+                pt: string | null;
+            };
+            place: string;
+            /**
+             * @description Null for legends of the open sea
+             * @enum {string|null}
+             */
+            continent: "AFRICA" | "ANTARCTICA" | "ASIA" | "EUROPE" | "NORTH_AMERICA" | "OCEANIA" | "SOUTH_AMERICA" | null;
+            lead: string;
+            /** @description Artwork about the legend, or a photo of the animal or object that its title names */
+            image: {
+                url: string;
+                width: number;
+                height: number;
+                title: string;
+                author: string;
+                license: string;
+                licenseUrl: string | null;
+                sourceUrl: string;
+            } | null;
+        };
+        LegendDetail: {
+            slug: string;
+            names: {
+                en: string | null;
+                pt: string | null;
+            };
+            place: string;
+            /**
+             * @description Null for legends of the open sea
+             * @enum {string|null}
+             */
+            continent: "AFRICA" | "ANTARCTICA" | "ASIA" | "EUROPE" | "NORTH_AMERICA" | "OCEANIA" | "SOUTH_AMERICA" | null;
+            lead: string;
+            /** @description Artwork about the legend, or a photo of the animal or object that its title names */
+            image: {
+                url: string;
+                width: number;
+                height: number;
+                title: string;
+                author: string;
+                license: string;
+                licenseUrl: string | null;
+                sourceUrl: string;
+            } | null;
+            story: string;
+            /** @description What may have started the legend */
+            origin: string;
+            sources: string[];
+            /** @description Real animals behind the legend */
+            animals: components["schemas"]["FishCard"][];
+        };
         QuizQuestion: {
             /** @enum {string} */
             kind: "PHOTO" | "WATER" | "IUCN" | "FAMILY" | "LARGEST";
@@ -941,12 +1068,18 @@ export interface components {
                 countries: number;
                 photos: number;
                 speciesWithPhotos: number;
+                prehistoric: number;
                 cutouts: number;
                 threatened: number;
                 references: number;
                 brazilian: number;
                 brazilianEndemic: number;
             };
+            /** @description Species by kind of animal */
+            groups: {
+                key: string;
+                count: number;
+            }[];
             /** @description A species may live in more than one type of water */
             water: {
                 key: string;
@@ -1021,6 +1154,10 @@ export interface operations {
                 q?: string;
                 /** @description Only these species, up to 50 */
                 ids?: number[];
+                /** @description Fishes, mammals, jellyfishes and so on */
+                group?: ("FISH" | "MAMMAL" | "REPTILE" | "AMPHIBIAN" | "BIRD" | "JELLYFISH" | "CORAL" | "MOLLUSC" | "CRUSTACEAN" | "ECHINODERM" | "OTHER")[];
+                /** @description Only species that no longer exist, or no longer in the wild */
+                extinct?: "true" | "false";
                 water?: ("FRESH" | "BRACKISH" | "SALT")[];
                 /** @description Family names, such as cichlidae */
                 family?: string[];
@@ -1246,6 +1383,10 @@ export interface operations {
                 q?: string;
                 /** @description Only these species, up to 50 */
                 ids?: number[];
+                /** @description Fishes, mammals, jellyfishes and so on */
+                group?: ("FISH" | "MAMMAL" | "REPTILE" | "AMPHIBIAN" | "BIRD" | "JELLYFISH" | "CORAL" | "MOLLUSC" | "CRUSTACEAN" | "ECHINODERM" | "OTHER")[];
+                /** @description Only species that no longer exist, or no longer in the wild */
+                extinct?: "true" | "false";
                 water?: ("FRESH" | "BRACKISH" | "SALT")[];
                 /** @description Family names, such as cichlidae */
                 family?: string[];
@@ -1364,6 +1505,10 @@ export interface operations {
                 q?: string;
                 /** @description Only these species, up to 50 */
                 ids?: number[];
+                /** @description Fishes, mammals, jellyfishes and so on */
+                group?: ("FISH" | "MAMMAL" | "REPTILE" | "AMPHIBIAN" | "BIRD" | "JELLYFISH" | "CORAL" | "MOLLUSC" | "CRUSTACEAN" | "ECHINODERM" | "OTHER")[];
+                /** @description Only species that no longer exist, or no longer in the wild */
+                extinct?: "true" | "false";
                 water?: ("FRESH" | "BRACKISH" | "SALT")[];
                 /** @description Family names, such as cichlidae */
                 family?: string[];
@@ -1443,6 +1588,10 @@ export interface operations {
                 q?: string;
                 /** @description Only these species, up to 50 */
                 ids?: number[];
+                /** @description Fishes, mammals, jellyfishes and so on */
+                group?: ("FISH" | "MAMMAL" | "REPTILE" | "AMPHIBIAN" | "BIRD" | "JELLYFISH" | "CORAL" | "MOLLUSC" | "CRUSTACEAN" | "ECHINODERM" | "OTHER")[];
+                /** @description Only species that no longer exist, or no longer in the wild */
+                extinct?: "true" | "false";
                 water?: ("FRESH" | "BRACKISH" | "SALT")[];
                 /** @description Family names, such as cichlidae */
                 family?: string[];
@@ -1522,6 +1671,10 @@ export interface operations {
                 q?: string;
                 /** @description Only these species, up to 50 */
                 ids?: number[];
+                /** @description Fishes, mammals, jellyfishes and so on */
+                group?: ("FISH" | "MAMMAL" | "REPTILE" | "AMPHIBIAN" | "BIRD" | "JELLYFISH" | "CORAL" | "MOLLUSC" | "CRUSTACEAN" | "ECHINODERM" | "OTHER")[];
+                /** @description Only species that no longer exist, or no longer in the wild */
+                extinct?: "true" | "false";
                 water?: ("FRESH" | "BRACKISH" | "SALT")[];
                 /** @description Family names, such as cichlidae */
                 family?: string[];
@@ -1601,6 +1754,10 @@ export interface operations {
                 q?: string;
                 /** @description Only these species, up to 50 */
                 ids?: number[];
+                /** @description Fishes, mammals, jellyfishes and so on */
+                group?: ("FISH" | "MAMMAL" | "REPTILE" | "AMPHIBIAN" | "BIRD" | "JELLYFISH" | "CORAL" | "MOLLUSC" | "CRUSTACEAN" | "ECHINODERM" | "OTHER")[];
+                /** @description Only species that no longer exist, or no longer in the wild */
+                extinct?: "true" | "false";
                 water?: ("FRESH" | "BRACKISH" | "SALT")[];
                 /** @description Family names, such as cichlidae */
                 family?: string[];
@@ -1680,6 +1837,10 @@ export interface operations {
                 q?: string;
                 /** @description Only these species, up to 50 */
                 ids?: number[];
+                /** @description Fishes, mammals, jellyfishes and so on */
+                group?: ("FISH" | "MAMMAL" | "REPTILE" | "AMPHIBIAN" | "BIRD" | "JELLYFISH" | "CORAL" | "MOLLUSC" | "CRUSTACEAN" | "ECHINODERM" | "OTHER")[];
+                /** @description Only species that no longer exist, or no longer in the wild */
+                extinct?: "true" | "false";
                 water?: ("FRESH" | "BRACKISH" | "SALT")[];
                 /** @description Family names, such as cichlidae */
                 family?: string[];
@@ -2409,6 +2570,84 @@ export interface operations {
             };
             /** @description Invalid parameters */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    LegendsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Overrides the Accept-Language header */
+                locale?: "en" | "pt" | "pt-BR";
+                /** @description Part of any of its names */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Legend"][];
+                    };
+                };
+            };
+            /** @description Invalid parameters */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    LegendsController_read_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["LegendDetail"];
+                    };
+                };
+            };
+            /** @description Invalid parameters */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

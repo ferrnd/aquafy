@@ -4,6 +4,7 @@ type Schemas = components['schemas'];
 export type FishCard = Schemas['FishCard'];
 export type FishDetail = Schemas['FishDetail'];
 export type Image = Schemas['Image'];
+export type Legend = Schemas['Legend'];
 export type QuizQuestion = Schemas['QuizQuestion'];
 
 /** Browser-side read of the public API. */

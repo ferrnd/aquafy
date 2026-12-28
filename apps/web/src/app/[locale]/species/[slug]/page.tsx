@@ -13,14 +13,14 @@ import { FishTexts } from '@/components/fish-texts';
 import { FoodWebView } from '@/components/food-web';
 import { Gallery, PhotoCredit } from '@/components/gallery';
 import { WarningIcon } from '@/components/icons';
-import { IucnBadge } from '@/components/iucn-badge';
+import { IucnBadge, StatusBadge } from '@/components/iucn-badge';
 import { Photo } from '@/components/photo';
 import { SectionNav } from '@/components/section-nav';
 import { WorldMap } from '@/components/world-map';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { apiOrNull, data, type FishCard, type FishDetail, type FoodWeb } from '@/lib/api';
-import { describeSize, formatDepth, formatLength, formatRange, formatWeight } from '@/lib/measure';
+import { describeSize, formatDepth, formatLength, formatRange, formatWeight, pictureKind } from '@/lib/measure';
 import { pageMetadata, SITE_URL } from '@/lib/metadata';
 import { commonName, displayName, language } from '@/lib/names';
 
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props) {
   const summary = fish.texts.find((text) => text.section === 'SUMMARY' && text.locale === language(locale));
   return pageMetadata({
     locale,
-    path: `/fish/${fish.slug}`,
+    path: `/species/${fish.slug}`,
     title,
     description: summary ? excerpt(summary.body) : t('metaDescription', { name: title }),
     image: fish.images[0]?.url,
@@ -89,8 +89,13 @@ export default async function FishPage({ params }: Props) {
       {taxonomy.family}
     </Link>
   );
+  const lived = fish.lived && t(fish.lived.fromMa === fish.lived.toMa ? 'identity.livedOnce' : 'identity.livedText', { from: number(fish.lived.fromMa), to: number(fish.lived.toMa) });
+  // Tanks hold fishes, and the Red List starts long after these animals died out.
+  const picture = pictureKind(fish);
+  const hidden = [...(fish.group !== 'FISH' || lived ? ['aquarium'] : []), ...(lived ? ['conservation'] : [])];
   const highlights = (
     [
+      [t('identity.lived'), lived],
       fish.typicalLength?.basis === 'COMMON' ? [t('body.commonLength'), length(fish.typicalLength.cm)] : [t('body.maxLength'), length(fish.maxLengthCm)],
       [t('body.weight'), fish.maxWeightG && formatWeight(fish.maxWeightG, number)],
       [t('habitat.depth'), fish.depthM.max && formatDepth(fish.depthM.max, number)],
@@ -104,7 +109,9 @@ export default async function FishPage({ params }: Props) {
     .slice(0, 4);
   const sections = (
     ['overview', 'gallery', 'identity', 'body', 'habitat', 'diet', 'reproduction', 'conservation', 'aquarium', 'sources', 'related'] as const
-  ).map((id) => ({ id, label: t(`sections.${id}`) }));
+  )
+    .filter((id) => !hidden.includes(id))
+    .map((id) => ({ id, label: t(`sections.${id}`) }));
 
   return (
     <article>
@@ -126,7 +133,7 @@ export default async function FishPage({ params }: Props) {
               </Link>
             </p>
             <div className="mt-5">
-              <IucnBadge code={fish.iucn} large />
+              <StatusBadge fish={fish} large />
             </div>
             <div className="mt-8 flex flex-wrap gap-2">
               <FavoriteButton id={fish.id} name={name} className="size-12" />
@@ -151,6 +158,7 @@ export default async function FishPage({ params }: Props) {
               </div>
               {fish.cutout && (
                 <figcaption className="max-lg:hidden">
+                  {picture && <p className="text-right text-[0.9rem] font-semibold">{t(picture)}</p>}
                   <PhotoCredit image={fish.cutout} className="text-right" />
                 </figcaption>
               )}
@@ -201,6 +209,8 @@ export default async function FishPage({ params }: Props) {
                 [t('identity.commonNamesEn'), names(fish.commonNames.en)],
                 [t('identity.scientificName'), <span key="name" className="binomial">{fish.scientificName}</span>],
                 [t('identity.authorship'), fish.authorship],
+                [t('identity.group'), e(`group.${fish.group}`)],
+                ...(lived ? [[t('identity.lived'), lived] as [string, string]] : []),
                 [t('identity.class'), taxonomy.class],
                 [t('identity.order'), taxonomy.order],
                 [t('identity.family'), linkedFamily],
@@ -335,6 +345,7 @@ export default async function FishPage({ params }: Props) {
             </div>
           </Section>
 
+          {!hidden.includes('conservation') && (
           <Section id="conservation" title={t('sections.conservation')}>
             <div className="panel mb-6 bg-plate p-6">
               <h3 className="mb-3 text-base font-normal tracking-normal text-muted [font-stretch:100%]">{t('conservation.status')}</h3>
@@ -383,9 +394,13 @@ export default async function FishPage({ params }: Props) {
             </div>
           </Section>
 
-          <Section id="aquarium" title={t('sections.aquarium')}>
-            <AquariumSheet fish={fish} />
-          </Section>
+          )}
+
+          {!hidden.includes('aquarium') && (
+            <Section id="aquarium" title={t('sections.aquarium')}>
+              <AquariumSheet fish={fish} />
+            </Section>
+          )}
 
           <Section id="sources" title={t('sections.sources')}>
             <p className="text-lg">{t('sources.completeness', { value: fish.quality.completeness })}</p>
@@ -431,6 +446,20 @@ export default async function FishPage({ params }: Props) {
             )}
           </Section>
 
+          {fish.legends.length > 0 && (
+            <Section id="legends" title={t('sections.legends')}>
+              <ul className="flex flex-wrap gap-2">
+                {fish.legends.map((legend) => (
+                  <li key={legend.slug}>
+                    <Link href={`/legends/${legend.slug}`} className="chip">
+                      {legend.names[lang]}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+
           {related.length > 0 && (
             <Section id="related" title={t('sections.related')}>
               <FishGrid fish={related.slice(0, 6)} columns="xs:grid-cols-2 md:grid-cols-3" />
@@ -454,9 +483,10 @@ function Section({ id, title, bare = false, children }: { id: string; title: str
 }
 
 function Databases({ fish }: { fish: FishDetail }) {
-  const { fishbase, gbif, inaturalist, worms, wikidata } = fish.externalIds;
+  const { fishbase, sealifebase, gbif, inaturalist, worms, wikidata } = fish.externalIds;
   const links = [
     ['FishBase', fishbase && `https://www.fishbase.org/summary/${fishbase}`],
+    ['SeaLifeBase', sealifebase && `https://www.sealifebase.org/summary/${sealifebase}`],
     ['GBIF', gbif && `https://www.gbif.org/species/${gbif}`],
     ['iNaturalist', inaturalist && `https://www.inaturalist.org/taxa/${inaturalist}`],
     ['WoRMS', worms && `https://www.marinespecies.org/aphia.php?p=taxdetails&id=${worms}`],
@@ -481,10 +511,11 @@ function jsonLd(fish: FishDetail, locale: AppLocale, name: string) {
     alternateName: [...new Set([name, ...fish.commonNames[language(locale)]])].slice(0, 10),
     taxonRank: 'species',
     parentTaxon: { '@type': 'Taxon', name: fish.taxonomy.genus, taxonRank: 'genus' },
-    url: `${SITE_URL}/${locale}/fish/${fish.slug}`,
+    url: `${SITE_URL}/${locale}/species/${fish.slug}`,
     image: fish.images[0]?.url,
     sameAs: [
       fish.externalIds.fishbase && `https://www.fishbase.org/summary/${fish.externalIds.fishbase}`,
+      fish.externalIds.sealifebase && `https://www.sealifebase.org/summary/${fish.externalIds.sealifebase}`,
       fish.externalIds.wikidata && `https://www.wikidata.org/wiki/${fish.externalIds.wikidata}`,
     ].filter(Boolean),
   };

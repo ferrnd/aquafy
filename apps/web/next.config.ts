@@ -35,6 +35,8 @@ const config: NextConfig = {
     NEXT_PUBLIC_API_URL: apiUrl,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
   },
+  // The catalogue held only fishes until version 1.1.
+  redirects: async () => [{ source: '/:locale(en|pt-BR)/fish/:path*', destination: '/:locale/species/:path*', permanent: true }],
   headers: async () => [
     {
       source: '/:path*',

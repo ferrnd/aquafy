@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { FilterForm } from '@/components/filter-form';
 import { FishGrid } from '@/components/fish-card';
-import { CloseIcon } from '@/components/icons';
+import { CloseIcon, SearchIcon } from '@/components/icons';
 import { Pagination } from '@/components/pagination';
 import { Link, redirect } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
@@ -15,10 +15,10 @@ import en from '../../../../messages/en.json';
 
 type Props = { params: Promise<{ locale: AppLocale }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-const ENUMS = ['water', 'continent', 'iucn', 'climate', 'diet', 'suitability', 'difficulty'] as const;
+const ENUMS = ['group', 'water', 'continent', 'iucn', 'climate', 'diet', 'suitability', 'difficulty'] as const;
 type EnumFilter = (typeof ENUMS)[number];
 const WATERS = ['FRESH', 'BRACKISH', 'SALT'] as const;
-const FLAGS = ['native', 'threatened', 'endemic', 'withCutout', 'withPhotos'] as const;
+const FLAGS = ['extinct', 'native', 'threatened', 'endemic', 'withCutout', 'withPhotos'] as const;
 const isEnum = (key: string): key is EnumFilter => (ENUMS as readonly string[]).includes(key);
 const isFlag = (key: string): key is (typeof FLAGS)[number] => (FLAGS as readonly string[]).includes(key);
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
   const q = query.get('q');
   return pageMetadata({
     locale,
-    path: '/fish',
+    path: '/species',
     title: q ? t('titleFor', { query: q }) : t('title'),
     description: t('description'),
     // Filtered lists repeat the catalogue, so search engines follow only the plain one.
@@ -42,7 +42,7 @@ async function search(query: URLSearchParams, locale: AppLocale) {
     return await api<Page<FishCard>>(`/fish${query.size ? `?${query}` : ''}`, { locale, revalidate: 600 });
   } catch (error) {
     // A mistyped address, such as an unknown habitat code, starts over.
-    if (error instanceof ApiFailure && error.status === 400) return redirect({ href: '/fish', locale });
+    if (error instanceof ApiFailure && error.status === 400) return redirect({ href: '/species', locale });
     throw error;
   }
 }
@@ -79,7 +79,7 @@ export default async function CataloguePage({ params, searchParams }: Props) {
   const chips = FILTERS.flatMap((key) => (key === 'q' ? [query.get('q')].flatMap((value) => value ?? []) : values(key)).map((value) => ({ key, value, label: describe(key, value) })));
   const isActive = (...keys: Filter[]) => keys.some((key) => query.has(key));
 
-  const select = (key: 'habitat' | 'country' | Exclude<EnumFilter, 'water'>, items: { value: string; label: string }[]) => (
+  const select = (key: 'habitat' | 'country' | Exclude<EnumFilter, 'water' | 'group'>, items: { value: string; label: string }[]) => (
     <Field label={t(key)} id={`filter-${key}`}>
       <select id={`filter-${key}`} name={key} defaultValue={query.get(key) ?? ''} className="field">
         <option value="">{t('any')}</option>
@@ -91,7 +91,7 @@ export default async function CataloguePage({ params, searchParams }: Props) {
       </select>
     </Field>
   );
-  const enumSelect = (key: Exclude<EnumFilter, 'water'>) => select(key, options(key).map((value) => ({ value, label: enumLabel(key, value) })));
+  const enumSelect = (key: Exclude<EnumFilter, 'water' | 'group'>) => select(key, options(key).map((value) => ({ value, label: enumLabel(key, value) })));
   const flag = (key: (typeof FLAGS)[number]) => <Check name={key} value="true" label={t(key)} checked={query.has(key)} />;
   const range = (legend: string, from: Filter, to: Filter) => (
     <fieldset>
@@ -110,9 +110,6 @@ export default async function CataloguePage({ params, searchParams }: Props) {
 
   const fields = (
     <div className="space-y-6 pt-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[2rem] lg:bg-plate lg:p-6">
-      <Field label={t('text')} id="filter-q">
-        <input id="filter-q" name="q" type="search" maxLength={100} defaultValue={q ?? ''} className="field" />
-      </Field>
       <fieldset>
         <legend className="mb-1 font-medium">{t('water')}</legend>
         {WATERS.map((value) => (
@@ -162,7 +159,26 @@ export default async function CataloguePage({ params, searchParams }: Props) {
   return (
     <div className="wrap pt-14 pb-24 md:pt-20">
       <h1 className="giant max-w-5xl">{q ? t('titleFor', { query: q }) : t('title')}</h1>
-      <div className="mt-8 grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-12">
+      <div className="relative mt-8">
+        <label htmlFor="filter-q" className="sr-only">
+          {t('text')}
+        </label>
+        <SearchIcon className="pointer-events-none absolute top-1/2 left-5 -translate-y-1/2 text-muted" />
+        <input id="filter-q" name="q" form="filters" type="search" autoComplete="off" maxLength={100} placeholder={t('textHint')} defaultValue={q ?? ''} className="field min-h-14 rounded-full pl-13 text-lg" />
+      </div>
+      <fieldset className="mt-4 min-w-0">
+        <legend className="sr-only">{t('group')}</legend>
+        <div className="-mx-[clamp(1rem,3.5vw,3rem)] flex gap-2 overflow-x-auto px-[clamp(1rem,3.5vw,3rem)] py-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
+          {['', ...options('group')].map((value) => (
+            <Pill key={value} type="radio" name="group" value={value} checked={(query.get('group') ?? '') === value} label={value ? enumLabel('group', value) : t('allGroups')} />
+          ))}
+          <Pill type="checkbox" name="extinct" value="true" checked={query.has('extinct')} label={t('extinct')} />
+          <Link href="/legends" className="chip shrink-0">
+            {t('legends')}
+          </Link>
+        </div>
+      </fieldset>
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
         <FilterForm id="filters" label={t('filters')}>
           {fields}
         </FilterForm>
@@ -171,9 +187,9 @@ export default async function CataloguePage({ params, searchParams }: Props) {
             <p id="count" role="status" className="title text-2xl">
               {t('count', { count: result.meta.total })}
             </p>
-            <label className="flex items-center gap-3">
+            <label className="flex max-w-full items-center gap-3">
               <span className="shrink-0">{t('sort')}</span>
-              <select name="sort" form="filters" defaultValue={query.get('sort') ?? 'popularity'} className="field w-auto">
+              <select name="sort" form="filters" defaultValue={query.get('sort') ?? 'popularity'} className="field w-auto min-w-0">
                 {SORTS.map((sort) => (
                   <option key={sort} value={sort}>
                     {t(`sorts.${sort}`)}
@@ -189,7 +205,7 @@ export default async function CataloguePage({ params, searchParams }: Props) {
                 return (
                   <li key={chip.key + chip.value}>
                     <Link
-                      href={`/fish${next.size ? `?${next}` : ''}`}
+                      href={`/species${next.size ? `?${next}` : ''}`}
                       scroll={false}
                       aria-label={t('remove', { name: chip.label })}
                       className="chip pr-3"
@@ -201,7 +217,7 @@ export default async function CataloguePage({ params, searchParams }: Props) {
                 );
               })}
               <li>
-                <Link href="/fish" scroll={false} className="text-link flex min-h-11 items-center px-2">
+                <Link href="/species" scroll={false} className="text-link flex min-h-11 items-center px-2">
                   {t('clear')}
                 </Link>
               </li>
@@ -217,7 +233,7 @@ export default async function CataloguePage({ params, searchParams }: Props) {
               <p className="mt-2 text-muted">{t('emptyText')}</p>
             </div>
           )}
-          <Pagination page={result.meta.page} total={result.meta.totalPages} path="/fish" query={query} />
+          <Pagination page={result.meta.page} total={result.meta.totalPages} path="/species" query={query} />
         </section>
       </div>
     </div>
@@ -232,6 +248,16 @@ function Field({ label, id, children }: { label: string; id: string; children: R
       </label>
       {children}
     </div>
+  );
+}
+
+/** A chip that joins the filter form from outside it. */
+function Pill({ label, checked, ...input }: { type: 'radio' | 'checkbox'; name: string; value: string; label: string; checked: boolean }) {
+  return (
+    <label className="chip relative shrink-0 cursor-pointer has-checked:bg-ink has-checked:text-ground has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+      <input {...input} form="filters" defaultChecked={checked} className="sr-only" />
+      {label}
+    </label>
   );
 }
 

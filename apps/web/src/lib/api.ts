@@ -16,6 +16,8 @@ export type Statistics = Schemas['Statistics'];
 export type GlossaryTerm = Schemas['GlossaryTerm'];
 export type Compatibility = Schemas['Compatibility'];
 export type DataSource = Schemas['DataSource'];
+export type Legend = Schemas['Legend'];
+export type LegendDetail = Schemas['LegendDetail'];
 
 export interface Page<T> {
   data: T[];
