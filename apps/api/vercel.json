@@ -5,7 +5,7 @@
   "buildCommand": "npm run build --prefix ../../packages/database && npm run build",
   "functions": { "api/index.js": { "includeFiles": "../../node_modules/swagger-ui-dist/*.{js,css,png}" } },
   "outputDirectory": "public",
-  "ignoreCommand": "[ \"$VERCEL_ENV\" != production ]",
+  "git": { "deploymentEnabled": { "**": false, "main": true } },
   "redirects": [{ "source": "/", "destination": "/api/docs", "permanent": false }],
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
 }
