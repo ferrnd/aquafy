@@ -1,6 +1,8 @@
 # Deployment
 
-Aquafy is ready to be deployed, and **no public deployment exists yet**. It needs accounts and secrets that belong to whoever hosts it.
+The public site is at [aquafy-app.vercel.app](https://aquafy-app.vercel.app) and its API at [aquafy-api.vercel.app](https://aquafy-api.vercel.app/api/docs). Both run on Vercel in São Paulo, with a Neon database in the same region, and every change on `main` is published by itself. The data is not: a new snapshot has to be loaded as described in step 1.
+
+Hosting your own copy needs your own accounts and secrets.
 
 It has three parts: a PostgreSQL database, the API as a long-running Node.js service, and the site. The steps below use Vercel for the site and any container host for the API. The same images also run on a single server.
 
@@ -8,7 +10,7 @@ It has three parts: a PostgreSQL database, the API as a long-running Node.js ser
 
 Create a managed PostgreSQL 18 with `pg_trgm` available, 1 GB of storage and daily backups. Use a connection string with TLS, such as `?sslmode=verify-full`.
 
-Load it once, and again after every release that changes the schema or the data:
+Load it once, and again after every release that changes the schema or the data. A clean load takes about 220 MB. Loading over old data needs twice that for a while, so on a small plan start from an empty database:
 
 ```bash
 docker build --target database -t aquafy-database .

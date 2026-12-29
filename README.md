@@ -2,6 +2,8 @@
 
 **A bilingual encyclopedia of life in the water**, with 36,845 species, its own REST API and a source behind every record.
 
+**[aquafy-app.vercel.app](https://aquafy-app.vercel.app)** · [API documentation](https://aquafy-api.vercel.app/api/docs)
+
 [![CI](https://github.com/ferrnd/aquafy/actions/workflows/ci.yml/badge.svg)](https://github.com/ferrnd/aquafy/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-0a736e.svg)](LICENSE)
 
