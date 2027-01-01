@@ -24,8 +24,8 @@ jobs:
     env:
       MODEL: https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
           cache: pip
@@ -33,7 +33,7 @@ jobs:
       - run: pip install -r apps/importer/cutouts/requirements.txt
       - run: curl --fail --location --retry 3 --output model.onnx "$MODEL"
       - run: python apps/importer/cutouts/segment.py apps/importer/cutouts/${{ inputs.list }} model.onnx out ${{ matrix.shard }} 12
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: cutouts-${{ matrix.shard }}
           path: out
